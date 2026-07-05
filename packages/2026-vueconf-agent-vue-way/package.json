@@ -1,0 +1,26 @@
+{
+  "name": "@talks/2026-vueconf-agent-vue-way",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "export": "slidev export --with-clicks --per-slide --wait-until none"
+  },
+  "dependencies": {
+    "@slidev/cli": "^52.5.0",
+    "@slidev/client": "^52.5.0",
+    "@slidev/theme-default": "latest"
+  },
+  "devDependencies": {
+    "@iconify-json/mdi": "^1.2.3",
+    "@iconify-json/ri": "^1.2.6",
+    "@iconify-json/simple-icons": "^1.2.55",
+    "@iconify/utils": "^3.0.2",
+    "@proj-airi/lobe-icons": "^1.0.13",
+    "animejs": "^4.2.2",
+    "playwright-chromium": "^1.44.0",
+    "seedrandom": "^3.0.5",
+    "unocss": "^66.5.4"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "vue-conf-slide",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Talks — 不可控下的可控:用 Vue 的方式开发 Agent (Vue Conf 2026)"
+}
