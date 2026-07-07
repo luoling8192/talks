@@ -4,7 +4,16 @@
 } */
 :root {
   --slidev-code-padding: 8px 10px;
-  --slidev-code-background: #16161690 !important;
+  --slidev-code-background: #16161680 !important;
+}
+
+.slidev-layout a {
+  border-color: #8888;
+}
+
+.slidev-layout :not(pre) > code {
+  color: rgb(201, 158, 251);
+  background: #161616ee;
 }
 
 h6 {
