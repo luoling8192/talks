@@ -20,6 +20,8 @@ glow: bottom
 glowSeed: 42
 routerMode: hash
 duration: 40min
+defaults:
+  layout: center
 ---
 
 # 不可控下的可控
@@ -209,41 +211,285 @@ layout: section
 
 ---
 
-# 命题:写 prompt 其实是个前端问题
+# 2025 年,大家不再说 Prompt Engineering 了
 
-prompt 至今停在**字符串拼接 / Jinja 模板**阶段
+<div class="pt-4 space-y-4">
+
+<div v-click class="flex items-baseline gap-4">
+<div class="w-28 shrink-0 opacity-50 font-mono text-sm">2022-23</div>
+<div><b>Prompt Engineering</b>:和 ChatGPT 斗智斗勇,一句「你是一个专家」定生死</div>
+</div>
+
+<div v-click class="flex items-baseline gap-4">
+<div class="w-28 shrink-0 opacity-50 font-mono text-sm">2023-24</div>
+<div><b>RAG</b>:prompt 里开始塞检索来的知识,「写 prompt」变成「组装 prompt」</div>
+</div>
+
+<div v-click class="flex items-baseline gap-4">
+<div class="w-28 shrink-0 opacity-50 font-mono text-sm">2025.06</div>
+<div>Shopify CEO Tobi Lütke:比起 prompt engineering,<b>context engineering</b> 这个词更准<br/>
+<span class="opacity-70">Karpathy +1:「往 context window 里填入恰到好处信息的精细艺术与科学」</span></div>
+</div>
+
+<div v-click class="flex items-baseline gap-4">
+<div class="w-28 shrink-0 opacity-50 font-mono text-sm">2025.09</div>
+<div>Anthropic 发《Effective context engineering for AI agents》:<b>context 是有限资源</b></div>
+</div>
+
+</div>
+
+<!--
+[洛灵]
+讲 Velin 前先把「写 prompt」这件事放到更大的背景里。
+来源:
+- Tobi Lütke 2025 年 6 月的推文(Karpathy 是在 +1 他):"the art of providing all the context for the task to be plausibly solvable by the LLM"
+- Karpathy 2025-06-25: "+1 for context engineering over prompt engineering... the delicate art and science of filling the context window with just the right information for the next step" (x.com/karpathy/status/1937902205765607626)
+- Anthropic 2025-09-29: anthropic.com/engineering/effective-context-engineering-for-ai-agents
+-->
+
+---
+
+# 为什么需要它:prompt 只是 context 的一小块
+
+<img :src="'/ce-anthropic-2.png'" class="rounded-lg h-86 mx-auto" />
+
+<div v-click class="pt-3 text-center">
+
+context window 是<b>有限资源</b>:塞得越多,模型记得越差(context rot)
+
+</div>
+
+<!--
+[洛灵]
+图出自 Anthropic《Effective context engineering for AI agents》。
+左边:单轮问答时代,system prompt + user message 就完了,所以那时叫 prompt engineering。
+右边:Agent 时代,工具定义、记忆文件、检索文档、历史消息都要进 context window,而且每一步循环都要重新「策展」(curation)。
+context rot:needle-in-a-haystack 实验表明 token 越多,模型从 context 里准确回忆的能力越差。所以不是塞得越多越好,是要在每一步挑出信号最高的最小集合。
+-->
+
+---
+
+# 拆解:顶级 Agent 都在怎么管 context
+
+<div class="grid grid-cols-3 gap-4 pt-4 text-sm">
+
+<div v-click class="p-4 rounded-lg border-2 border-amber-800/40 bg-amber-900/15">
+
+**Codex**(OpenAI)
+
+- `AGENTS.md` 分层拼接:<br/>全局 → repo → 子目录,按序 concat,越近越优先
+- context 超阈值自动 compaction,压缩后继续跑
+
+</div>
+
+<div v-click class="p-4 rounded-lg border-2 border-amber-800/40 bg-amber-900/15">
+
+**Hermes**(Nous Research)
+
+- system prompt 三层组装:<br/>Stable(身份 / 工具 / skills)<br/>→ Context(`AGENTS.md`)<br/>→ Volatile(记忆 / 用户画像)
+- 50% / 85% 双层压缩
+
+</div>
+
+<div v-click class="p-4 rounded-lg border-2 border-amber-800/40 bg-amber-900/15">
+
+**OpenClaw**
+
+- 一切皆 markdown:<br/>`SOUL.md` 人格 / `USER.md` 用户 / `MEMORY.md` + 每日日志
+- 醒来先把文件读一遍,再开始干活
+
+</div>
+
+</div>
+
+<div v-click class="pt-6 text-center opacity-80">
+手法各不相同。但注意看它们的<b>载体</b>……
+</div>
+
+<!--
+[洛灵]
+三个 2025-2026 最有代表性的 agent:
+- Codex:AGENTS.md 从全局到子目录 root-to-leaf 拼接,文件越靠近当前目录越后拼、优先级越高
+- Hermes(NousResearch/hermes-agent):prompt assembly 分 Stable / Context / Volatile 三层,方便 prompt caching;ContextCompressor 50% 触发,session hygiene 85% 兜底
+- OpenClaw(Peter Steinberger):所有认知状态都是磁盘上的 markdown 文件(SOUL.md / USER.md / MEMORY.md / memory/YYYY-MM-DD.md),每次醒来先读文件;配了 embedding provider 时也有 memory_search 混合检索,所以台上别说「它不用 RAG」
+-->
+
+---
+
+# 共同观察:载体全是 markdown + 字符串拼接
+
+<div class="pt-2">
+
+<v-clicks>
+
+- 分层、组装、记忆,落到实现全是:**读文件 → 按顺序 concat → 模板替换**
+- 没有类型:少传一个变量、拼错一个顺序,跑起来才知道
+- 没有组件:复用靠复制文件
+- 没有响应式:输入变了,手动重拼
+
+</v-clicks>
+
+</div>
+
+<div v-click class="pt-8 text-center text-xl">
+
+context 的组装,本质是个<b>渲染问题</b><br/>
+<span class="opacity-70 text-base">而渲染,是前端最熟的事</span>
+
+</div>
+
+<!--
+[洛灵]
+这一页是从「业界现状」转向「我们的方案」的桥。
+最顶级的 agent 也没有更好的工具,不是他们不想要,是这个生态位一直空着。
+「渲染问题」三个字是钩子,直接接下一页我们自己的翻车代码。
+-->
+
+---
+
+# 我们自己的真实代码,先给大家看看
+
+AIRI Telegram bot 的 `read-message.ts`(旧版,一字未改)
+
+```ts {*|3-5|8-14|10,12,14|15-19}{maxHeight:'340px'}
+return {
+  break: true,
+  result: ''
+    + 'You choose to read the messages from the group (perhaps you are already engaging the topics in the group).'
+    + 'Imaging you are using Telegram app on the mobile phone, and you are reading the messages from the group chat.'
+    + '\n'
+    + 'Previous 30 messages (including what you said):\n'
+    + `${lastNMessagesOneliner || 'No messages'}`
+    + '\n'
+    + 'All the messages you requested to read:\n'
+    + `${unreadHistoryMessageOneliner || 'No messages'}`
+    + '\n'
+    + 'Relevant chat messages may help you recall the memories:\n'
+    + `${relevantChatMessagesOneliner || 'No relevant messages'}`
+    + '\n'
+    + 'Feel free to ignore by just sending an empty array within a object with key "messages" (i.e.'
+    + '{ "messages": [] }).'
+    + 'If you would like to participate, send me an array of messages (i.e. { "messages": [] }) you would '
+    + 'like to send without telling you willing to participate.'
+    + '\n'
+    + 'Choose your action.',
+}
+```
+
+<!--
+[洛灵]
+逐条 click 讲痛点:
+1. 这段 prompt 埋在一个 100 行的函数最底部,上面是 embedding、检索、日志,想看 prompt 全貌得在业务代码里刨
+2. 数据全靠模板字符串插进去,fallback `|| 'No messages'` 手写在拼接里
+3. 仔细看第 4-5 行:两句话之间没有空格没有换行,拼出来直接粘在一起。这个 bug 在生产上跑了很久,没人发现,因为没人能"预览"这段 prompt
+4. 改一句话要小心翼翼数引号、数 \n
+真实链接:moeru-ai/airi services/telegram-bot(git 历史 1c5c6fb 之前)
+-->
+
+---
+
+# 这些痛,前端十年前都解决过
 
 <div class="grid grid-cols-2 gap-8 pt-6">
 <div>
 
 <v-clicks>
 
-- 没有类型 → 改一个变量牵动整段,IDE 帮不上忙
-- 没法组件化 → 复用一段只能复制粘贴
-- 状态难管 → 输入变了要手动重拼
+- 字符串拼排版 → 拼错没人知道
+- 没有类型 → 少传一个变量,运行时才炸
+- 没法组件化 → 人设片段到处复制粘贴
+- 输入变了 → 手动重拼一遍
 
 </v-clicks>
 
 </div>
 <div v-click>
 
-**这些 Vue 早就解决了**
+**Vue 的答案**
 
 - `<template>` 管排版
 - `defineProps` 管输入
-- `composables` 管状态
+- 组件 `import` 管复用
+- 响应式管更新
 
 </div>
+</div>
+
+<div v-click class="pt-8 text-xl text-center">
+
+UI = f(state) 我们写了十年,<br/>那 **prompt = f(context)** 为什么还在手拼字符串?
+
 </div>
 
 <!--
 [洛灵]
-每个痛点都是前端十年前解决过的。转折:如果你写过 Vue,你已经会解决这些了。
+转折页:痛点和 Vue 能力一一对应。最后一句是整节的题眼,慢讲。
 -->
 
 ---
 
-# Velin:用 `.vue` 写 prompt
+# 所以我们做了 Velin:同一段 prompt 搬进去之后
+
+````md magic-move {at:1}
+```ts
+// read-message.ts(旧版):prompt 埋在业务代码里
+result: ''
+  + 'You choose to read the messages from the group...'
+  + '\n'
+  + 'Previous 30 messages (including what you said):\n'
+  + `${lastNMessagesOneliner || 'No messages'}`
+  + '\n'
+  + 'All the messages you requested to read:\n'
+  + `${unreadHistoryMessageOneliner || 'No messages'}`
+  + '\n'
+  + 'Relevant chat messages may help you recall the memories:\n'
+  + `${relevantChatMessagesOneliner || 'No relevant messages'}`
+```
+
+```vue
+<!-- action-read-messages.velin.md:prompt 是一个独立文件 -->
+<script setup lang="ts">
+const props = defineProps<{
+  lastMessages?: string
+  unreadHistoryMessages?: string
+  relevantChatMessages?: string
+}>()
+</script>
+
+You choose to read the messages from the group...
+
+Previous 30 messages (including what you said):
+{{ props.lastMessages || 'No messages' }}
+
+All the messages you requested to read:
+{{ props.unreadHistoryMessages || 'No messages' }}
+
+Relevant chat messages may help you recall the memories:
+{{ props.relevantChatMessages || 'No relevant messages' }}
+```
+
+```ts
+// 调用侧:业务代码里只剩一个有类型的函数调用
+result: await actionReadMessages({
+  lastMessages: lastNMessagesOneliner,
+  unreadHistoryMessages: unreadHistoryMessageOneliner,
+  relevantChatMessages: relevantChatMessagesOneliner,
+})
+```
+````
+
+<!--
+[洛灵]
+shiki magic-move,三步:
+1. 起点:刚才那坨拼接
+2. 变成 .velin.md:排版就是 markdown 本身,输入是 defineProps,typo 编译期报错
+3. 业务代码里只剩一个类型安全的函数调用,prompt 和逻辑彻底分离
+这三段都是 AIRI 仓库里的真实代码(现在跑在生产上的就是第 2、3 步)。
+-->
+
+---
+
+# Velin:用 Vue SFC / Markdown 写 prompt
 
 渲染出来的不是 DOM,是**最终字符串**
 
@@ -286,45 +532,145 @@ prompt 从字符串 → 结构化代码
 -->
 
 ---
-layout: center
----
 
-# Demo:角色卡 / 人设 / 系统提示词的组合
+# 从一句话开始,渐进式长成 Agent prompt
 
-<div class="opacity-70 pt-2">真实项目背书,不是现编</div>
+<div class="text-sm opacity-70 pb-2">和 Vue 一样:用多少,拿多少</div>
+
+````md magic-move {at:1}
+```md
+你是一个 Telegram 群聊里的虚拟角色。
+保持温柔的语气,用中文回复。
+```
+
+```vue
+<script setup lang="ts">
+defineProps<{ name: string, tone: string }>()
+</script>
+
+你是 {{ name }},一个 Telegram 群聊里的虚拟角色。
+保持{{ tone }}的语气,用中文回复。
+```
+
+```vue
+<script setup lang="ts">
+defineProps<{ name: string, tone: string, unreadCount: number }>()
+</script>
+
+你是 {{ name }},一个 Telegram 群聊里的虚拟角色。
+保持{{ tone }}的语气,用中文回复。
+
+<template v-if="unreadCount > 0">
+你有 {{ unreadCount }} 条未读消息,先读完再决定要不要说话。
+</template>
+<template v-else>
+群里现在没有新消息,你可以主动发起话题。
+</template>
+```
+
+```vue
+<script setup lang="ts">
+import PersonaCard from './persona-card.velin.md'
+import ReplyFormat from './reply-format.velin.md'
+
+defineProps<{ name: string, tone: string, unreadCount: number }>()
+</script>
+
+<PersonaCard :name="name" :tone="tone" />
+
+<template v-if="unreadCount > 0">
+你有 {{ unreadCount }} 条未读消息,先读完再决定要不要说话。
+</template>
+
+<ReplyFormat />
+```
+
+```ts
+// 在 Vue 应用里:prompt 变成响应式的
+const { prompt } = usePrompt(ReadMessages, {
+  name,        // ref:角色改名,prompt 跟着变
+  tone,        // ref:界面上调语气,prompt 跟着变
+  unreadCount, // ref:新消息进来,prompt 自动重渲染
+})
+```
+````
+
+<div class="pt-3 text-sm opacity-70">
+
+① 纯文本<span v-click="1"> → ② 变量:`defineProps`</span><span v-click="2"> → ③ 逻辑:`v-if`</span><span v-click="3"> → ④ 复用:组件</span><span v-click="4"> → ⑤ 响应式:`usePrompt`</span>
+
+</div>
 
 <!--
 [洛灵]
-下一页给真实项目证据,再切编辑器 / playground live demo。
+渐进式是这页的关键词,和 Vue 的渐进式框架定位呼应:
+① 一段纯 markdown 也是合法的 velin prompt
+② 需要变量了,加 defineProps,有类型
+③ 需要分支了,v-if / v-else,不再是三元表达式套字符串
+④ 需要复用了,人设片段抽成组件 import
+⑤ 放进 Vue 应用,输入一变 prompt 自动重渲染
+每一步都只为当下的需要付出,这就是「用 Vue 的方式」。
+-->
+
+---
+
+# Velin Playground
+
+<div class="text-sm opacity-70 pb-3">左边写 SFC(能 `import` npm 包)· 中间实时渲染出 prompt · 右边 props 面板直接改输入</div>
+
+<img :src="'/velin-playground-crop.png'" class="rounded-lg border border-white/10 shadow-lg" />
+
+<!--
+[洛灵]
+Velin Playground 截图:左边写 SFC(import 了 @vueuse/core 的 useCounter),中间实时渲染出的 prompt,右边 props 面板直接改输入,改了立刻重渲染。
+velin.dev 当前不可用,现场用截图 / 本地 playground 演示。
 -->
 
 ---
 
 # 生产项目真的这么用
 
-menci 的 **Cahciua**(agentic 群聊机器人),整个 `prompts/` 目录都是 Velin
+<div class="grid grid-cols-2 gap-6 pt-2">
+<div>
+
+**AIRI** · Telegram bot 的 `prompts/`
 
 ```
 prompts/
-├── system.velin.md                        # 主系统提示词
-├── late-binding.velin.md                  # 运行时动态绑定输入
-├── compaction-late-binding.velin.md
-├── image-to-text-system.velin.md          # ┐
-├── sticker-animation-to-text-system.velin.md  # ├ 一组专用系统提示词
-└── custom-emoji-to-text-system.velin.md   # ┘  组件化 / 复用
+├── personality-v1.velin.md        # 人设
+├── system-ticking-v1.velin.md     # 心跳系统提示词
+├── action-gen.velin.md            # 动作生成
+├── action-read-messages.velin.md  # 读消息(刚才那个)
+└── message-split-v1.velin.md      # 消息切分
 ```
 
-<div class="grid grid-cols-3 gap-4 pt-6 text-sm">
+</div>
+<div>
+
+**Cahciua**(menci 的群聊机器人)
+
+```
+prompts/
+├── system.velin.md
+├── late-binding.velin.md
+├── compaction-late-binding.velin.md
+├── image-to-text-system.velin.md
+├── sticker-animation-to-text-system.velin.md
+└── custom-emoji-to-text-system.velin.md
+```
+
+</div>
+</div>
+
+<div class="grid grid-cols-3 gap-4 pt-5 text-sm">
 <div v-click class="p-3 rounded-lg border-2 border-amber-800/40 bg-amber-900/15"><b>system</b><br/>系统提示词 = template</div>
 <div v-click class="p-3 rounded-lg border-2 border-amber-800/40 bg-amber-900/15"><b>late-binding</b><br/>动态输入 = props / composable</div>
 <div v-click class="p-3 rounded-lg border-2 border-amber-800/40 bg-amber-900/15"><b>*-to-text</b><br/>专用片段 = 组件复用</div>
 </div>
 
-<div v-click class="pt-4 opacity-70 text-sm">AIRI 也在用同一套。SFC 把系统提示词拆成多个可复用模块,不是一坨字符串。</div>
-
 <!--
 [洛灵]
-用真实文件树讲「一份 SFC 拆成多个可复用模块」,比现编 demo 有说服力。
+两个真实项目的 prompts/ 目录并排:AIRI 和 Cahciua。系统提示词被拆成多个可复用模块,不是一坨字符串。
 -->
 
 ---
@@ -347,7 +693,7 @@ layout: center
 </div>
 
 <div v-click class="pt-6 text-sm opacity-60">
-挂了的兜底:预录 screencast + 截图
+挂了的兜底:预录 screencast + 上一页截图
 </div>
 
 <!--
@@ -777,4 +1123,4 @@ class: text-center
 <!--
 [两人]
 留 3 分钟 Q&A。Q&A 弹药见 docs/outline.md 末尾。
--->>
+-->

@@ -18,13 +18,15 @@ Vue Conf 2026 · Slide 大纲与框架
 | 0. 开场 | 自我介绍 + AIRI 一句话 | 2 min |
 | 1. 痛点现场 | 改一行 prompt,跑两次翻车 | 4 min |
 | 2. 拆成两层 | 随机性拆成「写」和「测」 | 2 min |
-| 3. 第一层:写 · Velin | prompt 其实是前端问题 + demo | 11 min |
+| 3. 第一层:写 · Velin | Context Engineering 引入 + Velin + demo | 14 min |
 | 4. 第二层:测 · Vieval | benchmark 其实是日常开发问题 + demo | 11 min |
 | 5. 两层合起来 · AIRI 实战 | 一份 SFC 驱动三处;三个真实案例 | 5 min |
 | 6. 收束 | 写得稳 + 测得稳 = 不改坏 | 2 min |
 | Q&A buffer | | 3 min |
 
 > demo 是全场重心。两个 demo 各留足时间,宁可砍观点也别砍 demo。每个 demo 前先说「你会看到什么」,demo 挂了有截图 / 录屏兜底。
+>
+> 加入 Context Engineering 引入后全程约 43 min,超出 40 min 上限。候选压缩点:痛点现场 4 → 3 min、CE 拆解三列页快讲、AIRI 三案例 ①② 各砍 30s。
 
 ---
 
@@ -67,30 +69,38 @@ Vue Conf 2026 · Slide 大纲与框架
 
 ---
 
-## 3. 第一层:写 · Velin(11 min)· 洛灵讲
+## 3. 第一层:写 · Velin(约 14 min)· 洛灵讲
 
-### 3.1 命题:写 prompt 其实是个前端问题(2 min)
+### 3.0 引入:Context Engineering(4 min)
 
-- prompt 至今停在**字符串拼接 / Jinja 模板**阶段
-- 四个具体的痛,每个都是前端十年前就解决过的:
-  - 没有类型:改一个变量牵动整段,IDE 帮不上忙
-  - 没法组件化:复用一段只能复制粘贴
-  - 状态难管:输入变了要手动重拼
-- 转折:**如果你写过 Vue,这些 Vue 早就解决了**
-  - `<template>` 管排版 · `defineProps` 管输入 · `composables` 管状态
+- 发展时间线:Prompt Engineering(2022-23)→ RAG(2023-24)→ 2025.06 Tobi Lütke / Karpathy 表态 context engineering 更准 → 2025.09 Anthropic《Effective context engineering for AI agents》
+- 为什么需要:Agent 时代 prompt 只是 context 的一小块;context window 是有限资源(context rot);每轮都要重新组装
+- 拆解三个顶级 Agent 的 context 管理:
+  - **Codex**(OpenAI):`AGENTS.md` 分层拼接(全局 → repo → 子目录),超阈值自动 compaction
+  - **Hermes**(Nous Research):system prompt 三层组装(Stable / Context / Volatile),50% / 85% 双层压缩
+  - **OpenClaw**:一切皆 markdown(`SOUL.md` / `USER.md` / `MEMORY.md` / 每日日志),醒来先读文件
+- 共同观察:载体全是 **markdown 文件 + 字符串拼接**,没有类型、组件、响应式
+- 桥:context 的组装本质是个渲染问题,而渲染是前端最熟的事
 
-**Slide**:左边一坨字符串拼接的 prompt(标红痛点),右边对应的 Vue 机制
+**Slide**:时间线页 + Anthropic 对比图页(`public/ce-anthropic-2.png`)+ 三列拆解页 + 共同观察页
 
-### 3.2 Velin 是什么:用 `.vue` 写 prompt(3 min)
+### 3.1 我们自己的痛:AIRI 真实代码(2 min)
 
-- 一句话:**用 SFC 写 prompt,渲染出来的不是 DOM,是最终字符串**
-- 三种用法:
-  - Node / 浏览器里调一下 → 拿到最终字符串
-  - Vue 应用里 `usePrompt` → 跟着输入变化自动更新
-  - 同一份 SFC 同时驱动 UI 和 prompt
-- 关键转变:**prompt 从字符串变成结构化代码**
+- AIRI Telegram bot 旧版 `read-message.ts`:prompt 用 `+` 拼在 100 行业务代码里(git 历史 1c5c6fb 之前,一字未改)
+- 真实 bug:两句话拼接时漏了空格和换行,生产上跑了很久没人发现,因为没人能「预览」这段 prompt
+- 痛点对照 Vue 能力:排版 / 类型 / 复用 / 更新
+- 题眼:UI = f(state) 写了十年,prompt = f(context) 为什么还在手拼字符串
 
-**Slide**:一个最小 `.vue` prompt 文件 + 渲染出的字符串,并排
+**Slide**:真实代码页(带 click 高亮)+「前端十年前都解决过」对照页
+
+### 3.2 Velin 是什么(3 min)
+
+- shiki magic-move 三步:字符串拼接 → `action-read-messages.velin.md`(defineProps + 模板)→ 调用侧只剩一个有类型的函数调用(全部是 AIRI 真实代码)
+- 一句话:**用 SFC / Markdown 写 prompt,渲染出来的不是 DOM,是最终字符串**
+- 渐进式 use case(shiki magic-move 五步):纯文本 → 变量 `defineProps` → 逻辑 `v-if` → 复用组件 → 响应式 `usePrompt`
+- Playground 截图页(`public/velin-playground-crop.png`,velin.dev 当前不可用,图取自 repo README)
+
+**Slide**:两组 magic-move + playground 截图页
 
 ### 3.3 Demo:角色卡 / 人设 / 系统提示词的各种组合(4 min)
 
