@@ -12,7 +12,7 @@
 }
 
 .slidev-layout :not(pre) > code {
-  color: rgb(201, 158, 251);
+  color: rgb(134, 239, 172);
   background: #161616ee;
 }
 
@@ -128,7 +128,6 @@ iframe {
 
 .slidev-code {
   backdrop-filter: blur(10px);
-  border: 1px solid #eee1;
 }
 
 .rough-annotation > path[stroke-width='2'] {
