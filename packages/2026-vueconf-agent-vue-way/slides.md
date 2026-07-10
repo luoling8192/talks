@@ -477,7 +477,6 @@ const props = defineProps<{
 }>()
 </script>
 
-<template>
 You choose to read the messages from the group...
 
 Previous 30 messages (including what you said):
@@ -488,7 +487,6 @@ All the messages you requested to read:
 
 Relevant chat messages may help you recall the memories:
 {{ props.relevantChatMessages || 'No relevant messages' }}
-</template>
 ```
 
 ```ts

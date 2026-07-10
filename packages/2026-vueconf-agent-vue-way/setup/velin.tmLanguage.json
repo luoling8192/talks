@@ -5,15 +5,20 @@
   "aliases": ["velin-md"],
   "patterns": [
     { "include": "#script-block" },
-    { "include": "#comment" },
-    { "include": "#template-tag" },
-    { "include": "#component-tag" },
-    { "include": "#html-tag" },
-    { "include": "#interpolation" },
-    { "include": "#md-heading" },
-    { "include": "#md-bold" }
+    { "include": "#template" }
   ],
   "repository": {
+    "template": {
+      "patterns": [
+        { "include": "#comment" },
+        { "include": "#template-tag" },
+        { "include": "#component-tag" },
+        { "include": "#html-tag" },
+        { "include": "#interpolation" },
+        { "include": "#md-heading" },
+        { "include": "#md-bold" }
+      ]
+    },
     "script-block": {
       "begin": "(<)(script)\\b([^>]*)(>)",
       "beginCaptures": {
@@ -121,7 +126,13 @@
         "0": { "name": "punctuation.definition.interpolation.end.velin" }
       },
       "contentName": "meta.embedded.expression.typescript",
-      "patterns": [{ "include": "source.ts" }]
+      "patterns": [
+        {
+          "match": "\\b[$A-Za-z_][$\\w]*(?:\\.[$A-Za-z_][$\\w]*)*",
+          "name": "variable.parameter.ts"
+        },
+        { "include": "source.ts" }
+      ]
     },
     "md-heading": {
       "match": "^#{1,6}\\s.*$",
