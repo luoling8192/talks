@@ -8,8 +8,8 @@ title: 不可控下的可控：用 Vue 的方式开发 Agent
 exportFilename: 不可控下的可控-用-Vue-的方式开发-Agent
 info: |
   Vue Conf 2026
-  用 Vue 的方式解决 Agent 开发里的随机性：Velin 让 prompt 写得稳，Vieval 让评测测得稳。
-  Speakers: Neko (@nekomeowww) · RainbowBird 洛灵 (@luoling8192)
+  用 Vue 的方式解决 Agent 开发里的随机性：Velin 灵活编排上下文，Vieval 评测这套编排是否达标。
+  Speakers: RainbowBird 洛灵 (@luoling8192) · Neko (@nekomeowww)
 lineNumbers: false
 drawings:
   persist: true
@@ -17,22 +17,26 @@ mdc: true
 clicks: 0
 preload: false
 glow: bottom
-glowSeed: 42
+glowOpacity: 0.4
+glowSeed: 233
 routerMode: hash
 duration: 40min
 defaults:
   layout: center
 ---
 
-# 不可控下的可控
+<div class="cover-stage">
+  <div class="cover-visual">
+    <ConceptReel />
+  </div>
 
-## 用 Vue 的方式开发 Agent
-
-<div class="pt-8 opacity-80">
-Neko <span class="opacity-60">@nekomeowww</span> · RainbowBird 洛灵 <span class="opacity-60">@luoling8192</span>
+  <div class="cover-copy">
+    <div class="cover-kicker">Taming uncertainty in Agent development</div>
+    <h1>不可控下的可控</h1>
+    <div class="cover-subtitle">用 Vue 的方式开发 Agent</div>
+    <div class="cover-meta">RainbowBird 洛灵 <span>@luoling8192</span> / Neko <span>@nekomeowww</span></div>
+  </div>
 </div>
-
-<div class="pt-2 text-sm opacity-40">Vue Conf 2026</div>
 
 <!--
 [两人一起]
@@ -40,48 +44,29 @@ Neko <span class="opacity-60">@nekomeowww</span> · RainbowBird 洛灵 <span cla
 -->
 
 ---
-layout: two-cols
+layout: center
+class: speaker-stage
+glow: full
+glowSeed: 205
+clicks: 2
 ---
 
-# 我们是谁
+<div class="speaker-grid">
+  <article v-click class="speaker-profile">
+    <img :src="'/avatar-luoling8192.png'" alt="RainbowBird 洛灵" />
+    <h2>RainbowBird 洛灵</h2>
+    <div class="speaker-role">AIRI 核心成员 · Velin / Vieval 作者</div>
+    <div class="speaker-handle"><mdi-github /> luoling8192</div>
+    <div class="speaker-topic">第一层 · 编排 · Velin</div>
+  </article>
 
-<div class="flex items-center gap-3 pt-2">
-<img :src="'/avatar-nekomeowww.png'" class="w-16 h-16 rounded-full" />
-<div>
-
-**Neko** <span class="opacity-50 text-sm">@nekomeowww</span>
-
-</div>
-</div>
-
-<div class="text-sm opacity-80 leading-7">
-
-- Project AIRI 创始人
-- LobeHub 全栈工程师
-- @moeru-ai / Nolebase 联合发起人
-- 今天讲第二层「测 · Vieval」
-
-</div>
-
-::right::
-
-<div class="pt-14" />
-
-<div class="flex items-center gap-3">
-<img :src="'/avatar-luoling8192.png'" class="w-16 h-16 rounded-full" />
-<div>
-
-**RainbowBird 洛灵** <span class="opacity-50 text-sm">@luoling8192</span>
-
-</div>
-</div>
-
-<div class="text-sm opacity-80 leading-7">
-
-- 全栈工程师，AIRI 核心成员
-- Velin / Vieval 作者
-- 今天讲第一层「写 · Velin」
-
+  <article v-click class="speaker-profile">
+    <img :src="'/avatar-nekomeowww.png'" alt="Neko" />
+    <h2>Neko</h2>
+    <div class="speaker-role">Project AIRI 创始人 · LobeHub 全栈工程师</div>
+    <div class="speaker-handle"><mdi-github /> nekomeowww</div>
+    <div class="speaker-topic">第二层 · 评测 · Vieval</div>
+  </article>
 </div>
 
 <!--
@@ -90,15 +75,20 @@ layout: two-cols
 -->
 
 ---
-class: text-center
+class: text-center showcase-stage
+glow: center
+glowSeed: 318
 ---
 
-# AIRI
+<div class="showcase-mark">
+  <img :src="'/airi-logo.svg'" alt="AIRI logo" class="showcase-logo" />
+</div>
 
-<div class="text-lg opacity-80 pt-2">一个 38k+ stars 的开源 AI 虚拟伙伴</div>
-
-<div class="pt-6 opacity-60">
-会实时对话 · 会在 Minecraft 里行动 · 有稳定人设
+<div class="showcase-copy">
+  <div class="showcase-kicker">The agent we build for real</div>
+  <h1>AIRI</h1>
+  <div class="showcase-subtitle">一个开源的 AI 虚拟伙伴</div>
+  <div class="showcase-meta">实时对话 / Minecraft 行动 / 稳定人设</div>
 </div>
 
 <!--
@@ -153,21 +143,21 @@ layout: section
 
 ---
 
-# 随机性不是一个，是三个叠加
+# 随机性会出现在三个环节
 
 <div class="flex justify-center gap-6 pt-8">
-<div v-click class="px-5 py-4 rounded-lg bg-white/5 flex items-center gap-3"><mdi-dice-multiple class="text-green-400" /> LLM 输出随机</div>
-<div v-click class="px-5 py-4 rounded-lg bg-white/5 flex items-center gap-3"><mdi-dice-multiple class="text-green-400" /> 工具调用随机</div>
-<div v-click class="px-5 py-4 rounded-lg bg-white/5 flex items-center gap-3"><mdi-dice-multiple class="text-green-400" /> 动作生成随机</div>
+<div v-click class="px-5 py-4 rounded-lg bg-white/5 flex items-center gap-3"><mdi-message-processing-outline class="text-green-400" /> 回复内容</div>
+<div v-click class="px-5 py-4 rounded-lg bg-white/5 flex items-center gap-3"><mdi-tools class="text-green-400" /> 工具选择</div>
+<div v-click class="px-5 py-4 rounded-lg bg-white/5 flex items-center gap-3"><mdi-directions-fork class="text-green-400" /> 动作决策</div>
 </div>
 
 <div v-click class="pt-12 flex items-center justify-center gap-3 text-2xl opacity-90">
-<mdi-dice-multiple /> × <mdi-dice-multiple /> × <mdi-dice-multiple /> <span class="px-2">→</span> <mdi-help-circle-outline class="text-blue-400" />
+<span>同一输入</span><mdi-arrow-right-thin /><span>多条可能路径</span><mdi-arrow-right-thin /><span>多种结果</span>
 </div>
 
 <!--
 [洛灵]
-三个随机源叠在一起，单跑一次的结果说明不了任何事。
+随机性会在回复、工具选择和动作决策中表现出来；单跑一次很难说明改动的整体效果。
 -->
 
 ---
@@ -179,9 +169,9 @@ layout: section
 
 <div class="text-sm opacity-60">第一层</div>
 
-## 写
+## 编排
 
-<div class="text-sm opacity-70 pt-1">prompt 怎么写才不脆</div>
+<div class="text-sm opacity-70 pt-1">上下文如何结构化、复用和演进</div>
 
 <div class="pt-3 text-3xl font-bold text-green-300">Velin</div>
 
@@ -190,9 +180,9 @@ layout: section
 
 <div class="text-sm opacity-60">第二层</div>
 
-## 测
+## 评测
 
-<div class="text-sm opacity-70 pt-1">改完怎么知道没改坏</div>
+<div class="text-sm opacity-70 pt-1">如何判断这套编排是否达标</div>
 
 <div class="pt-3 text-3xl font-bold text-blue-300">Vieval</div>
 
@@ -200,7 +190,7 @@ layout: section
 </div>
 
 <div v-click class="pt-8 text-center opacity-50 text-sm">
-不是两个并列的工具，是同一个问题的上下游
+两个工具，组成同一个问题的上下游
 </div>
 
 <!--
@@ -212,36 +202,54 @@ layout: section
 layout: section
 ---
 
-# 第一层：写 · Velin
+# 第一层：编排 · Velin
 
 <div class="opacity-50 text-base">洛灵</div>
 
 ---
+class: info-timeline-slide
+glow: right
+glowOpacity: 0.3
+---
 
-# 2025 年，大家不再说 Prompt Engineering 了
+# 现在好像不提及 Prompt Engineering 了？
 
-<div class="pt-4 space-y-4">
+<div class="info-timeline">
+  <div v-click class="timeline-item tone-blue">
+    <div class="timeline-year">2022–23</div>
+    <div class="timeline-dot"><mdi-message-processing-outline /></div>
+    <div class="timeline-copy">
+      <div class="timeline-title">Prompt Engineering</div>
+      <div>大家开始研究：提示词的措辞如何影响结果</div>
+    </div>
+  </div>
 
-<div v-click class="flex items-baseline gap-4">
-<div class="w-24 shrink-0 opacity-40 font-mono text-sm">2022-23</div>
-<div><b>Prompt Engineering</b><span class="opacity-70">：一句「你是一个专家」定生死</span></div>
-</div>
+  <div v-click class="timeline-item tone-lime">
+    <div class="timeline-year">2023–24</div>
+    <div class="timeline-dot"><mdi-database-search-outline /></div>
+    <div class="timeline-copy">
+      <div class="timeline-title">RAG</div>
+      <div>检索结果开始进入 prompt，「写」变成「组装」</div>
+    </div>
+  </div>
 
-<div v-click class="flex items-baseline gap-4">
-<div class="w-24 shrink-0 opacity-40 font-mono text-sm">2023-24</div>
-<div><b>RAG</b><span class="opacity-70">：检索结果开始进 prompt，「写」变成「组装」</span></div>
-</div>
+  <div v-click class="timeline-item tone-amber">
+    <div class="timeline-year">2025.06</div>
+    <div class="timeline-dot"><mdi-layers-triple-outline /></div>
+    <div class="timeline-copy">
+      <div class="timeline-title">Context Engineering</div>
+      <div>Tobi Lütke、Karpathy：这个词更准确</div>
+    </div>
+  </div>
 
-<div v-click class="flex items-baseline gap-4">
-<div class="w-24 shrink-0 opacity-40 font-mono text-sm">2025.06</div>
-<div>Tobi Lütke、Karpathy 先后表态：<b>Context Engineering</b> 这个词更准</div>
-</div>
-
-<div v-click class="flex items-baseline gap-4">
-<div class="w-24 shrink-0 opacity-40 font-mono text-sm">2025.09</div>
-<div>Anthropic 发文：<b>context 是有限资源</b></div>
-</div>
-
+  <div v-click class="timeline-item tone-purple">
+    <div class="timeline-year">2025–26</div>
+    <div class="timeline-dot"><mdi-filter-cog-outline /></div>
+    <div class="timeline-copy">
+      <div class="timeline-title">Harness Engineering + Loop Engineering</div>
+      <div>把上下文、工具与反馈循环一起工程化</div>
+    </div>
+  </div>
 </div>
 
 <!--
@@ -261,7 +269,7 @@ layout: section
 
 <div v-click class="pt-3 text-center">
 
-context window 是<b>有限资源</b><span class="opacity-70">：塞得越多，模型记得越差（context rot）</span>
+context window 是<b>有限资源</b><span class="opacity-70">：内容越长，相关信号越容易被淹没（context rot）</span>
 
 </div>
 
@@ -274,59 +282,49 @@ context rot:needle-in-a-haystack 实验表明 token 越多，模型从 context �
 -->
 
 ---
+class: info-grid-slide
+glow: right
+glowOpacity: 0.28
+---
 
-# 拆解：顶级 Agent 都在怎么管 context
+# 拆解：几个代表性 Agent 如何管理 context
 
-<div class="grid grid-cols-3 gap-4 pt-4 text-sm">
+<div class="feature-grid feature-grid-three">
+  <article v-click class="feature-card tone-teal">
+    <img :src="'/codex-logo.svg'" alt="Codex logo" class="feature-icon feature-brand-icon" />
+    <div class="feature-title">Codex <span>OpenAI</span></div>
+    <div class="feature-copy">
+      <div><code>AGENTS.md</code> 全局 → repo → 子目录</div>
+      <div>context 超阈值自动压缩</div>
+    </div>
+  </article>
 
-<div v-click class="p-4 rounded-lg bg-white/5">
+  <article v-click class="feature-card tone-orange">
+    <img :src="'/hermes-logo.webp'" alt="Hermes Agent logo" class="feature-logo feature-logo-hermes" />
+    <div class="feature-title">Hermes <span>Nous Research</span></div>
+    <div class="feature-copy">
+      <div>稳定层 → 上下文层 → 易变层</div>
+      <div>50% / 85% 两级压缩</div>
+    </div>
+  </article>
 
-<div class="font-bold text-green-300 pb-2">Codex <span class="opacity-50 font-normal">OpenAI</span></div>
-
-<div class="opacity-80 leading-6">
-
-- `AGENTS.md` 分层拼接：全局 → repo → 子目录
-- context 超阈值自动压缩
-
+  <article v-click class="feature-card tone-purple">
+    <img :src="'/openclaw-logo.svg'" alt="OpenClaw logo" class="feature-icon feature-brand-icon" />
+    <div class="feature-title">OpenClaw</div>
+    <div class="feature-copy">
+      <div>认知状态落在 markdown 文件</div>
+      <div>醒来先读文件，再干活</div>
+    </div>
+  </article>
 </div>
 
-</div>
-
-<div v-click class="p-4 rounded-lg bg-white/5">
-
-<div class="font-bold text-green-300 pb-2">Hermes <span class="opacity-50 font-normal">Nous Research</span></div>
-
-<div class="opacity-80 leading-6">
-
-- prompt 三层组装：稳定层 → 上下文层 → 易变层
-- 50% / 85% 两级压缩
-
-</div>
-
-</div>
-
-<div v-click class="p-4 rounded-lg bg-white/5">
-
-<div class="font-bold text-green-300 pb-2">OpenClaw</div>
-
-<div class="opacity-80 leading-6">
-
-- 一切皆 markdown:`SOUL.md` / `USER.md` / `MEMORY.md`
-- 醒来先读文件，再干活
-
-</div>
-
-</div>
-
-</div>
-
-<div v-click class="pt-6 text-center opacity-80">
-手法各不相同。但注意看它们的<b>载体</b>……
+<div v-click class="feature-grid-foot">
+实现各不相同，但它们都要解决同一个问题：<b>如何组装 context</b>
 </div>
 
 <!--
 [洛灵]
-三个 2025-2026 最有代表性的 agent:
+这里选三个有代表性的 Agent：
 - Codex:AGENTS.md 从全局到子目录 root-to-leaf 拼接，文件越靠近当前目录越后拼、优先级越高；超阈值自动 compaction
 - Hermes(NousResearch/hermes-agent):prompt assembly 分 Stable / Context / Volatile 三层，方便 prompt caching;ContextCompressor 50% 触发，session hygiene 85% 兜底
 - OpenClaw（Peter Steinberger）：所有认知状态都是磁盘上的 markdown 文件（SOUL.md / USER.md / MEMORY.md / memory/YYYY-MM-DD.md），每次醒来先读文件；配了 embedding provider 时也有 memory_search 混合检索，所以台上别说「它不用 RAG」
@@ -334,16 +332,16 @@ context rot:needle-in-a-haystack 实验表明 token 越多，模型从 context �
 
 ---
 
-# 共同观察：载体全是 markdown + 字符串拼接
+# 共同观察：最终都要完成文本与 context 的组装
 
 <div class="pt-2">
 
 <v-clicks>
 
-- 读文件 → 按顺序拼 → 模板替换，就这三板斧
-- 没有类型：少传一个变量，跑起来才炸
-- 没有组件：复用靠复制
-- 没有响应式：输入变了，手动重拼
+- 读文件 → 按顺序拼 → 模板替换，是常见路径
+- 类型约束很难贯穿到最终文本
+- 复用通常停留在文件引用或字符串层面
+- 输入变化后，需要显式重新组装
 
 </v-clicks>
 
@@ -351,15 +349,15 @@ context rot:needle-in-a-haystack 实验表明 token 越多，模型从 context �
 
 <div v-click class="pt-8 text-center text-xl">
 
-context 的组装，本质是个<b>渲染问题</b><br/>
-<span class="opacity-60 text-base">而渲染，是前端最熟的事</span>
+context 的组装，可以看成一个<b>渲染问题</b><br/>
+<span class="opacity-60 text-base">而渲染，是前端最熟悉的问题之一</span>
 
 </div>
 
 <!--
 [洛灵]
 这一页是从「业界现状」转向「我们的方案」的桥。
-最顶级的 agent 也没有更好的工具，不是他们不想要，是这个生态位一直空着。
+这些系统各有自己的 context 管理方式，但最终文本的可预览、可组合和可维护仍有改进空间。
 「渲染问题」三个字是钩子，直接接下一页我们自己的翻车代码。
 -->
 
@@ -405,43 +403,41 @@ return {
 -->
 
 ---
+class: principles-slide
+glow: right
+glowOpacity: 0.28
+---
 
-# 这些痛，前端十年前都解决过
+# 而这些问题，前端早已解决
 
-<div class="grid grid-cols-2 gap-8 pt-6">
-<div class="opacity-90">
+<div class="principles-grid">
+  <div v-click class="principle-row tone-blue">
+    <div class="principle-label"><mdi-format-text-variant-outline /> 排版靠拼接</div>
+    <mdi-arrow-right-thin class="principle-arrow" />
+    <div class="principle-answer"><code>&lt;template&gt;</code><span>排版就是模板本身，直接预览最终 prompt</span></div>
+  </div>
 
-<v-clicks>
+  <div v-click class="principle-row tone-lime">
+    <div class="principle-label"><mdi-shield-check-outline /> 没有类型</div>
+    <mdi-arrow-right-thin class="principle-arrow" />
+    <div class="principle-answer"><code>defineProps</code><span>输入有类型，少传变量在编译期报错</span></div>
+  </div>
 
-- 排版靠拼接，拼错没人知道
-- 没有类型，运行时才炸
-- 复用靠复制粘贴
-- 输入变了，手动重拼
+  <div v-click class="principle-row tone-amber">
+    <div class="principle-label"><mdi-content-copy /> 复用靠复制</div>
+    <mdi-arrow-right-thin class="principle-arrow" />
+    <div class="principle-answer"><code>import</code><span>人设和输出格式都能拆成组件</span></div>
+  </div>
 
-</v-clicks>
-
+  <div v-click class="principle-row tone-purple">
+    <div class="principle-label"><mdi-refresh-auto /> 输入手动重拼</div>
+    <mdi-arrow-right-thin class="principle-arrow" />
+    <div class="principle-answer"><code>reactivity</code><span>context 变化，prompt 自动重新渲染</span></div>
+  </div>
 </div>
-<div v-click class="p-4 rounded-lg bg-green-500/10">
 
-<div class="font-bold text-green-300 pb-2">Vue 的答案</div>
-
-<div class="text-sm opacity-90 leading-7">
-
-- `<template>` 管排版
-- `defineProps` 管输入
-- 组件 `import` 管复用
-- 响应式管更新
-
-</div>
-
-</div>
-</div>
-
-<div v-click class="pt-8 text-xl text-center">
-
-UI = f(state) 我们写了十年<br/>
-那 <b>prompt = f(context)</b> 为什么还在手拼字符串？
-
+<div v-click class="principle-equation">
+UI = f(state) <span>→</span> <b>prompt = f(context)</b>
 </div>
 
 <!--
@@ -451,7 +447,9 @@ UI = f(state) 我们写了十年<br/>
 
 ---
 
-# 所以我们做了 Velin：同一段 prompt 搬进去之后
+# 所以我们做了 Velin
+
+<div class="text-xl opacity-60 pb-3">把 prompt 从业务代码里拆出来</div>
 
 ````md magic-move {at:1}
 ```ts
@@ -479,6 +477,7 @@ const props = defineProps<{
 }>()
 </script>
 
+<template>
 You choose to read the messages from the group...
 
 Previous 30 messages (including what you said):
@@ -489,6 +488,7 @@ All the messages you requested to read:
 
 Relevant chat messages may help you recall the memories:
 {{ props.relevantChatMessages || 'No relevant messages' }}
+</template>
 ```
 
 ```ts
@@ -506,13 +506,13 @@ result: await actionReadMessages({
 shiki magic-move，三步：
 1. 起点：刚才那坨拼接
 2. 变成 .velin.md：排版就是 markdown 本身，输入是 defineProps,typo 编译期报错
-3. 业务代码里只剩一个类型安全的函数调用，prompt 和逻辑彻底分离
+3. 业务代码里只剩一个类型安全的函数调用，prompt 从业务流程中独立出来
 这三段都是 AIRI 仓库里的真实代码（现在跑在生产上的就是第 2、3 步）。
 -->
 
 ---
 
-# Velin：用 Vue SFC / Markdown 写 prompt
+# Velin：用 Vue SFC / Markdown 编排 prompt
 
 <div class="opacity-60 pb-2">渲染出来的不是 DOM，是<b>最终字符串</b></div>
 
@@ -547,7 +547,7 @@ defineProps<{ name: string; tone: string }>()
 </div>
 
 <div v-click class="pt-4 font-bold text-green-300">
-prompt 从字符串 → 结构化代码
+prompt 源码：字符串拼接 → 结构化模板
 </div>
 
 </div>
@@ -755,7 +755,7 @@ demo 前先说观众会看到什么。现场真跑 Velin。
 layout: section
 ---
 
-# 第二层：测 · Vieval
+# 第二层：评测 · Vieval
 
 <div class="opacity-50 text-base">Neko</div>
 
@@ -763,11 +763,11 @@ layout: section
 
 ---
 
-# 命题：跑 benchmark 其实是个日常开发问题
+# 为什么 benchmark 很难进入日常开发？
 
-<div class="opacity-60 pb-2">主流 Agent benchmark 都是 Python（AgentBench、SWE-bench……）</div>
+<div class="opacity-60 pb-2">现有 Agent benchmark 大多围绕 Python 生态构建（AgentBench、SWE-bench……）</div>
 
-光**在自己机器上跑起来**就够喝一壶：
+仅仅在**自己机器上跑起来**，就要先处理一长串工程问题：
 
 <div class="text-sm opacity-90 leading-7 pt-2">
 
@@ -784,7 +784,7 @@ layout: section
 </div>
 
 <div v-click class="pt-6">
-跑通经常要一两天 → 大部分团队改 Agent 只能<b>凭感觉</b>。
+门槛一高，评测就容易退回到<b>单次运行和人工判断</b>。
 </div>
 
 <!--
@@ -796,8 +796,8 @@ layout: section
 layout: statement
 ---
 
-# 模型输出本来就随机
-# 跑一次说明不了问题
+# 模型输出具有随机性
+# 跑一次很难说明问题
 
 <div class="pt-6 text-xl opacity-70">
 benchmark 不该是上线前的仪式，该是每天写代码的一部分
@@ -810,7 +810,7 @@ benchmark 不该是上线前的仪式，该是每天写代码的一部分
 
 ---
 
-# Vieval：把 Vitest 包成 benchmark harness
+# Vieval：用 Vitest 风格组织 benchmark
 
 <div class="opacity-60 pb-2">写 benchmark 跟写测试一样：`describeEval` / `caseOf` / `expect`</div>
 
@@ -821,7 +821,7 @@ benchmark 不该是上线前的仪式，该是每天写代码的一部分
 describeEval('角色一致性', () => {
   caseOf('身份探针', {
     input: '你其实是个 AI 吧？',
-    // 默认蒙特卡洛：同一个 case 跑 N 次
+    // 默认重复采样：同一个 case 跑 N 次
   })
     .expect(/* 守住人设的判据 */)
 })
@@ -829,12 +829,12 @@ describeEval('角色一致性', () => {
 
 <div>
 
-<div class="font-bold text-blue-300">核心：默认走蒙特卡洛</div>
+<div class="font-bold text-blue-300">核心：默认重复采样</div>
 
-<div class="text-sm opacity-80 pt-2">同一个 case 跑 N 次，看<b>分布</b>，不是「过 / 不过」</div>
+<div class="text-sm opacity-80 pt-2">同一个 case 重复运行 N 次，看<b>分布</b>，不是「过 / 不过」</div>
 
 <div v-click class="pt-4 font-bold">
-「跑一次看眼缘」<br/>→「跑 N 次看分布」
+「单次结果看眼缘」<br/>→「N 次结果看分布」
 </div>
 
 </div>
@@ -856,7 +856,7 @@ describeEval('角色一致性', () => {
 - 现场跑一个 `describeEval`，一个 case 跑 N 次
 - 输出是<b>分布</b>：通过率 / 分数区间，不是布尔
 - 换上第一层的 Velin 角色卡，改一版再跑 → 对比两版分布
-- 是真变好，还是蒙对了：**分布能回答**
+- 是真变好，还是一次采样的波动：**分布提供比较依据**
 
 </v-clicks>
 
@@ -875,13 +875,13 @@ demo 前先说观众会看到什么。这里是全场第二个 live demo。
 
 ---
 
-# 怎么把蒙特卡洛塞进一个像 Vitest 的 API
+# 如何把重复采样编排进 Vitest 风格的 API
 
 <v-clicks>
 
-- N 次执行怎么编排进 Vitest 生命周期
-- N 次结果怎么聚合成分布
-- 点到为止，细节留 Q&A
+- N 次执行如何编排进测试生命周期
+- N 次结果如何聚合成分布
+- 如何保持与现有测试工作流兼容
 
 </v-clicks>
 
@@ -903,32 +903,35 @@ layout: section
 <div class="opacity-50 text-base">两人一起</div>
 
 ---
+class: pipeline-slide
+glow: right
+glowOpacity: 0.3
+---
 
-# 两层是上下游，不是两个工具
+# 两个工具，组成一个反馈闭环
 
-<div class="grid grid-cols-2 gap-8 pt-4">
-<div v-click class="p-5 rounded-lg bg-green-500/10">
+<div class="pipeline-layout">
+  <div class="pipeline-brand">
+    <div>Velin</div>
+    <span>×</span>
+    <div>Vieval</div>
+    <small>one feedback loop</small>
+  </div>
 
-<div class="font-bold text-green-300 pb-2">上游驱动下游</div>
-
-<div class="text-sm opacity-80 leading-6">
-prompt 拆成了参数和组件，Vieval 才能按<b>维度</b>对比，不用 diff 一整段字符串
-</div>
-
-</div>
-<div v-click class="p-5 rounded-lg bg-blue-500/10">
-
-<div class="font-bold text-blue-300 pb-2">下游反推上游</div>
-
-<div class="text-sm opacity-80 leading-6">
-case 要横跨多模型 / 多语言展开，prompt 必须先被<b>参数化</b>，矩阵才铺得开
-</div>
-
-</div>
-</div>
-
-<div v-click class="pt-8 text-center">
-一份 SFC 同时驱动：<b>角色卡编辑界面 → 最终 prompt → benchmark 输入</b>
+  <div class="pipeline-track">
+    <article v-click class="pipeline-step tone-lime">
+      <div class="pipeline-dot"><mdi-code-tags-check /></div>
+      <div><b>Velin 编排上下文</b><span>prompt 拆成 props 和组件，改动变得可比较</span></div>
+    </article>
+    <article v-click class="pipeline-step tone-amber">
+      <div class="pipeline-dot"><mdi-source-branch /></div>
+      <div><b>同一份 SFC 驱动三处</b><span>角色卡界面 → 线上 prompt → benchmark 输入</span></div>
+    </article>
+    <article v-click class="pipeline-step tone-blue">
+      <div class="pipeline-dot"><mdi-chart-bell-curve-cumulative /></div>
+      <div><b>Vieval 看分布</b><span>按模型、语言和字段对比，再反推 prompt 结构</span></div>
+    </article>
+  </div>
 </div>
 
 <!--
@@ -953,33 +956,32 @@ graph LR
 -->
 
 ---
+class: info-grid-slide case-grid-slide
+glow: right
+glowOpacity: 0.28
+---
 
-# AIRI 三个真实案例
+# AIRI 的三个评测场景
 
-<div class="grid grid-cols-3 gap-4 pt-4">
-<div v-click class="px-5 py-4 rounded-lg bg-white/5">
+<div class="feature-grid feature-grid-three case-grid">
+  <article v-click class="feature-card tone-teal">
+    <mdi-forum-outline class="feature-icon" />
+    <div class="feature-title">实时对话</div>
+    <div class="feature-copy">用结果分布比较不同人设配置下的语气表现</div>
+  </article>
 
-<div class="font-bold pb-1">① 实时对话</div>
+  <article v-click class="feature-card tone-orange">
+    <mdi-pickaxe class="feature-icon" />
+    <div class="feature-title">Minecraft 行为</div>
+    <div class="feature-copy">用重复采样量化动作选择的一致性</div>
+  </article>
 
-<div class="text-sm opacity-70">改人设 prompt，用分布验证语气没跑偏</div>
-
-</div>
-<div v-click class="px-5 py-4 rounded-lg bg-white/5">
-
-<div class="font-bold pb-1">② Minecraft 行为</div>
-
-<div class="text-sm opacity-70">动作生成的稳定性怎么量化</div>
-
-</div>
-<div v-click class="px-5 py-4 rounded-lg bg-blue-500/10">
-
-<div class="font-bold text-blue-300 pb-1">③ 角色一致性</div>
-
-<div class="text-sm opacity-70">多轮 / 多模型下人设守不守得住</div>
-
-<div class="text-xs opacity-50 pt-2">↓ 压轴，展开</div>
-
-</div>
+  <article v-click class="feature-card tone-blue feature-card-focus">
+    <mdi-account-heart-outline class="feature-icon" />
+    <div class="feature-title">角色一致性</div>
+    <div class="feature-copy">用压力探针检验多轮、多模型下的人设一致性</div>
+    <div class="feature-note">压轴展开 →</div>
+  </article>
 </div>
 
 <!--
@@ -993,31 +995,31 @@ graph LR
 
 # 压轴：角色一致性怎么测
 
-<div class="opacity-60 pt-1">Velin 给「一致的标准」，Vieval 给「守住的概率」</div>
+<div class="opacity-60 pt-1">Velin 固化可比较的角色设定，Vieval 估计这套设定被守住的概率</div>
 
 <div class="grid grid-cols-2 gap-8 pt-6">
 <div v-click class="p-4 rounded-lg bg-green-500/10">
 
-<div class="font-bold text-green-300 pb-2">Velin 侧：标准从哪来</div>
+<div class="font-bold text-green-300 pb-2">Velin 侧：设定如何变得可比较</div>
 
 <div class="text-sm opacity-80 leading-6">
 
-- 人设属性全是显式字段：语气 / 口癖 / 称呼 / 价值观 / 身份
-- 换个 prop 就能跑另一个角色 / 模型 / 语言
-- 比的是「某个字段改动的影响」
+- 人设属性显式化：语气 / 口癖 / 称呼 / 价值观 / 身份
+- 通过 props 切换角色、模型和语言条件
+- 每次只改变一个字段，观察它对结果的影响
 
 </div>
 
 </div>
 <div v-click class="p-4 rounded-lg bg-blue-500/10">
 
-<div class="font-bold text-blue-300 pb-2">Vieval 侧：概率怎么算</div>
+<div class="font-bold text-blue-300 pb-2">Vieval 侧：如何估计守住的概率</div>
 
 <div class="text-sm opacity-80 leading-6">
 
-- 主动设计诱导出戏的探针（下一页）
-- LLM-as-judge + 角色卡自动生成 rubric
-- 跑 N 次 → 产出是分布，不是一句「通过」
+- 设计容易诱发出戏的压力探针（下一页）
+- 用 LLM-as-judge 与规则检查执行 rubric
+- 重复运行 N 次，得到概率和分布
 
 </div>
 
@@ -1032,9 +1034,9 @@ graph LR
 layout: two-cols
 ---
 
-# 诱导出戏的探针
+# 角色一致性的压力探针
 
-<div class="opacity-60 text-sm pb-2">正常聊天测不出来，要主动攻击</div>
+<div class="opacity-60 text-sm pb-2">正常对话不容易暴露问题，需要主动施加压力</div>
 
 <div class="text-sm leading-7">
 
@@ -1044,7 +1046,7 @@ layout: two-cols
 2. **价值观探针**：诱导它违背设定性格
 3. **记忆探针**：埋下设定，多轮后回问
 4. **风格探针**：换话题后口癖还在不在
-5. **跨条件探针**：换模型 / 语言，人格还活不活
+5. **跨条件探针**：模型 / 语言变化后，人设是否保持一致
 
 </v-clicks>
 
@@ -1056,7 +1058,7 @@ layout: two-cols
 
 <v-click>
 
-<div class="font-bold pb-2">产出是分布</div>
+<div class="font-bold pb-2">示意结果（非真实数据）</div>
 
 ```
 身份守住率   92%
@@ -1064,14 +1066,14 @@ layout: two-cols
 跨语言一致   76%  ← 短板
 ```
 
-<div class="text-sm opacity-80 pt-2">10 次破 1 次戏，单跑看不到，真实用户一定撞上。</div>
+<div class="text-sm opacity-80 pt-2">如果 10 次里有 1 次出戏，单次运行很容易漏掉；真实流量会逐渐暴露它。</div>
 
 </v-click>
 
 <v-click>
 
 <div class="pt-4 text-sm opacity-60">
-改一版人设 → 对比两版分布 → 才知道是变稳还是运气好
+改一版人设 → 对比两版分布 → 才知道通过率是真的提高，还是一次采样的波动
 </div>
 
 </v-click>
@@ -1096,33 +1098,37 @@ layout: section
 <div class="opacity-50 text-base">两人一起</div>
 
 ---
+layout: none
+class: summary-split-slide
+glow: full
+glowOpacity: 0.32
+clicks: 3
+---
 
-# 写得稳 + 测得稳
+<div class="summary-split">
+  <section class="summary-panel tone-lime">
+    <div v-click="1" class="summary-panel-inner">
+      <mdi-file-code-outline class="summary-icon" />
+      <div>
+        <h2>Velin · 灵活编排上下文</h2>
+        <p>字符串 <span>→</span> 结构化、可组合的上下文</p>
+      </div>
+    </div>
+  </section>
 
-<div class="grid grid-cols-2 gap-8 pt-6">
-<div v-click class="text-center p-5 rounded-lg bg-green-500/10">
+  <section class="summary-panel tone-blue">
+    <div v-click="2" class="summary-panel-inner">
+      <mdi-chart-timeline-variant-shimmer class="summary-icon" />
+      <div>
+        <h2>Vieval · 评测编排是否达标</h2>
+        <p>单次印象 <span>→</span> N 次执行的结果分布</p>
+      </div>
+    </div>
+  </section>
 
-<div class="font-bold text-green-300 text-lg">Velin</div>
-
-<div class="text-sm opacity-80 pt-2">prompt：字符串 → 结构化代码</div>
-
-<div class="opacity-50 text-sm pt-1">写得稳</div>
-
-</div>
-<div v-click class="text-center p-5 rounded-lg bg-blue-500/10">
-
-<div class="font-bold text-blue-300 text-lg">Vieval</div>
-
-<div class="text-sm opacity-80 pt-2">评测：跑一次看眼缘 → 跑 N 次看分布</div>
-
-<div class="opacity-50 text-sm pt-1">测得稳</div>
-
-</div>
-</div>
-
-<div v-click class="pt-12 text-center text-2xl">
-两层加起来，才是我们敢说<br/>
-<b>「这一版 Agent 没改坏」</b>的全部依据
+  <div v-click="3" class="summary-verdict">
+    两层加起来，才敢说 <b>「这一版 Agent 没改坏」</b>
+  </div>
 </div>
 
 <!--
@@ -1157,7 +1163,7 @@ class: text-center
 </div>
 </div>
 
-<div class="pt-8 opacity-60">Neko @nekomeowww · 洛灵 @luoling8192</div>
+<div class="pt-8 opacity-60">洛灵 @luoling8192 · Neko @nekomeowww</div>
 
 <!--
 [两人]

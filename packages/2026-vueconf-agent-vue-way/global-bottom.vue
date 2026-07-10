@@ -7,7 +7,7 @@
  * Properties:
  * - glow: 'left' | 'right' | 'top' | 'bottom' | 'full' -  Distribution of the polygons points
  * - glowOpacity: number - Opacity of the polygons (4)
- * - glowHue: number - Hue shift for the polygons (default: 0)
+ * - glowHue: number - Optional per-slide hue override
  * - glowSeed: string | false - Seed for the stable random distribution (default: 'default')
  */
 
@@ -35,7 +35,29 @@ export type Distribution
 const formatter = computed(() => (currentSlideRoute.value.meta?.slide as any)?.frontmatter || {})
 const distribution = computed(() => (formatter.value.glow || 'full') as Distribution)
 const opacity = computed<number>(() => +(formatter.value.glowOpacity ?? 0.4))
-const hue = computed<number>(() => +(formatter.value.glowHue || 0))
+
+// Keep the deck Velin-green through its section opener, then progress to
+// Vieval-yellow exactly when the Vieval section begins.
+const hueProgression = {
+  from: 105,
+  to: 0,
+  startSlide: 8,
+  endSlide: 22,
+} as const
+
+const hue = computed<number>(() => {
+  const explicitHue = formatter.value.glowHue
+  if (explicitHue !== undefined && explicitHue !== null && explicitHue !== '')
+    return +explicitHue
+
+  const { from, to, startSlide, endSlide } = hueProgression
+
+  if (endSlide <= startSlide)
+    return to
+
+  const progress = Math.min(1, Math.max(0, (currentSlideRoute.value.no - startSlide) / (endSlide - startSlide)))
+  return from + (to - from) * progress
+})
 const seed = computed<string>(() => (formatter.value.glowSeed === 'false' || formatter.value.glowSeed === false)
   ? Date.now().toString()
   : formatter.value.glowSeed || 'default',
@@ -163,29 +185,29 @@ const poly3 = usePloy(3)
     >
       <template v-if="theme === 'light'">
         <div
-          class="clip bg-gradient-to-r from-[#00DC82] to-white/10"
+          class="clip bg-gradient-to-r from-[#facc15] to-[#eab308]"
           :style="{ 'clip-path': `polygon(${poly1})`, 'opacity': opacity }"
         />
         <div
-          class="clip bg-gradient-to-l from-[#2f96ad] to-white/10"
+          class="clip bg-gradient-to-l from-[#facc15] to-[#eab308]"
           :style="{ 'clip-path': `polygon(${poly2})`, 'opacity': opacity }"
         />
         <div
-          class="clip bg-gradient-to-t from-lime to-white/10"
+          class="clip bg-gradient-to-t from-[#facc15] to-[#eab308]"
           :style="{ 'clip-path': `polygon(${poly3})`, 'opacity': 0.2 }"
         />
       </template>
       <template v-else>
         <div
-          class="clip bg-gradient-to-r from-[#00DC82] to-white/10"
+          class="clip bg-gradient-to-r from-[#facc15] to-[#eab308]"
           :style="{ 'clip-path': `polygon(${poly1})`, 'opacity': opacity }"
         />
         <div
-          class="clip bg-gradient-to-l from-[#2f96ad] to-white/10"
+          class="clip bg-gradient-to-l from-[#facc15] to-[#eab308]"
           :style="{ 'clip-path': `polygon(${poly2})`, 'opacity': opacity }"
         />
         <div
-          class="clip bg-gradient-to-t from-lime to-white/10"
+          class="clip bg-gradient-to-t from-[#facc15] to-[#eab308]"
           :style="{ 'clip-path': `polygon(${poly3})`, 'opacity': 0.2 }"
         />
       </template>
