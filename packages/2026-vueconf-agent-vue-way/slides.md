@@ -22,7 +22,7 @@ glowSeed: 233
 routerMode: hash
 duration: 40min
 defaults:
-  layout: center
+  layout: default
 ---
 
 <div class="cover-stage">
@@ -53,19 +53,17 @@ clicks: 2
 
 <div class="speaker-grid">
   <article v-click class="speaker-profile">
-    <img :src="'/avatar-luoling8192.png'" alt="RainbowBird 洛灵" />
-    <h2>RainbowBird 洛灵</h2>
-    <div class="speaker-role">AIRI 核心成员 · Velin / Vieval 作者</div>
-    <div class="speaker-handle"><mdi-github /> luoling8192</div>
-    <div class="speaker-topic">第一层 · 编排 · Velin</div>
+    <img :src="'/avatar-nekomeowww.png'" alt="Neko" />
+    <h2>Neko</h2>
+    <div class="speaker-role">Project AIRI 创始人 · Vieval 作者</div>
+    <div class="speaker-handle"><mdi-github /> nekomeowww</div>
   </article>
 
   <article v-click class="speaker-profile">
-    <img :src="'/avatar-nekomeowww.png'" alt="Neko" />
-    <h2>Neko</h2>
-    <div class="speaker-role">Project AIRI 创始人 · LobeHub 全栈工程师</div>
-    <div class="speaker-handle"><mdi-github /> nekomeowww</div>
-    <div class="speaker-topic">第二层 · 评测 · Vieval</div>
+    <img :src="'/avatar-luoling8192.png'" alt="RainbowBird 洛灵" />
+    <h2>RainbowBird 洛灵</h2>
+    <div class="speaker-role">AIRI 核心成员 · Velin 作者</div>
+    <div class="speaker-handle"><mdi-github /> luoling8192</div>
   </article>
 </div>
 
@@ -75,6 +73,7 @@ clicks: 2
 -->
 
 ---
+layout: center
 class: text-center showcase-stage
 glow: center
 glowSeed: 318
@@ -299,6 +298,15 @@ glowOpacity: 0.28
     </div>
   </article>
 
+  <article v-click class="feature-card tone-purple">
+    <img :src="'/openclaw-logo.svg'" alt="OpenClaw logo" class="feature-icon feature-brand-icon" />
+    <div class="feature-title">OpenClaw</div>
+    <div class="feature-copy">
+      <div>认知状态落在 markdown 文件</div>
+      <div>醒来先读文件，再干活</div>
+    </div>
+  </article>
+
   <article v-click class="feature-card tone-orange">
     <img :src="'/hermes-logo.webp'" alt="Hermes Agent logo" class="feature-logo feature-logo-hermes" />
     <div class="feature-title">Hermes <span>Nous Research</span></div>
@@ -308,14 +316,6 @@ glowOpacity: 0.28
     </div>
   </article>
 
-  <article v-click class="feature-card tone-purple">
-    <img :src="'/openclaw-logo.svg'" alt="OpenClaw logo" class="feature-icon feature-brand-icon" />
-    <div class="feature-title">OpenClaw</div>
-    <div class="feature-copy">
-      <div>认知状态落在 markdown 文件</div>
-      <div>醒来先读文件，再干活</div>
-    </div>
-  </article>
 </div>
 
 <div v-click class="feature-grid-foot">

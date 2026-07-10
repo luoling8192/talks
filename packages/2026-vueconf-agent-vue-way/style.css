@@ -6,6 +6,10 @@
   --slidev-code-padding: 8px 10px;
   --slidev-code-background: #16161680 !important;
   --stage-ink: #121212;
+  --deck-content-pad-x: 4rem;
+  --deck-content-pad-top: 3.15rem;
+  --deck-content-pad-bottom: 2.75rem;
+  --deck-title-body-gap: 1.35rem;
 }
 
 html,
@@ -19,6 +23,40 @@ body,
   font-family: 'DM Sans', 'Avenir Next', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
   font-size: 1.1rem;
   line-height: 1.55;
+}
+
+/*
+ * Deck layout system
+ *
+ * Content slides share one top-left frame. Centering is reserved for slides
+ * that explicitly opt into cover, center, section, statement, end, or none.
+ */
+.slidev-layout.default,
+.slidev-layout.two-columns {
+  padding: var(--deck-content-pad-top) var(--deck-content-pad-x) var(--deck-content-pad-bottom);
+  text-align: left;
+}
+
+.slidev-layout.default > h1,
+.slidev-layout.two-columns > h1 {
+  max-width: 58rem;
+  margin: 0;
+}
+
+.slidev-layout.default > h1 + [class*='pt-'],
+.slidev-layout.two-columns > h1 + [class*='pt-'] {
+  padding-top: var(--deck-title-body-gap) !important;
+}
+
+.slidev-layout.default > h1 + .opacity-60,
+.slidev-layout.two-columns > h1 + .opacity-60 {
+  margin-top: 0.45rem;
+  padding-bottom: 0 !important;
+}
+
+.slidev-layout.default > h1 + .opacity-60 + *,
+.slidev-layout.two-columns > h1 + .opacity-60 + * {
+  margin-top: 1.15rem;
 }
 
 .slidev-layout h1 {
