@@ -33,7 +33,7 @@ defaults:
   <div :class="['flex flex-col items-center justify-center gap-4']">
     <div :class="['text-white/30 text-xl']">Taming uncertainty in Agent development</div>
     <div :class="['m-0 mt-1 text-white text-6xl leading-none']">不可控下的可控</div>
-    <div :class="['mt-0.6 text-white/82 text-1.5rem']">用 Vue 的方式开发 Agent</div>
+    <div :class="['mt-1 text-white/82 text-2xl']">用 Vue 的方式开发 Agent</div>
   </div>
 </div>
 
@@ -52,17 +52,31 @@ clicks: 2
 
 <div :class="['grid grid-cols-2 gap-28 items-start']">
   <article v-click :class="['flex flex-col items-center text-center']">
-    <img :src="'/avatar-nekomeowww.png'" alt="Neko" :class="['w-50 h-50 mb-4 object-cover rounded-full', 'border border-white/12 shadow-[0_1.25rem_4rem_rgb(0_0_0_/_24%)]']" />
-    <h2 :class="['m-0 text-white text-2rem leading-1.15 tracking-0']">Neko</h2>
-    <div :class="['mt-1.8 text-white/68 text-0.93rem']">Project AIRI 创始人 · Vieval 作者</div>
-    <div :class="['mt-3.2 flex items-center gap-1.6', 'text-white/78 text-0.88rem font-mono underline decoration-dashed decoration-white/45 underline-offset-3']"><mdi-github /> nekomeowww</div>
+    <img :src="'/avatar-nekomeowww.png'" alt="Neko" :class="['w-50 h-50 mb-4 object-cover rounded-full']" />
+    <h2 :class="['m-0 text-white text-3xl leading-tight tracking-0']">Neko</h2>
+    <div :class="['mt-2 text-white/68 text-sm']">Project AIRI 创始人 · Vieval 作者</div>
+    <div
+      :class="[
+        'mt-3 flex items-center gap-2',
+        'text-white/78 text-sm font-mono underline decoration-dashed decoration-white/45 underline-offset-3',
+      ]"
+    >
+      <span :class="['i-mdi-github']" /> nekomeowww
+    </div>
   </article>
 
   <article v-click :class="['flex flex-col items-center text-center']">
-    <img :src="'/avatar-luoling8192.png'" alt="RainbowBird 洛灵" :class="['w-50 h-50 mb-4 object-cover rounded-full', 'border border-white/12 shadow-[0_1.25rem_4rem_rgb(0_0_0_/_24%)]']" />
-    <h2 :class="['m-0 text-white text-2rem leading-1.15 tracking-0']">RainbowBird 洛灵</h2>
-    <div :class="['mt-1.8 text-white/68 text-0.93rem']">AIRI 核心成员 · Velin 作者</div>
-    <div :class="['mt-3.2 flex items-center gap-1.6', 'text-white/78 text-0.88rem font-mono underline decoration-dashed decoration-white/45 underline-offset-3']"><mdi-github /> luoling8192</div>
+    <img :src="'/avatar-luoling8192.png'" alt="RainbowBird 洛灵" :class="['w-50 h-50 mb-4 object-cover rounded-full']" />
+    <h2 :class="['m-0 text-white text-3xl leading-tight tracking-0']">RainbowBird 洛灵</h2>
+    <div :class="['mt-2 text-white/68 text-sm']">AIRI 核心成员 · Velin 作者</div>
+    <div
+      :class="[
+        'mt-3 flex items-center gap-2',
+        'text-white/78 text-sm font-mono underline decoration-dashed decoration-white/45 underline-offset-3',
+      ]"
+    >
+      <span :class="['i-mdi-github']" /> luoling8192
+    </div>
   </article>
 </div>
 
@@ -78,17 +92,17 @@ glow: center
 glowSeed: 318
 ---
 
-<div :class="['grid w-full h-full grid-cols-[0.9fr_1.1fr] gap-16 items-center']">
-<div :class="['grid place-items-center text-white/72 text-14rem', 'drop-shadow-[0_1rem_4rem_rgb(0_0_0_/_25%)]']">
-  <img :src="'/airi-logo.svg'" alt="AIRI logo" :class="['w-60 h-60 object-cover rounded-15', 'border border-white/10 shadow-[0_1.5rem_5rem_rgb(0_0_0_/_28%)]']" />
-</div>
+<div :class="['grid w-full h-full grid-cols-[5fr_6fr] gap-16 items-center']">
+  <div :class="['grid place-items-center text-white/72 text-14rem']">
+    <img :src="'/airi-logo.svg'" alt="AIRI logo" :class="['w-60 h-60 object-cover rounded-15']" />
+  </div>
 
-<div :class="['flex flex-col justify-center']">
-  <div :class="['text-white/30 text-base tracking-0.02em']">The agent we build for real</div>
-  <h1 :class="['m-0 mt-0.8 text-white text-5rem leading-none tracking--0.035em']">AIRI</h1>
-  <div :class="['mt-3.4 text-white/78 text-1.3rem']">一个开源的 AI 虚拟伙伴</div>
-  <div :class="['mt-4.4 text-white/42 text-0.9rem']">实时对话 / Minecraft 行动 / 稳定人设</div>
-</div>
+  <div :class="['flex flex-col justify-center']">
+    <div :class="['text-white/30 text-base tracking-normal']">The agent we build for real</div>
+    <h1 :class="['m-0 mt-1 text-white text-7xl leading-none tracking-tight']">AIRI</h1>
+    <div :class="['mt-3 text-white/78 text-xl']">一个开源的 AI 虚拟伙伴</div>
+    <div :class="['mt-4 text-white/42 text-sm']">实时对话 / Minecraft 行动 / 稳定人设</div>
+  </div>
 </div>
 
 <!--
@@ -100,9 +114,16 @@ glowSeed: 318
 
 ---
 layout: section
+class: flex justify-center items-center gap-20 text-xl
 ---
 
-# 1. 一个所有人都熟的处境
+<div
+  text-6xl
+  :class="$clicks < 1 ? 'text-white' : 'translate-y--18 scale-40 text-white/30'"
+  transition duration-500 ease-in-out
+>
+  <span>你也遇到过吗？</span>
+</div>
 
 <!--
 [两人任一，建议洛灵]
@@ -114,20 +135,14 @@ layout: section
 # 改一行 prompt，跑两次翻车
 
 <div class="grid grid-cols-2 gap-8 pt-8">
-<div v-click :class="['px-5 py-4 rounded-lg', 'border border-white/8 bg-green-500/10 shadow-[inset_0_1px_0_rgb(255_255_255_/_4%)] backdrop-blur-[12px]']">
-
-<div class="font-bold flex items-center gap-2"><mdi-check-circle class="text-green-400" /> 第 1 次运行</div>
-
-<div class="text-sm opacity-70 pt-2">结果还行，以为改对了</div>
-
-</div>
-<div v-click :class="['px-5 py-4 rounded-lg', 'border border-white/8 bg-red-500/10 shadow-[inset_0_1px_0_rgb(255_255_255_/_4%)] backdrop-blur-[12px]']">
-
-<div class="font-bold flex items-center gap-2"><mdi-close-circle class="text-red-400" /> 第 2 次运行</div>
-
-<div class="text-sm opacity-70 pt-2">同一段 prompt，翻车</div>
-
-</div>
+  <div v-click :class="['px-5 py-4 rounded-lg', 'bg-green-500/10']">
+    <div class="font-bold flex items-center gap-2"><span :class="['i-mdi-check-circle text-green-400']" /> 第 1 次运行</div>
+    <div class="text-sm opacity-70 pt-2">结果还行，以为改对了</div>
+  </div>
+  <div v-click :class="['px-5 py-4 rounded-lg', 'bg-red-500/10']">
+    <div class="font-bold flex items-center gap-2"><span :class="['i-mdi-close-circle text-red-400']" /> 第 2 次运行</div>
+    <div class="text-sm opacity-70 pt-2">同一段 prompt，翻车</div>
+  </div>
 </div>
 
 <div v-click class="pt-10 text-xl">
@@ -142,17 +157,29 @@ layout: section
 -->
 
 ---
+glowSeed: 2349
+---
 
 # 随机性会出现在三个环节
 
 <div class="flex justify-center gap-6 pt-8">
-<div v-click :class="['px-5 py-4 rounded-lg flex items-center gap-3', 'border border-white/8 bg-white/5 shadow-[inset_0_1px_0_rgb(255_255_255_/_4%)] backdrop-blur-[12px]']"><mdi-message-processing-outline class="text-green-400" /> 回复内容</div>
-<div v-click :class="['px-5 py-4 rounded-lg flex items-center gap-3', 'border border-white/8 bg-white/5 shadow-[inset_0_1px_0_rgb(255_255_255_/_4%)] backdrop-blur-[12px]']"><mdi-tools class="text-green-400" /> 工具选择</div>
-<div v-click :class="['px-5 py-4 rounded-lg flex items-center gap-3', 'border border-white/8 bg-white/5 shadow-[inset_0_1px_0_rgb(255_255_255_/_4%)] backdrop-blur-[12px]']"><mdi-directions-fork class="text-green-400" /> 动作决策</div>
+  <div v-click :class="['px-5 py-4 rounded-lg flex items-center gap-3', 'bg-white/5']">
+    <span :class="['i-mdi-message-processing-outline text-green-400']" /> 回复内容
+  </div>
+  <div v-click :class="['px-5 py-4 rounded-lg flex items-center gap-3', 'bg-white/5']">
+    <span :class="['i-mdi-tools text-green-400']" /> 工具选择
+  </div>
+  <div v-click :class="['px-5 py-4 rounded-lg flex items-center gap-3', 'bg-white/5']">
+    <span :class="['i-mdi-directions-fork text-green-400']" /> 动作决策
+  </div>
 </div>
 
 <div v-click class="pt-12 flex items-center justify-center gap-3 text-2xl opacity-90">
-<span>同一输入</span><mdi-arrow-right-thin /><span>多条可能路径</span><mdi-arrow-right-thin /><span>多种结果</span>
+  <span>同一输入</span>
+  <span :class="['i-mdi-arrow-right-thin']" />
+  <span>多条可能路径</span>
+  <span :class="['i-mdi-arrow-right-thin']" />
+  <span>多种结果</span>
 </div>
 
 <!--
@@ -161,11 +188,13 @@ layout: section
 -->
 
 ---
+glowSeed: 2506
+---
 
 # 我们把不确定性拆成两层
 
 <div class="grid grid-cols-2 gap-10 pt-10">
-<div v-click :class="['p-6 rounded-lg text-center', 'border border-white/8 bg-green-500/10 shadow-[inset_0_1px_0_rgb(255_255_255_/_4%)] backdrop-blur-[12px]']">
+  <div v-click :class="['p-6 rounded-lg text-center', 'bg-green-500/10']">
 
 <div class="text-sm opacity-60">第一层</div>
 
@@ -175,8 +204,8 @@ layout: section
 
 <div class="pt-3 text-3xl font-bold text-green-300">Velin</div>
 
-</div>
-<div v-click :class="['p-6 rounded-lg text-center', 'border border-white/8 bg-blue-500/10 shadow-[inset_0_1px_0_rgb(255_255_255_/_4%)] backdrop-blur-[12px]']">
+  </div>
+  <div v-click :class="['p-6 rounded-lg text-center', 'bg-blue-500/10']">
 
 <div class="text-sm opacity-60">第二层</div>
 
@@ -186,7 +215,7 @@ layout: section
 
 <div class="pt-3 text-3xl font-bold text-blue-300">Vieval</div>
 
-</div>
+  </div>
 </div>
 
 <div v-click class="pt-8 text-center opacity-50 text-sm">
@@ -213,40 +242,102 @@ glowOpacity: 0.3
 
 # 现在好像不提及 Prompt Engineering 了？
 
-<div :class="['relative grid gap-2.2 mt-6']">
-  <div :class="['absolute top-6 bottom-6 left-33.4 w-px', 'bg-gradient-to-b from-transparent via-white/20 to-transparent']" />
-  <div v-click :class="['grid grid-cols-[7rem_2.7rem_1fr] gap-3 items-center min-h-16.4']">
-    <div :class="['text-right text-white/38 text-0.78rem font-mono']">2022–23</div>
-    <div :class="['relative z-1 grid place-items-center w-10.8 h-10.8 rounded-full border border-blue-400/38 bg-blue-400/18 text-blue-300 text-1.25rem shadow-[0_0_2rem_rgb(96_165_250_/_18%)]']"><mdi-message-processing-outline /></div>
-    <div :class="['flex flex-col gap-0.2 text-white/48 text-0.82rem']">
-      <div :class="['text-white text-1.05rem']">Prompt Engineering</div>
+<div :class="['relative grid gap-2 mt-6']">
+  <div
+    :class="[
+      'absolute top-6 bottom-6 left-34',
+      'w-px',
+      'bg-gradient-to-b from-transparent via-white/20 to-transparent',
+    ]"
+  />
+  <div
+    v-click
+    :class="[
+      'grid grid-cols-[7rem_3rem_1fr]',
+      'gap-3 items-center min-h-16',
+    ]"
+  >
+    <div :class="['text-right text-white/38 text-xs font-mono']">2022–23</div>
+    <div
+      :class="[
+        'relative z-1 grid place-items-center',
+        'w-11 h-11 rounded-full',
+        'bg-blue-400/18 text-blue-300 text-xl',
+      ]"
+    >
+      <span :class="['i-mdi-message-processing-outline']" />
+    </div>
+    <div :class="['flex flex-col gap-0 text-white/48 text-sm']">
+      <div :class="['text-white text-base']">Prompt Engineering</div>
       <div>大家开始研究：提示词的措辞如何影响结果</div>
     </div>
   </div>
 
-  <div v-click :class="['grid grid-cols-[7rem_2.7rem_1fr] gap-3 items-center min-h-16.4']">
-    <div :class="['text-right text-white/38 text-0.78rem font-mono']">2023–24</div>
-    <div :class="['relative z-1 grid place-items-center w-10.8 h-10.8 rounded-full border border-lime-400/38 bg-lime-400/18 text-lime-300 text-1.25rem shadow-[0_0_2rem_rgb(163_230_53_/_18%)]']"><mdi-database-search-outline /></div>
-    <div :class="['flex flex-col gap-0.2 text-white/48 text-0.82rem']">
-      <div :class="['text-white text-1.05rem']">RAG</div>
+  <div
+    v-click
+    :class="[
+      'grid grid-cols-[7rem_3rem_1fr]',
+      'gap-3 items-center min-h-16',
+    ]"
+  >
+    <div :class="['text-right text-white/38 text-xs font-mono']">2023–24</div>
+    <div
+      :class="[
+        'relative z-1 grid place-items-center',
+        'w-11 h-11 rounded-full',
+        'bg-lime-400/18 text-lime-300 text-xl',
+      ]"
+    >
+      <span :class="['i-mdi-database-search-outline']" />
+    </div>
+    <div :class="['flex flex-col gap-0 text-white/48 text-sm']">
+      <div :class="['text-white text-base']">RAG</div>
       <div>检索结果开始进入 prompt，「写」变成「组装」</div>
     </div>
   </div>
 
-  <div v-click :class="['grid grid-cols-[7rem_2.7rem_1fr] gap-3 items-center min-h-16.4']">
-    <div :class="['text-right text-white/38 text-0.78rem font-mono']">2025.06</div>
-    <div :class="['relative z-1 grid place-items-center w-10.8 h-10.8 rounded-full border border-amber-400/38 bg-amber-400/18 text-amber-300 text-1.25rem shadow-[0_0_2rem_rgb(251_191_36_/_18%)]']"><mdi-layers-triple-outline /></div>
-    <div :class="['flex flex-col gap-0.2 text-white/48 text-0.82rem']">
-      <div :class="['text-white text-1.05rem']">Context Engineering</div>
+  <div
+    v-click
+    :class="[
+      'grid grid-cols-[7rem_3rem_1fr]',
+      'gap-3 items-center min-h-16',
+    ]"
+  >
+    <div :class="['text-right text-white/38 text-xs font-mono']">2025.06</div>
+    <div
+      :class="[
+        'relative z-1 grid place-items-center',
+        'w-11 h-11 rounded-full',
+        'bg-amber-400/18 text-amber-300 text-xl',
+      ]"
+    >
+      <span :class="['i-mdi-layers-triple-outline']" />
+    </div>
+    <div :class="['flex flex-col gap-0 text-white/48 text-sm']">
+      <div :class="['text-white text-base']">Context Engineering</div>
       <div>Tobi Lütke、Karpathy：这个词更准确</div>
     </div>
   </div>
 
-  <div v-click :class="['grid grid-cols-[7rem_2.7rem_1fr] gap-3 items-center min-h-16.4']">
-    <div :class="['text-right text-white/38 text-0.78rem font-mono']">2025–26</div>
-    <div :class="['relative z-1 grid place-items-center w-10.8 h-10.8 rounded-full border border-purple-400/38 bg-purple-400/18 text-purple-300 text-1.25rem shadow-[0_0_2rem_rgb(192_132_252_/_18%)]']"><mdi-filter-cog-outline /></div>
-    <div :class="['flex flex-col gap-0.2 text-white/48 text-0.82rem']">
-      <div :class="['text-white text-1.05rem']">Harness Engineering + Loop Engineering</div>
+  <div
+    v-click
+    :class="[
+      'grid grid-cols-[7rem_3rem_1fr]',
+      'gap-3 items-center min-h-16',
+    ]"
+  >
+    <div :class="['text-right text-white/38 text-xs font-mono']">2025–26</div>
+    <div
+      :class="[
+        'relative z-1 grid place-items-center',
+        'w-11 h-11 rounded-full',
+        'bg-purple-400/18 text-purple-300 text-xl',
+      ]"
+    >
+      <span :class="['i-mdi-filter-cog-outline']" />
+    </div>
+    <div :class="['flex flex-col gap-0 text-white/48 text-sm']">
+      <div :class="['text-white text-base']">Harness Engineering + Loop Engineering</div>
       <div>把上下文、工具与反馈循环一起工程化</div>
     </div>
   </div>
@@ -288,29 +379,53 @@ glowOpacity: 0.28
 
 # 拆解：几个代表性 Agent 如何管理 context
 
-<div :class="['grid grid-cols-3 gap-3.4 mt-5.4']">
-  <article v-click :class="['min-h-50 p-5 rounded-2.2 border backdrop-blur-[14px] shadow-[inset_0_1px_0_rgb(255_255_255_/_5%)]', 'text-white/82', 'border-teal-300/22 bg-gradient-to-br from-teal-300/18 to-teal-300/8']">
-    <img :src="'/codex-logo.svg'" alt="Codex logo" :class="['w-13.6 h-13.6 mb-5 object-contain text-2.4rem']" />
-    <div :class="['text-white text-1.3rem']">Codex <span class="ml-1 text-white/34 text-0.72rem font-400">OpenAI</span></div>
-    <div :class="['flex flex-col gap-1.8 mt-2.6', 'text-white/48 text-0.78rem leading-1.5']">
+<div :class="[
+  'grid grid-cols-3',
+  'gap-4 mt-5',
+]">
+  <article
+    v-click
+    :class="[
+      'min-h-50 p-5 rounded-2',
+      'text-white/82',
+      'bg-gradient-to-br from-teal-300/18 to-teal-300/8',
+    ]"
+  >
+    <img :src="'/codex-logo.svg'" alt="Codex logo" :class="['w-14 h-14 mb-5 object-contain']" />
+    <div :class="['text-white text-xl']">Codex <span class="ml-1 text-white/34 text-xs font-400">OpenAI</span></div>
+    <div :class="['flex flex-col gap-2 mt-2', 'text-white/48 text-xs leading-6']">
       <div><code>AGENTS.md</code> 全局 → repo → 子目录</div>
       <div>context 超阈值自动压缩</div>
     </div>
   </article>
 
-  <article v-click :class="['min-h-50 p-5 rounded-2.2 border backdrop-blur-[14px] shadow-[inset_0_1px_0_rgb(255_255_255_/_5%)]', 'text-white/82', 'border-purple-300/22 bg-gradient-to-br from-purple-300/18 to-purple-300/8']">
-    <img :src="'/openclaw-logo.svg'" alt="OpenClaw logo" :class="['w-13.6 h-13.6 mb-5 object-contain text-2.4rem']" />
-    <div :class="['text-white text-1.3rem']">OpenClaw</div>
-    <div :class="['flex flex-col gap-1.8 mt-2.6', 'text-white/48 text-0.78rem leading-1.5']">
+  <article
+    v-click
+    :class="[
+      'min-h-50 p-5 rounded-2',
+      'text-white/82',
+      'bg-gradient-to-br from-purple-300/18 to-purple-300/8',
+    ]"
+  >
+    <img :src="'/openclaw-logo.svg'" alt="OpenClaw logo" :class="['w-14 h-14 mb-5 object-contain']" />
+    <div :class="['text-white text-xl']">OpenClaw</div>
+    <div :class="['flex flex-col gap-2 mt-2', 'text-white/48 text-xs leading-6']">
       <div>认知状态落在 markdown 文件</div>
       <div>醒来先读文件，再干活</div>
     </div>
   </article>
 
-  <article v-click :class="['min-h-50 p-5 rounded-2.2 border backdrop-blur-[14px] shadow-[inset_0_1px_0_rgb(255_255_255_/_5%)]', 'text-white/82', 'border-orange-300/22 bg-gradient-to-br from-orange-300/18 to-orange-300/8']">
-    <img :src="'/hermes-logo.webp'" alt="Hermes Agent logo" :class="['block w-13.6 h-13.6 mb-5 object-contain', 'drop-shadow-[0_0.3rem_0.75rem_rgb(0_0_0_/_30%)]']" />
-    <div :class="['text-white text-1.3rem']">Hermes <span class="ml-1 text-white/34 text-0.72rem font-400">Nous Research</span></div>
-    <div :class="['flex flex-col gap-1.8 mt-2.6', 'text-white/48 text-0.78rem leading-1.5']">
+  <article
+    v-click
+    :class="[
+      'min-h-50 p-5 rounded-2',
+      'text-white/82',
+      'bg-gradient-to-br from-orange-300/18 to-orange-300/8',
+    ]"
+  >
+    <img :src="'/hermes-logo.webp'" alt="Hermes Agent logo" :class="['block w-14 h-14 mb-5 object-contain']" />
+    <div :class="['text-white text-xl']">Hermes <span class="ml-1 text-white/34 text-xs font-400">Nous Research</span></div>
+    <div :class="['flex flex-col gap-2 mt-2', 'text-white/48 text-xs leading-6']">
       <div>稳定层 → 上下文层 → 易变层</div>
       <div>50% / 85% 两级压缩</div>
     </div>
@@ -318,7 +433,7 @@ glowOpacity: 0.28
 
 </div>
 
-<div v-click :class="['mt-4.4 text-center text-white/55 text-0.86rem']">
+<div v-click :class="['mt-4 text-center text-white/55 text-sm']">
 实现各不相同，但它们都要解决同一个问题：<b>如何组装 context</b>
 </div>
 
@@ -409,34 +524,82 @@ glowOpacity: 0.28
 
 # 而这些问题，前端早已解决
 
-<div :class="['grid gap-1.8 mt-4.8']">
-  <div v-click :class="['grid grid-cols-[11.5rem_2.25rem_1fr] gap-3.2 items-center min-h-14.2 px-3 py-1.8 border-b border-white/7']">
-    <div :class="['flex items-center gap-2.2 text-1rem [&_svg]:text-1.35rem']"><mdi-format-text-variant-outline /> 排版靠拼接</div>
-    <mdi-arrow-right-thin class="text-white/26 text-1.55rem" />
-    <div :class="['grid grid-cols-[7.2rem_1fr] gap-3.2 items-center text-0.83rem', '[&_code]:text-0.75rem [&_code]:text-center [&_span]:text-white/62']"><code>&lt;template&gt;</code><span>排版就是模板本身，直接预览最终 prompt</span></div>
+<div :class="['grid gap-2 mt-5']">
+  <div
+    v-click
+    :class="[
+      'grid grid-cols-[12rem_2rem_1fr] items-center',
+      'gap-3 min-h-14 px-3 py-2',
+    ]"
+  >
+    <div :class="['flex items-center gap-2 text-base']"><span :class="['i-mdi-format-text-variant-outline text-xl']" /> 排版靠拼接</div>
+    <span :class="['i-mdi-arrow-right-thin text-white/26 text-2xl']" />
+    <div
+      :class="[
+        'grid grid-cols-[7rem_1fr] items-center',
+        'gap-3 text-sm',
+        '[&_code]:text-xs [&_code]:text-center [&_span]:text-white/62',
+      ]"
+    ><code>&lt;template&gt;</code><span>排版就是模板本身，直接预览最终 prompt</span></div>
   </div>
 
-  <div v-click :class="['grid grid-cols-[11.5rem_2.25rem_1fr] gap-3.2 items-center min-h-14.2 px-3 py-1.8 border-b border-white/7']">
-    <div :class="['flex items-center gap-2.2 text-1rem [&_svg]:text-1.35rem']"><mdi-shield-check-outline /> 没有类型</div>
-    <mdi-arrow-right-thin class="text-white/26 text-1.55rem" />
-    <div :class="['grid grid-cols-[7.2rem_1fr] gap-3.2 items-center text-0.83rem', '[&_code]:text-0.75rem [&_code]:text-center [&_span]:text-white/62']"><code>defineProps</code><span>输入有类型，少传变量在编译期报错</span></div>
+  <div
+    v-click
+    :class="[
+      'grid grid-cols-[12rem_2rem_1fr] items-center',
+      'gap-3 min-h-14 px-3 py-2',
+    ]"
+  >
+    <div :class="['flex items-center gap-2 text-base']"><span :class="['i-mdi-shield-check-outline text-xl']" /> 没有类型</div>
+    <span :class="['i-mdi-arrow-right-thin text-white/26 text-2xl']" />
+    <div
+      :class="[
+        'grid grid-cols-[7rem_1fr] items-center',
+        'gap-3 text-sm',
+        '[&_code]:text-xs [&_code]:text-center [&_span]:text-white/62',
+      ]"
+    ><code>defineProps</code><span>输入有类型，少传变量在编译期报错</span></div>
   </div>
 
-  <div v-click :class="['grid grid-cols-[11.5rem_2.25rem_1fr] gap-3.2 items-center min-h-14.2 px-3 py-1.8 border-b border-white/7']">
-    <div :class="['flex items-center gap-2.2 text-1rem [&_svg]:text-1.35rem']"><mdi-content-copy /> 复用靠复制</div>
-    <mdi-arrow-right-thin class="text-white/26 text-1.55rem" />
-    <div :class="['grid grid-cols-[7.2rem_1fr] gap-3.2 items-center text-0.83rem', '[&_code]:text-0.75rem [&_code]:text-center [&_span]:text-white/62']"><code>import</code><span>人设和输出格式都能拆成组件</span></div>
+  <div
+    v-click
+    :class="[
+      'grid grid-cols-[12rem_2rem_1fr] items-center',
+      'gap-3 min-h-14 px-3 py-2',
+    ]"
+  >
+    <div :class="['flex items-center gap-2 text-base']"><span :class="['i-mdi-content-copy text-xl']" /> 复用靠复制</div>
+    <span :class="['i-mdi-arrow-right-thin text-white/26 text-2xl']" />
+    <div
+      :class="[
+        'grid grid-cols-[7rem_1fr] items-center',
+        'gap-3 text-sm',
+        '[&_code]:text-xs [&_code]:text-center [&_span]:text-white/62',
+      ]"
+    ><code>import</code><span>人设和输出格式都能拆成组件</span></div>
   </div>
 
-  <div v-click :class="['grid grid-cols-[11.5rem_2.25rem_1fr] gap-3.2 items-center min-h-14.2 px-3 py-1.8 border-b border-white/7']">
-    <div :class="['flex items-center gap-2.2 text-1rem [&_svg]:text-1.35rem']"><mdi-refresh-auto /> 输入手动重拼</div>
-    <mdi-arrow-right-thin class="text-white/26 text-1.55rem" />
-    <div :class="['grid grid-cols-[7.2rem_1fr] gap-3.2 items-center text-0.83rem', '[&_code]:text-0.75rem [&_code]:text-center [&_span]:text-white/62']"><code>reactivity</code><span>context 变化，prompt 自动重新渲染</span></div>
+  <div
+    v-click
+    :class="[
+      'grid grid-cols-[12rem_2rem_1fr] items-center',
+      'gap-3 min-h-14 px-3 py-2',
+    ]"
+  >
+    <div :class="['flex items-center gap-2 text-base']"><span :class="['i-mdi-refresh-auto text-xl']" /> 输入手动重拼</div>
+    <span :class="['i-mdi-arrow-right-thin text-white/26 text-2xl']" />
+    <div
+      :class="[
+        'grid grid-cols-[7rem_1fr] items-center',
+        'gap-3 text-sm',
+        '[&_code]:text-xs [&_code]:text-center [&_span]:text-white/62',
+      ]"
+    ><code>reactivity</code><span>context 变化，prompt 自动重新渲染</span></div>
   </div>
 </div>
 
-<div v-click :class="['mt-4.8 text-center text-white/55 text-1.05rem font-mono']">
-UI = f(state) <span class="mx-4.4 text-white/22">→</span> <b>prompt = f(context)</b>
+<div v-click :class="['mt-5 text-center text-white/55 text-base font-mono']">
+UI = f(state) <span class="mx-4 text-white/22">→</span> <b>prompt = f(context)</b>
 </div>
 
 <!--
@@ -507,6 +670,8 @@ shiki magic-move，三步：
 这三段都是 AIRI 仓库里的真实代码（现在跑在生产上的就是第 2、3 步）。
 -->
 
+---
+glowSeed: 2627
 ---
 
 # Velin：用 Vue SFC / Markdown 编排 prompt
@@ -642,7 +807,7 @@ const { prompt } = usePrompt(ReadMessages, {
 
 <div class="text-sm opacity-50 pb-3">左边写 SFC，能 `import` npm 包 · 中间实时渲染出 prompt · 右边改 props 立刻重渲染</div>
 
-<img :src="'/velin-playground-crop.png'" class="rounded-lg shadow-lg" />
+<img :src="'/velin-playground-crop.png'" class="rounded-lg" />
 
 <!--
 [洛灵]
@@ -687,9 +852,18 @@ prompts/
 </div>
 
 <div class="grid grid-cols-3 gap-4 pt-5 text-sm">
-<div v-click :class="['p-3 rounded-lg', 'border border-white/8 bg-green-500/10 shadow-[inset_0_1px_0_rgb(255_255_255_/_4%)] backdrop-blur-[12px]']"><b class="text-green-300">system</b><div class="opacity-70 pt-1">系统提示词 = template</div></div>
-<div v-click :class="['p-3 rounded-lg', 'border border-white/8 bg-green-500/10 shadow-[inset_0_1px_0_rgb(255_255_255_/_4%)] backdrop-blur-[12px]']"><b class="text-green-300">late-binding</b><div class="opacity-70 pt-1">动态输入 = props</div></div>
-<div v-click :class="['p-3 rounded-lg', 'border border-white/8 bg-green-500/10 shadow-[inset_0_1px_0_rgb(255_255_255_/_4%)] backdrop-blur-[12px]']"><b class="text-green-300">*-to-text</b><div class="opacity-70 pt-1">专用片段 = 组件复用</div></div>
+<div v-click :class="['p-3 rounded-lg', 'bg-green-500/10']">
+  <b class="text-green-300">system</b>
+  <div class="opacity-70 pt-1">系统提示词 = template</div>
+</div>
+<div v-click :class="['p-3 rounded-lg', 'bg-green-500/10']">
+  <b class="text-green-300">late-binding</b>
+  <div class="opacity-70 pt-1">动态输入 = props</div>
+</div>
+<div v-click :class="['p-3 rounded-lg', 'bg-green-500/10']">
+  <b class="text-green-300">*-to-text</b>
+  <div class="opacity-70 pt-1">专用片段 = 组件复用</div>
+</div>
 </div>
 
 <!--
@@ -697,6 +871,8 @@ prompts/
 两个真实项目的 prompts/ 目录并排：AIRI 和 Cahciua。系统提示词被拆成多个可复用模块，不是一坨字符串。
 -->
 
+---
+glowSeed: 2279
 ---
 
 # Live Demo
@@ -756,8 +932,12 @@ layout: section
 
 <div class="opacity-50 text-base">Neko</div>
 
-<div class="pt-4 text-sm opacity-40 flex items-center justify-center gap-2"><mdi-alert-outline /> 本节骨架已搭，标【Neko 补】处等 Neko 填实际 demo / 数据 / 踩坑</div>
+<div class="pt-4 text-sm opacity-40 flex items-center justify-center gap-2">
+  <span :class="['i-mdi-alert-outline']" /> 本节骨架已搭，标【Neko 补】处等 Neko 填实际 demo / 数据 / 踩坑
+</div>
 
+---
+glowSeed: 2486
 ---
 
 # 为什么 benchmark 很难进入日常开发？
@@ -906,26 +1086,62 @@ glowOpacity: 0.3
 
 # 两个工具，组成一个反馈闭环
 
-<div :class="['grid grid-cols-[0.8fr_1.2fr] gap-18 items-center mt-5.4']">
-  <div :class="['flex flex-col items-center text-transparent text-2.8rem font-700 leading-0.9 tracking--0.06em', '[-webkit-text-stroke:1px_rgb(255_255_255_/_36%)]']">
+<div :class="[
+  'grid grid-cols-[2fr_3fr] items-center',
+  'gap-18 mt-5',
+]">
+  <div
+    :class="[
+      'flex flex-col items-center',
+      'text-transparent text-5xl font-700 leading-none tracking-tighter',
+      '[-webkit-text-stroke:1px_rgb(255_255_255_/_36%)]',
+    ]"
+  >
     <div>Velin</div>
-    <span class="my-1.8 text-white/28 text-1.4rem tracking-0 [-webkit-text-stroke:0]">×</span>
+    <span class="my-2 text-white/28 text-xl tracking-0 [-webkit-text-stroke:0]">×</span>
     <div>Vieval</div>
-    <small class="mt-4 text-white/34 text-0.65rem font-400 tracking-0.16em uppercase [-webkit-text-stroke:0]">one feedback loop</small>
+    <small class="mt-4 text-white/34 text-xs font-400 tracking-widest uppercase [-webkit-text-stroke:0]">one feedback loop</small>
   </div>
 
-  <div :class="['relative grid gap-4.8']">
-    <div :class="['absolute top-5.2 bottom-5.2 left-5.2 w-px bg-white/16']" />
-    <article v-click :class="['grid grid-cols-[2.7rem_1fr] gap-3.6 items-center', '[&_b]:block [&_b]:mb-0.6 [&_b]:text-1rem [&_span]:block [&_span]:text-white/46 [&_span]:text-0.76rem [&_span]:leading-1.45']">
-      <div :class="['relative z-1 grid place-items-center w-10.8 h-10.8 rounded-full border border-lime-300/38 bg-lime-300/18 text-lime-300 text-1.25rem shadow-[0_0_2rem_rgb(163_230_53_/_18%)]']"><mdi-code-tags-check /></div>
+  <div :class="['relative grid gap-5']">
+    <div :class="['absolute top-5 bottom-5 left-5 w-px bg-white/16']" />
+    <article
+      v-click
+      :class="[
+        'grid grid-cols-[3rem_1fr] items-center gap-4',
+        '[&_b]:block [&_b]:mb-1 [&_b]:text-base',
+        '[&_span]:block [&_span]:text-white/46 [&_span]:text-xs [&_span]:leading-normal',
+      ]"
+    >
+      <div :class="['relative z-1 grid place-items-center w-11 h-11 rounded-full bg-lime-300/18 text-lime-300 text-xl']">
+        <span :class="['i-mdi-code-tags-check']" />
+      </div>
       <div><b>Velin 编排上下文</b><span>prompt 拆成 props 和组件，改动变得可比较</span></div>
     </article>
-    <article v-click :class="['grid grid-cols-[2.7rem_1fr] gap-3.6 items-center', '[&_b]:block [&_b]:mb-0.6 [&_b]:text-1rem [&_span]:block [&_span]:text-white/46 [&_span]:text-0.76rem [&_span]:leading-1.45']">
-      <div :class="['relative z-1 grid place-items-center w-10.8 h-10.8 rounded-full border border-amber-300/38 bg-amber-300/18 text-amber-300 text-1.25rem shadow-[0_0_2rem_rgb(251_191_36_/_18%)]']"><mdi-source-branch /></div>
+    <article
+      v-click
+      :class="[
+        'grid grid-cols-[3rem_1fr] items-center gap-4',
+        '[&_b]:block [&_b]:mb-1 [&_b]:text-base',
+        '[&_span]:block [&_span]:text-white/46 [&_span]:text-xs [&_span]:leading-normal',
+      ]"
+    >
+      <div :class="['relative z-1 grid place-items-center w-11 h-11 rounded-full bg-amber-300/18 text-amber-300 text-xl']">
+        <span :class="['i-mdi-source-branch']" />
+      </div>
       <div><b>同一份 SFC 驱动三处</b><span>角色卡界面 → 线上 prompt → benchmark 输入</span></div>
     </article>
-    <article v-click :class="['grid grid-cols-[2.7rem_1fr] gap-3.6 items-center', '[&_b]:block [&_b]:mb-0.6 [&_b]:text-1rem [&_span]:block [&_span]:text-white/46 [&_span]:text-0.76rem [&_span]:leading-1.45']">
-      <div :class="['relative z-1 grid place-items-center w-10.8 h-10.8 rounded-full border border-sky-300/38 bg-sky-300/18 text-sky-300 text-1.25rem shadow-[0_0_2rem_rgb(96_165_250_/_18%)]']"><mdi-chart-bell-curve-cumulative /></div>
+    <article
+      v-click
+      :class="[
+        'grid grid-cols-[3rem_1fr] items-center gap-4',
+        '[&_b]:block [&_b]:mb-1 [&_b]:text-base',
+        '[&_span]:block [&_span]:text-white/46 [&_span]:text-xs [&_span]:leading-normal',
+      ]"
+    >
+      <div :class="['relative z-1 grid place-items-center w-11 h-11 rounded-full bg-sky-300/18 text-sky-300 text-xl']">
+        <span :class="['i-mdi-chart-bell-curve-cumulative']" />
+      </div>
       <div><b>Vieval 看分布</b><span>按模型、语言和字段对比，再反推 prompt 结构</span></div>
     </article>
   </div>
@@ -959,24 +1175,45 @@ glowOpacity: 0.28
 
 # AIRI 的三个评测场景
 
-<div :class="['grid grid-cols-3 gap-3.4 mt-5.4']">
-  <article v-click :class="['min-h-50 p-5 rounded-2.2 border backdrop-blur-[14px] shadow-[inset_0_1px_0_rgb(255_255_255_/_5%)]', 'text-white/82', 'border-teal-300/22 bg-gradient-to-br from-teal-300/18 to-teal-300/8']">
-    <mdi-forum-outline :class="['mb-5 text-2.4rem']" />
-    <div :class="['text-white text-1.3rem']">实时对话</div>
-    <div :class="['flex flex-col gap-1.8 mt-2.6', 'text-white/48 text-0.78rem leading-1.5']">用结果分布比较不同人设配置下的语气表现</div>
+<div :class="['grid grid-cols-3 gap-3 mt-5']">
+  <article
+    v-click
+    :class="[
+      'min-h-50 p-5 rounded-2',
+      'text-white/82',
+      'bg-gradient-to-br from-teal-300/18 to-teal-300/8',
+    ]"
+  >
+    <span :class="['i-mdi-forum-outline mb-5 text-4xl']" />
+    <div :class="['text-white text-xl']">实时对话</div>
+    <div :class="['flex flex-col gap-2 mt-2', 'text-white/48 text-xs leading-6']">用结果分布比较不同人设配置下的语气表现</div>
   </article>
 
-  <article v-click :class="['min-h-50 p-5 rounded-2.2 border backdrop-blur-[14px] shadow-[inset_0_1px_0_rgb(255_255_255_/_5%)]', 'text-white/82', 'border-orange-300/22 bg-gradient-to-br from-orange-300/18 to-orange-300/8']">
-    <mdi-pickaxe :class="['mb-5 text-2.4rem']" />
-    <div :class="['text-white text-1.3rem']">Minecraft 行为</div>
-    <div :class="['flex flex-col gap-1.8 mt-2.6', 'text-white/48 text-0.78rem leading-1.5']">用重复采样量化动作选择的一致性</div>
+  <article
+    v-click
+    :class="[
+      'min-h-50 p-5 rounded-2',
+      'text-white/82',
+      'bg-gradient-to-br from-orange-300/18 to-orange-300/8',
+    ]"
+  >
+    <span :class="['i-mdi-pickaxe mb-5 text-4xl']" />
+    <div :class="['text-white text-xl']">Minecraft 行为</div>
+    <div :class="['flex flex-col gap-2 mt-2', 'text-white/48 text-xs leading-6']">用重复采样量化动作选择的一致性</div>
   </article>
 
-  <article v-click :class="['min-h-50 p-5 rounded-2.2 border backdrop-blur-[14px] shadow-[inset_0_1px_0_rgb(255_255_255_/_5%)]', 'text-white/82', 'min-h-54 border-sky-300/22 bg-gradient-to-br from-sky-300/18 to-sky-300/8 shadow-[inset_0_1px_0_rgb(255_255_255_/_7%),0_0_2.5rem_rgb(125_211_252_/_12%)]']">
-    <mdi-account-heart-outline :class="['mb-5 text-2.4rem']" />
-    <div :class="['text-white text-1.3rem']">角色一致性</div>
-    <div :class="['flex flex-col gap-1.8 mt-2.6', 'text-white/48 text-0.78rem leading-1.5']">用压力探针检验多轮、多模型下的人设一致性</div>
-    <div :class="['mt-4.6 text-sky-300 text-0.72rem tracking-0.08em uppercase']">压轴展开 →</div>
+  <article
+    v-click
+    :class="[
+      'min-h-54 p-5 rounded-2',
+      'text-white/82',
+      'bg-gradient-to-br from-sky-300/18 to-sky-300/8',
+    ]"
+  >
+    <span :class="['i-mdi-account-heart-outline mb-5 text-4xl']" />
+    <div :class="['text-white text-xl']">角色一致性</div>
+    <div :class="['flex flex-col gap-2 mt-2', 'text-white/48 text-xs leading-6']">用压力探针检验多轮、多模型下的人设一致性</div>
+    <div :class="['mt-5 text-sky-300 text-xs tracking-wider uppercase']">压轴展开 →</div>
   </article>
 </div>
 
@@ -994,7 +1231,7 @@ glowOpacity: 0.28
 <div class="opacity-60 pt-1">Velin 固化可比较的角色设定，Vieval 估计这套设定被守住的概率</div>
 
 <div class="grid grid-cols-2 gap-8 pt-6">
-<div v-click :class="['p-4 rounded-lg', 'border border-white/8 bg-green-500/10 shadow-[inset_0_1px_0_rgb(255_255_255_/_4%)] backdrop-blur-[12px]']">
+<div v-click :class="['p-4 rounded-lg', 'bg-green-500/10']">
 
 <div class="font-bold text-green-300 pb-2">Velin 侧：设定如何变得可比较</div>
 
@@ -1007,7 +1244,7 @@ glowOpacity: 0.28
 </div>
 
 </div>
-<div v-click :class="['p-4 rounded-lg', 'border border-white/8 bg-blue-500/10 shadow-[inset_0_1px_0_rgb(255_255_255_/_4%)] backdrop-blur-[12px]']">
+<div v-click :class="['p-4 rounded-lg', 'bg-blue-500/10']">
 
 <div class="font-bold text-blue-300 pb-2">Vieval 侧：如何估计守住的概率</div>
 
@@ -1103,26 +1340,33 @@ clicks: 3
 
 <div :class="['relative grid grid-rows-2 w-full h-full']">
   <section :class="['flex items-center px-24 py-8 bg-gradient-to-r from-lime-300/18 to-transparent']">
-    <div v-click="1" :class="['flex items-center gap-6.4']">
-      <mdi-file-code-outline :class="['text-lime-300 text-4.2rem']" />
+    <div v-click="1" :class="['flex items-center gap-6']">
+      <span :class="['i-mdi-file-code-outline text-lime-300 text-6xl']" />
       <div>
-        <h2 class="m-0 text-white text-2.45rem tracking-0">Velin · 灵活编排上下文</h2>
-        <p class="m-0 mt-1.4 text-white/54 text-1.05rem">字符串 <span class="mx-2 text-lime-300">→</span> 结构化、可组合的上下文</p>
+        <h2 class="m-0 text-white text-4xl tracking-0">Velin · 灵活编排上下文</h2>
+        <p class="m-0 mt-1 text-white/54 text-base">字符串 <span class="mx-2 text-lime-300">→</span> 结构化、可组合的上下文</p>
       </div>
     </div>
   </section>
 
-  <section :class="['flex items-center px-24 py-8 border-t border-white/11 bg-gradient-to-r from-sky-300/18 to-transparent']">
-    <div v-click="2" :class="['flex items-center gap-6.4']">
-      <mdi-chart-timeline-variant-shimmer :class="['text-sky-300 text-4.2rem']" />
+  <section :class="['flex items-center px-24 py-8 bg-gradient-to-r from-sky-300/18 to-transparent']">
+    <div v-click="2" :class="['flex items-center gap-6']">
+      <span :class="['i-mdi-chart-timeline-variant-shimmer text-sky-300 text-6xl']" />
       <div>
-        <h2 class="m-0 text-white text-2.45rem tracking-0">Vieval · 评测编排是否达标</h2>
-        <p class="m-0 mt-1.4 text-white/54 text-1.05rem">单次印象 <span class="mx-2 text-sky-300">→</span> N 次执行的结果分布</p>
+        <h2 class="m-0 text-white text-4xl tracking-0">Vieval · 评测编排是否达标</h2>
+        <p class="m-0 mt-1 text-white/54 text-base">单次印象 <span class="mx-2 text-sky-300">→</span> N 次执行的结果分布</p>
       </div>
     </div>
   </section>
 
-  <div v-click="3" :class="['absolute top-1/2 left-1/2 z-2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap', 'px-5.2 py-2.2 rounded-full border border-white/14 bg-[#121212]/90 shadow-[0_0.8rem_2.8rem_rgb(0_0_0_/_36%)] backdrop-blur-[14px]', 'text-white/66 text-0.82rem']">
+  <div
+    v-click="3"
+    :class="[
+      'absolute top-1/2 left-1/2 z-2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap',
+      'px-5 py-2 rounded-full bg-[#121212]/90',
+      'text-white/66 text-sm',
+    ]"
+  >
     两层加起来，才敢说 <b>「这一版 Agent 没改坏」</b>
   </div>
 </div>
@@ -1133,7 +1377,6 @@ clicks: 3
 -->
 
 ---
-layout: end
 class: text-center
 ---
 
