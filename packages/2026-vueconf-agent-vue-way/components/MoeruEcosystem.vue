@@ -3,13 +3,11 @@ interface EcosystemProjectBase {
   name: string
   capability: string
   description: string
-  color: string
 }
 
 interface LogoProject extends EcosystemProjectBase {
   visual: 'logo'
   logo: string
-  logoShape: 'square' | 'wordmark'
 }
 
 interface IconProject extends EcosystemProjectBase {
@@ -24,25 +22,20 @@ const coreProjects: readonly EcosystemProject[] = [
     name: 'Velin',
     capability: '组件化提示词编排',
     description: '👩‍💻✍️ Prompt orchestration with Vue/React components. Compatible on any Node.js/browser runtime.',
-    color: '#183f34',
     visual: 'logo',
     logo: '/ecosystem/velin-logo.svg',
-    logoShape: 'square',
   },
   {
     name: 'Vieval',
     capability: '智能体评测框架',
     description: '🧪💥 Evaluation framework based on Vitest, the testing framework you are familiar with, for agents, models, and more.',
-    color: '#412d50',
     visual: 'logo',
     logo: '/ecosystem/vieval-logo.png',
-    logoShape: 'square',
   },
   {
     name: 'xsAI',
     capability: '轻量人工智能工具包',
     description: '🤖💬 extra-small AI SDK.',
-    color: '#28516a',
     visual: 'icon',
     icon: 'i-twemoji:feather',
   },
@@ -50,36 +43,23 @@ const coreProjects: readonly EcosystemProject[] = [
     name: 'AUV',
     capability: '操作系统自动化编排',
     description: '📱🐭 Application Use Via, a unified orchestration layer of OS automation with 0 token cost.',
-    color: '#554125',
     visual: 'logo',
     logo: '/ecosystem/auv-logo-light.svg',
-    logoShape: 'square',
   },
   {
     name: 'AIRI',
     capability: '虚拟角色智能体平台',
     description: '💖🧸 Self hosted, you-owned Grok Companion, a container of souls of waifu, cyber livings to bring them into our worlds, wishing to achieve Neuro-sama\'s altitude. Capable of realtime voice chat, Minecraft, Factorio playing. Web / macOS / Windows supported.',
-    color: '#542e3a',
     visual: 'logo',
-    logo: '/ecosystem/airi-logo.svg',
-    logoShape: 'wordmark',
+    logo: '/ecosystem/airi-icon-dark-rounded.png',
   },
 ] as const
 
 const extendedProjects: readonly IconProject[] = [
   {
-    name: 'Wonderie',
-    capability: '智能绘图辅助',
-    description: 'Drawing, but assisted',
-    color: '#8d3f78',
-    visual: 'icon',
-    icon: 'i-twemoji:sparkles',
-  },
-  {
     name: 'alint',
     capability: '智能代码意图检查',
     description: '🤖🤮 Hate the yuck codes that agents generated? Try `alint`, a ESLint like toolchain for intent driven code check, freeze your skills, AGENTS.md to lint rules',
-    color: '#3d6e61',
     visual: 'icon',
     icon: 'i-twemoji:face-vomiting',
   },
@@ -87,7 +67,6 @@ const extendedProjects: readonly IconProject[] = [
     name: 'eventa',
     capability: '类型安全事件工具',
     description: '🫵👂 Events are all you need. Truly type-safe event driven toolbox, define it everywhere, use it anywhere, best for Web Worker/WebSocket/Electron IPC/RPC',
-    color: '#9a572f',
     visual: 'icon',
     icon: 'i-twemoji:ear',
   },
@@ -95,7 +74,6 @@ const extendedProjects: readonly IconProject[] = [
     name: 'gpuu',
     capability: '网页图形计算工具',
     description: '👁️🧰 A set of utility tools to work with WebGPU.',
-    color: '#4f618b',
     visual: 'icon',
     icon: 'i-twemoji:eye',
   },
@@ -103,7 +81,6 @@ const extendedProjects: readonly IconProject[] = [
     name: 'hf-inspector',
     capability: '模型缓存可视检查',
     description: '🤗🧐 Where are my HuggingFace downloaded models? What are they? Use this Web based tool to find out!',
-    color: '#8b6b27',
     visual: 'icon',
     icon: 'i-twemoji:face-with-monocle',
   },
@@ -111,7 +88,6 @@ const extendedProjects: readonly IconProject[] = [
     name: 'hfup',
     capability: '模型空间部署工具',
     description: '🤗🧑‍🚀 A collection of tools to help you deploy, bundle HuggingFace Spaces and related assets with ease.',
-    color: '#356d86',
     visual: 'icon',
     icon: 'i-twemoji:astronaut',
   },
@@ -119,7 +95,6 @@ const extendedProjects: readonly IconProject[] = [
     name: 'injeca',
     capability: '函数式依赖注入',
     description: '💉📦 Pure functional programming based dependency injection (DI) for TypeScript, without any classes, inspired by uber/fx in Go',
-    color: '#85494d',
     visual: 'icon',
     icon: 'i-twemoji:syringe',
   },
@@ -127,7 +102,6 @@ const extendedProjects: readonly IconProject[] = [
     name: 'ortts',
     capability: '本地语音合成服务',
     description: '𖣘🔊 Simple and Easy-to-use local TTS inference server, Powered by ONNX Runtime',
-    color: '#566d33',
     visual: 'icon',
     icon: 'i-twemoji:speaker-high-volume',
   },
@@ -135,7 +109,6 @@ const extendedProjects: readonly IconProject[] = [
     name: 'unspeech',
     capability: '全能语音合成服务',
     description: '🗣️🔊 Your Text-to-Speech Services, All-in-One.',
-    color: '#674b82',
     visual: 'icon',
     icon: 'i-twemoji:speaking-head',
   },
@@ -143,7 +116,6 @@ const extendedProjects: readonly IconProject[] = [
     name: 'xsai-transformers',
     capability: '浏览器模型推理',
     description: '🤗💬 Transformers.js provider for xsAI. Running Embedding, Whisper, and LLMs right in your browser!',
-    color: '#327077',
     visual: 'icon',
     icon: 'i-twemoji:robot',
   },
@@ -162,10 +134,13 @@ function projectId(project: EcosystemProject) {
         :id="projectId(project)"
         :key="project.name"
         class="project-tile project-tile--core"
-        :style="{ '--tile-color': project.color }"
         :title="project.description"
         :aria-describedby="`${projectId(project)}-description`"
       >
+        <div class="project-wash project-wash--core" aria-hidden="true">
+          <img v-if="project.visual === 'logo'" :src="project.logo" alt="" class="project-logo project-wash-image">
+          <span v-else class="project-wash-icon" :class="project.icon" />
+        </div>
         <span class="atomic-number" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
 
         <div class="core-mark" aria-hidden="true">
@@ -174,7 +149,6 @@ function projectId(project: EcosystemProject) {
             :src="project.logo"
             alt=""
             class="project-logo"
-            :class="`project-logo--${project.logoShape}`"
           >
           <span v-else class="project-icon project-icon--core" :class="project.icon" />
         </div>
@@ -196,10 +170,12 @@ function projectId(project: EcosystemProject) {
         :id="projectId(project)"
         :key="project.name"
         class="project-tile project-tile--extended"
-        :style="{ '--tile-color': project.color }"
         :title="project.description"
         :aria-describedby="`${projectId(project)}-description`"
       >
+        <div class="project-wash project-wash--extended" aria-hidden="true">
+          <span class="project-wash-icon" :class="project.icon" />
+        </div>
         <span class="atomic-number" aria-hidden="true">{{ String(coreProjects.length + index + 1).padStart(2, '0') }}</span>
         <span class="project-icon" :class="project.icon" aria-hidden="true" />
         <strong class="repo-name repo-name--extended">{{ project.name }}</strong>
@@ -234,16 +210,43 @@ function projectId(project: EcosystemProject) {
 }
 
 .ecosystem-grid--extended {
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-columns: repeat(9, minmax(0, 1fr));
   grid-auto-rows: 8.4rem;
 }
 
 .project-tile {
   position: relative;
+  isolation: isolate;
   min-width: 0;
   overflow: hidden;
-  background: var(--tile-color);
+  background: #111a18;
+  border: 1px solid rgb(255 255 255 / 8%);
   border-radius: 0.5rem;
+}
+
+.project-tile::after {
+  position: absolute;
+  z-index: -1;
+  content: '';
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(7 12 13 / 28%), rgb(7 12 13 / 78%)),
+    rgb(26 48 42 / 22%);
+}
+
+.project-wash {
+  position: absolute;
+  z-index: -2;
+  display: grid;
+  opacity: 0.76;
+  filter: blur(clamp(2.5rem, 8cqi, 4.5rem)) saturate(0.72) contrast(0.9);
+  inset: -60%;
+  place-items: center;
+  transform: scale(1.6);
+}
+
+.project-wash--extended {
+  filter: blur(clamp(2rem, 5cqi, 3rem)) saturate(0.72) contrast(0.9);
 }
 
 .project-tile--core {
@@ -277,30 +280,26 @@ function projectId(project: EcosystemProject) {
 
 .project-logo {
   display: block;
-  max-width: 100%;
-  max-height: 5.2rem;
-  object-fit: contain;
-}
-
-.project-logo--square {
   width: 4.8rem;
   height: 4.8rem;
-}
-
-.project-logo--wordmark {
-  width: 100%;
-  height: 3.35rem;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .project-icon {
   display: block;
   width: 2.35rem;
-  height: 2.35rem;
+  aspect-ratio: 1;
 }
 
 .project-icon--core {
   width: 4.5rem;
-  height: 4.5rem;
+}
+
+.project-wash-image,
+.project-wash-icon {
+  width: 65%;
+  height: 65%;
 }
 
 .project-copy {
@@ -344,7 +343,7 @@ function projectId(project: EcosystemProject) {
 }
 
 .project-tile:hover {
-  filter: brightness(1.08);
+  border-color: rgb(255 255 255 / 18%);
 }
 
 .visually-hidden {
@@ -393,9 +392,4 @@ function projectId(project: EcosystemProject) {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .project-tile:hover {
-    filter: none;
-  }
-}
 </style>
