@@ -289,11 +289,12 @@ function projectId(project: EcosystemProject) {
 .project-icon {
   display: block;
   width: 2.35rem;
-  aspect-ratio: 1;
+  height: 2.35rem;
 }
 
 .project-icon--core {
   width: 4.5rem;
+  height: 4.5rem;
 }
 
 .project-wash-image,

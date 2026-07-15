@@ -36,7 +36,8 @@ test('renders duplicated visuals through one shared contrast system', () => {
 test('keeps foreground marks square and uses a nine-column extended grid', () => {
   assert.match(source, /grid-template-columns: repeat\(9, minmax\(0, 1fr\)\);/)
   assert.match(source, /\.project-logo\s*{[^}]*width: 4\.8rem;[^}]*height: 4\.8rem;/s)
-  assert.match(source, /\.project-icon\s*{[^}]*aspect-ratio: 1;/s)
+  assert.match(source, /\.project-icon\s*{[^}]*width: 2\.35rem;[^}]*height: 2\.35rem;/s)
+  assert.match(source, /\.project-icon--core\s*{[^}]*width: 4\.5rem;[^}]*height: 4\.5rem;/s)
   assert.doesNotMatch(source, /project-logo--wordmark/)
 })
 
