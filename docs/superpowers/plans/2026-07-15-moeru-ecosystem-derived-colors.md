@@ -14,8 +14,8 @@
 
 - `packages/2026-vueconf-agent-vue-way/components/MoeruEcosystem.vue`: project data, tile markup, accessibility text, responsive grid, and all visual-layer CSS.
 - `packages/2026-vueconf-agent-vue-way/public/ecosystem/airi-icon-dark-rounded.png`: 512×512 AIRI foreground/background source copied from the user-provided Dark Rounded image.
-- `packages/2026-vueconf-agent-vue-way/components/moeru-ecosystem-source.test.mjs`: source-contract tests for project membership, removal of manual colors, duplicated visual layers, square marks, and blur/overlay rules.
-- `packages/2026-vueconf-agent-vue-way/tests/moeru-ecosystem.slide.md`: minimal Slidev entry that imports the component directly for compile and visual verification, independent of uncommitted edits in the main workspace's `slides.md`.
+- `packages/2026-vueconf-agent-vue-way/components/moeru-ecosystem-source.test.mjs`: source-contract tests for project membership, removal of manual colors, duplicated visual layers, square marks, blur/overlay rules, and referenced asset integrity.
+- `packages/2026-vueconf-agent-vue-way/moeru-ecosystem.slide.md`: minimal package-root Slidev entry that imports the component directly and serves the package's `public/` assets for compile and visual verification, independent of uncommitted edits in the main workspace's `slides.md`.
 - Existing ecosystem assets tracked with the component baseline: `airi-logo.svg`, `auv-logo-light.svg`, `velin-logo.svg`, and `vieval-logo.png`. The old AIRI wordmark remains available but is no longer referenced by this component.
 
 ## Component boundary
@@ -72,7 +72,7 @@ Expected: one commit containing the component and four existing assets only.
 
 **Files:**
 - Create: `packages/2026-vueconf-agent-vue-way/components/moeru-ecosystem-source.test.mjs`
-- Create: `packages/2026-vueconf-agent-vue-way/tests/moeru-ecosystem.slide.md`
+- Create: `packages/2026-vueconf-agent-vue-way/moeru-ecosystem.slide.md`
 - Create: `packages/2026-vueconf-agent-vue-way/public/ecosystem/airi-icon-dark-rounded.png`
 - Modify: `packages/2026-vueconf-agent-vue-way/components/MoeruEcosystem.vue`
 
@@ -134,9 +134,40 @@ test('keeps foreground marks square and uses a nine-column extended grid', () =>
   assert.match(source, /\.project-icon\s*{[^}]*aspect-ratio: 1;/s)
   assert.doesNotMatch(source, /project-logo--wordmark/)
 })
+
+test('references valid non-empty logo assets', async () => {
+  const logoPaths = [...source.matchAll(/^\s+logo: '(\/ecosystem\/[^']+)',$/gm)]
+    .map(match => match[1])
+  const publicUrl = new URL('../public/', import.meta.url)
+
+  assert.ok(logoPaths.length > 0)
+
+  for (const logoPath of logoPaths) {
+    const asset = await readFile(new URL(`.${logoPath}`, publicUrl))
+
+    assert.ok(asset.length > 0, `${logoPath} must not be empty`)
+
+    if (logoPath.endsWith('.png')) {
+      assert.deepEqual(
+        asset.subarray(0, 8),
+        Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]),
+        `${logoPath} must have a PNG signature`,
+      )
+    }
+
+    if (logoPath.endsWith('.svg')) {
+      assert.match(asset.toString('utf8'), /<svg(?:\s|>)/, `${logoPath} must contain an SVG root`)
+    }
+
+    if (logoPath === '/ecosystem/airi-icon-dark-rounded.png') {
+      assert.equal(asset.readUInt32BE(16), 512, 'AIRI PNG width must be 512')
+      assert.equal(asset.readUInt32BE(20), 512, 'AIRI PNG height must be 512')
+    }
+  }
+})
 ```
 
-Create `packages/2026-vueconf-agent-vue-way/tests/moeru-ecosystem.slide.md` with:
+Create `packages/2026-vueconf-agent-vue-way/moeru-ecosystem.slide.md` with:
 
 ```md
 ---
@@ -145,7 +176,7 @@ canvasWidth: 1280
 ---
 
 <script setup lang="ts">
-import MoeruEcosystem from '../components/MoeruEcosystem.vue'
+import MoeruEcosystem from './components/MoeruEcosystem.vue'
 </script>
 
 <div class="h-full bg-[#080b12] px-12 py-8 text-white">
@@ -337,7 +368,7 @@ Run:
 node --test packages/2026-vueconf-agent-vue-way/components/moeru-ecosystem-source.test.mjs
 ```
 
-Expected: 4 tests pass, 0 fail.
+Expected: 5 tests pass, 0 fail, including validation that every referenced logo is non-empty and has the expected file format, and that the AIRI PNG is 512×512.
 
 - [ ] **Step 8: Verify the AIRI asset and production build**
 
@@ -346,15 +377,32 @@ Run:
 ```bash
 test -s packages/2026-vueconf-agent-vue-way/public/ecosystem/airi-icon-dark-rounded.png
 cd packages/2026-vueconf-agent-vue-way
-./node_modules/.bin/slidev build tests/moeru-ecosystem.slide.md --out dist-ecosystem-test
+./node_modules/.bin/slidev build moeru-ecosystem.slide.md --out dist-ecosystem-test
+test -s dist-ecosystem-test/ecosystem/airi-icon-dark-rounded.png
+test -s dist-ecosystem-test/ecosystem/velin-logo.svg
 ```
 
-Expected: the image exists, the dedicated fixture compiles `MoeruEcosystem.vue`, and Slidev exits `0` with `✓ built`.
+Expected: the image exists, the package-root fixture compiles `MoeruEcosystem.vue`, Slidev exits `0` with `✓ built`, and `dist-ecosystem-test/ecosystem/` contains the referenced public assets.
+
+Start the dedicated fixture preview:
+
+```bash
+./node_modules/.bin/slidev moeru-ecosystem.slide.md --port 3030
+```
+
+In another terminal, verify representative asset response types:
+
+```bash
+curl -fsSI http://localhost:3030/ecosystem/airi-icon-dark-rounded.png | grep -i '^Content-Type: image/png'
+curl -fsSI http://localhost:3030/ecosystem/velin-logo.svg | grep -i '^Content-Type: image/svg+xml'
+```
+
+Expected: both commands exit `0`; neither request returns `text/html`.
 
 - [ ] **Step 9: Commit the behavior change**
 
 ```bash
-git add packages/2026-vueconf-agent-vue-way/components/MoeruEcosystem.vue packages/2026-vueconf-agent-vue-way/components/moeru-ecosystem-source.test.mjs packages/2026-vueconf-agent-vue-way/tests/moeru-ecosystem.slide.md packages/2026-vueconf-agent-vue-way/public/ecosystem/airi-icon-dark-rounded.png
+git add packages/2026-vueconf-agent-vue-way/components/MoeruEcosystem.vue packages/2026-vueconf-agent-vue-way/components/moeru-ecosystem-source.test.mjs packages/2026-vueconf-agent-vue-way/moeru-ecosystem.slide.md packages/2026-vueconf-agent-vue-way/public/ecosystem/airi-icon-dark-rounded.png
 git commit -m "refactor(slides): derive ecosystem colors from project visuals"
 ```
 
@@ -371,10 +419,10 @@ Expected: the commit contains the component, its contract/Slidev fixtures, and t
 ```bash
 node --test packages/2026-vueconf-agent-vue-way/components/moeru-ecosystem-source.test.mjs
 cd packages/2026-vueconf-agent-vue-way
-./node_modules/.bin/slidev build tests/moeru-ecosystem.slide.md --out dist-ecosystem-test
+./node_modules/.bin/slidev build moeru-ecosystem.slide.md --out dist-ecosystem-test
 ```
 
-Expected: 4 tests pass and Slidev exits `0` with `✓ built`.
+Expected: 5 tests pass and Slidev exits `0` with `✓ built`.
 
 - [ ] **Step 2: Inspect the rendered ecosystem slide**
 
@@ -382,7 +430,7 @@ Run the dedicated fixture preview:
 
 ```bash
 cd packages/2026-vueconf-agent-vue-way
-./node_modules/.bin/slidev tests/moeru-ecosystem.slide.md --port 3030
+./node_modules/.bin/slidev moeru-ecosystem.slide.md --port 3030
 ```
 
 Open the preview at `http://localhost:3030` and verify:

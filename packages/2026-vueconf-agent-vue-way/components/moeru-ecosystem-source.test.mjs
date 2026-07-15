@@ -39,3 +39,34 @@ test('keeps foreground marks square and uses a nine-column extended grid', () =>
   assert.match(source, /\.project-icon\s*{[^}]*aspect-ratio: 1;/s)
   assert.doesNotMatch(source, /project-logo--wordmark/)
 })
+
+test('references valid non-empty logo assets', async () => {
+  const logoPaths = [...source.matchAll(/^\s+logo: '(\/ecosystem\/[^']+)',$/gm)]
+    .map(match => match[1])
+  const publicUrl = new URL('../public/', import.meta.url)
+
+  assert.ok(logoPaths.length > 0)
+
+  for (const logoPath of logoPaths) {
+    const asset = await readFile(new URL(`.${logoPath}`, publicUrl))
+
+    assert.ok(asset.length > 0, `${logoPath} must not be empty`)
+
+    if (logoPath.endsWith('.png')) {
+      assert.deepEqual(
+        asset.subarray(0, 8),
+        Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]),
+        `${logoPath} must have a PNG signature`,
+      )
+    }
+
+    if (logoPath.endsWith('.svg')) {
+      assert.match(asset.toString('utf8'), /<svg(?:\s|>)/, `${logoPath} must contain an SVG root`)
+    }
+
+    if (logoPath === '/ecosystem/airi-icon-dark-rounded.png') {
+      assert.equal(asset.readUInt32BE(16), 512, 'AIRI PNG width must be 512')
+      assert.equal(asset.readUInt32BE(20), 512, 'AIRI PNG height must be 512')
+    }
+  }
+})

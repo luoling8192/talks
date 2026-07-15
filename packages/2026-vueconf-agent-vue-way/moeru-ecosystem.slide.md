@@ -4,7 +4,7 @@ canvasWidth: 1280
 ---
 
 <script setup lang="ts">
-import MoeruEcosystem from '../components/MoeruEcosystem.vue'
+import MoeruEcosystem from './components/MoeruEcosystem.vue'
 </script>
 
 <div class="h-full bg-[#080b12] px-12 py-8 text-white">
