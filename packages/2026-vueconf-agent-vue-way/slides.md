@@ -39,7 +39,7 @@ defaults:
 
 <!--
 [两人一起]
-- 一句话钩子：今天不聊怎么把 Agent 做炫，聊我们怎么敢说改完的 Agent 没变差。
+Agent 的输出很难完全确定，但开发过程仍然可以更可控。今天我们会分别介绍 Context 的组织方式，以及如何重复运行和比较 Agent 的结果。
 -->
 
 ---
@@ -55,7 +55,7 @@ clicks: 2
   <article v-click :class="['flex flex-col items-center text-center']">
     <img :src="'/avatar-nekomeowww.png'" alt="Neko" :class="['w-50 h-50 mb-4 object-cover rounded-full']" />
     <h2 :class="['m-0 text-white text-3xl leading-tight tracking-0']">Neko</h2>
-    <div :class="['mt-2 text-white/68 text-sm']">Project AIRI 创始人</div>
+    <div :class="['mt-2 text-white/68 text-sm']">LobeHub 开源工程师</div>
     <div
       :class="[
         'mt-3 flex items-center gap-2',
@@ -69,7 +69,7 @@ clicks: 2
   <article v-click :class="['flex flex-col items-center text-center']">
     <img :src="'/avatar-luoling8192.png'" alt="RainbowBird 洛灵" :class="['w-50 h-50 mb-4 object-cover rounded-full']" />
     <h2 :class="['m-0 text-white text-3xl leading-tight tracking-0']">RainbowBird 洛灵</h2>
-    <div :class="['mt-2 text-white/68 text-sm']">AIRI 核心成员 · Velin 作者</div>
+    <div :class="['mt-2 text-white/68 text-sm']">Telegram Search 作者</div>
     <div
       :class="[
         'mt-3 flex items-center gap-2',
@@ -82,8 +82,9 @@ clicks: 2
 </div>
 
 <!--
-[两人各自一句]
-自我介绍控制在 90 秒内，别拖。
+[Neko] 我是 Neko，Project AIRI 的创始人。
+
+[洛灵] 我是洛灵，参与 Project AIRI 的开发，也是 Velin 的作者。接下来先用一页介绍我们的团队背景。
 -->
 
 ---
@@ -100,15 +101,15 @@ glowSeed: 318
   </div>
 
   <div :class="['flex flex-col justify-center']">
-    <div :class="['text-white/30 text-base tracking-normal']">The agent we build for real</div>
+    <div :class="['text-white/38 text-base tracking-normal']">我们来自 Project AIRI 团队</div>
     <h1 :class="['m-0 mt-1 text-white text-7xl leading-none tracking-tight']">AIRI</h1>
-    <div :class="['mt-3 text-white/78 text-xl']">一个开源的 AI 虚拟伙伴</div>
-    <div :class="['mt-4 text-white/42 text-sm']">实时对话 / Minecraft 行动 / 稳定人设</div>
+    <div :class="['mt-3 text-white/78 text-xl']">开源的 AI 虚拟伙伴</div>
+    <div :class="['mt-4 text-white/42 text-sm']">实时对话 · Minecraft 互动 · 角色一致性</div>
   </div>
 </div>
 
 <!--
-[Neko] AIRI 是我们所在团队开发的真实 Agent。这里仅交代团队背景，后面不把 AIRI 当作贯穿案例。
+[Neko] AIRI 是我们团队长期开发的开源 Agent，包含对话、工具调用和虚拟世界交互。它在这里用于交代我们的工作背景；后面的例子会直接讨论 Agent 开发中普遍存在的问题。
 -->
 
 ---
@@ -120,37 +121,51 @@ layout: section
 
 <div class="opacity-50 text-base">洛灵</div>
 
+<!--
+[洛灵] 我先从 Context 的编排开始。这个部分会介绍 Velin，以及我们怎样把 Vue 熟悉的组件模型用于 Prompt 和 Context。
+-->
+
 ---
 class: p0
 glow: bottom
 ---
 <!-- slide:B1 -->
-<div class="grid grid-cols-2 gap-4 h-full">
+
+<div>
+
+# Prompt 逐渐成为 Context 的一部分
+
+</div>
+
+<div class="grid grid-cols-2 gap-4 h-[calc(100%-5.25rem)]">
   <div ma flex="~ col gap-2 items-center">
     <img :src="'/ce-anthropic-2.png'" alt="Anthropic 的 Agent Context 构成示意图" w-80 />
   </div>
   <div border="l main" h-full py10 flex="~ col gap-8 justify-center">
     <div flex="~ gap-2" relative v-click>
       <div i-mdi-message-processing-outline text-blue-300 text-4xl ml--4.5 />
-      <div flex="~ col gap-1"><div text-xl>Prompt Engineering</div><div op50>调整提示词的措辞与结构</div></div>
+      <div flex="~ col gap-1"><div text-xl>Prompt Engineering</div><div op50>设计提示词的内容与结构</div></div>
     </div>
     <div flex="~ gap-2" relative v-click>
       <div i-mdi-database-search-outline text-lime-300 text-4xl ml--4.5 />
-      <div flex="~ col gap-1"><div text-xl>RAG</div><div op50>检索结果开始进入 Prompt</div></div>
+      <div flex="~ col gap-1"><div text-xl>RAG</div><div op50>把检索到的资料加入模型输入</div></div>
     </div>
     <div flex="~ gap-2" relative v-click>
       <div i-mdi-layers-triple-outline text-amber-300 text-4xl ml--4.5 />
-      <div flex="~ col gap-1"><div text-xl>Context Engineering</div><div op50>工具、记忆与历史消息共同组成 Context</div></div>
+      <div flex="~ col gap-1"><div text-xl>Context Engineering</div><div op50>统一组织工具、记忆与历史消息</div></div>
     </div>
     <div flex="~ gap-2" relative v-click>
       <div i-mdi-filter-cog-outline text-purple-300 text-4xl ml--4.5 />
-      <div flex="~ col gap-1"><div text-xl>Agent Harness</div><div op50>Context、工具与反馈过程一起被组织</div></div>
+      <div flex="~ col gap-1"><div text-xl>Agent Harness</div><div op50>组织运行循环、工具调用与反馈</div></div>
     </div>
   </div>
 </div>
 
 <!--
 [洛灵]
+最初讨论 Prompt Engineering 时，关注点集中在提示词本身。RAG 把外部资料带进模型输入，随后还要组织历史消息、记忆、工具和运行反馈。关注范围因此逐渐扩展到了完整的 Context。
+
+参考：
 - Tobi Lütke：https://x.com/tobi/status/1935533422589399127
 - Karpathy：https://x.com/karpathy/status/1937902205765607626
 - Anthropic：https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
@@ -161,14 +176,18 @@ class: flex flex-col
 clicks: 8
 ---
 <!-- slide:B2 -->
-# Agent Context 从来不只有 Prompt
+# Agent 的 Context 不只有 Prompt
 <ContextSources :clicks="$clicks" />
+
+<!--
+[洛灵] 一个 Agent 每次调用模型时，除了系统说明和对话，还可能加入工具结果、运行状态、Skill 和外部资料。这些内容来自不同位置，也会随着当前任务不断变化。
+-->
 
 ---
 layout: default
 ---
 <!-- slide:B3 -->
-# 这些内容，最后仍然要被组织成消息
+# 这些内容最终都要组成发给模型的消息
 
 ```ts {*|3-5|8-14|8,11,14|15-19}{maxHeight:'340px'}
 return {
@@ -195,11 +214,11 @@ return {
 }
 ```
 
-<div v-click class="mt-4 text-center text-white/55">文件可以复用，组合仍然依赖字符串。</div>
+<div v-click class="mt-4 text-center text-white/55">拆成文件以后，最终消息仍由字符串拼接完成。</div>
 
 <!--
 [洛灵]
-这段 Prompt 直接嵌在业务代码中。动态内容通过变量和 fallback 写进字符串。相邻句子缺少空格时，最终消息会直接粘连。把 Skill 拆成文件可以复用内容，但最终组合仍然由字符串拼接完成。
+这段真实代码同时处理文本排版、变量注入和默认值。相邻字符串少一个空格，最终消息就会粘在一起；换行、默认值和拼接错误也很容易到运行时才暴露。即使把内容拆成多个文件，组合它们的工作仍然落在字符串上。
 -->
 
 ---
@@ -208,31 +227,31 @@ glow: right
 glowOpacity: 0.28
 ---
 <!-- slide:B4 -->
-# Vue 已经有一套组织动态内容的方式
+# Vue 有很多现成的能力！
 
 <div class="grid gap-2 mt-5">
   <div v-click class="grid grid-cols-[12rem_2rem_1fr] items-center gap-3 min-h-12 px-3 py-2">
-    <div class="flex items-center gap-2 text-base"><span class="i-mdi-format-text-variant-outline text-xl" />字符串排版</div>
+    <div class="flex items-center gap-2 text-base"><span class="i-mdi-format-text-variant-outline text-xl" />文本结构</div>
     <span class="i-mdi-arrow-right-thin text-white/26 text-2xl" />
     <code>template</code>
   </div>
   <div v-click class="grid grid-cols-[12rem_2rem_1fr] items-center gap-3 min-h-12 px-3 py-2">
-    <div class="flex items-center gap-2 text-base"><span class="i-mdi-shield-check-outline text-xl" />输入变量</div>
+    <div class="flex items-center gap-2 text-base"><span class="i-mdi-shield-check-outline text-xl" />输入参数</div>
     <span class="i-mdi-arrow-right-thin text-white/26 text-2xl" />
     <code>defineProps</code>
   </div>
   <div v-click class="grid grid-cols-[12rem_2rem_1fr] items-center gap-3 min-h-12 px-3 py-2">
-    <div class="flex items-center gap-2 text-base"><span class="i-mdi-content-copy text-xl" />Skill / 片段复用</div>
+    <div class="flex items-center gap-2 text-base"><span class="i-mdi-content-copy text-xl" />内容复用</div>
     <span class="i-mdi-arrow-right-thin text-white/26 text-2xl" />
     <code>component / import</code>
   </div>
   <div v-click class="grid grid-cols-[12rem_2rem_1fr] items-center gap-3 min-h-12 px-3 py-2">
-    <div class="flex items-center gap-2 text-base"><span class="i-mdi-source-branch text-xl" />条件输入</div>
+    <div class="flex items-center gap-2 text-base"><span class="i-mdi-source-branch text-xl" />条件内容</div>
     <span class="i-mdi-arrow-right-thin text-white/26 text-2xl" />
     <code>v-if</code>
   </div>
   <div v-click class="grid grid-cols-[12rem_2rem_1fr] items-center gap-3 min-h-12 px-3 py-2">
-    <div class="flex items-center gap-2 text-base"><span class="i-mdi-refresh-auto text-xl" />Context 变化</div>
+    <div class="flex items-center gap-2 text-base"><span class="i-mdi-refresh-auto text-xl" />输入更新</div>
     <span class="i-mdi-arrow-right-thin text-white/26 text-2xl" />
     <code>reactivity</code>
   </div>
@@ -242,7 +261,7 @@ glowOpacity: 0.28
 
 <!--
 [洛灵]
-这里对应的是 Vue 已有的模板、输入、复用、条件和响应式更新能力。Context 作为输入，最终 Prompt 是渲染结果。
+这几项能力对 Vue 开发者都很熟悉：模板负责文本结构，Props 约束输入，组件负责复用，条件渲染和响应式系统处理变化。把 Context 当作输入，最终消息就可以成为一次明确的渲染结果。
 -->
 
 ---
@@ -252,7 +271,7 @@ class: flex flex-col
 <!-- slide:B5 -->
 # 把 Context 写成 Vue 组件
 
-<div class="mt-auto text-xl opacity-60 pb-3">字符串 → 独立组件 → 有类型的调用</div>
+<div class="text-xl opacity-60 pb-3">字符串 → 独立组件 → 有类型的调用</div>
 
 ````md magic-move {at:1}
 ```ts
@@ -304,7 +323,7 @@ result: await actionReadMessages({
 
 <!--
 [洛灵]
-三步依次是业务代码里的字符串、独立的 .velin.md 组件，以及调用侧有类型的函数参数。三个 Props 分别对应最近消息、未读消息和相关历史消息。
+这里的变化分为三步：先把业务代码中的长字符串移到 `.velin.md`，再用 Props 声明动态内容，最后让调用侧只保留一个有类型的函数调用。代码表达的内容没有改变，但文本结构和输入边界都更容易检查。
 -->
 
 ---
@@ -312,9 +331,9 @@ layout: default
 class: flex flex-col
 ---
 <!-- slide:B6 -->
-# Skill 也可以是组件
+# Skill 也可以写成组件
 
-<div class="flex-1" />
+<div />
 
 ````md magic-move {at:1}
 ```velin
@@ -350,16 +369,16 @@ import ReplyFormat from './reply-format.velin.md'
 
 <!--
 [洛灵]
-Persona、ActionReadMessages 和 ReplyFormat 分别保存在独立组件中。组合它们时使用现有的 import 和组件调用语法。
+同一份 Context 往往还要组合人设、行动说明和回复格式。Velin 直接使用 import 和组件调用来组织这些 Skill；需要新增或替换一段内容时，不必回到一个更长的字符串里修改。
 -->
 
 ---
 clicks: 3
 ---
 <!-- slide:B7 -->
-# 改 Props，最终 Context 立即更新
+# 修改 Props，最终 Context 随之更新
 
-<div class="text-sm opacity-50 pb-3">左侧编写组件，中间查看最终 Prompt，右侧修改 Props。</div>
+<div class="text-sm opacity-50 pb-3">左侧编写组件，右侧修改 Props，中间预览渲染结果。</div>
 
 <div class="relative">
   <img :src="'/velin-playground-crop.png'" alt="Velin Playground 的源码、Prompt 与 Props 三栏界面" class="rounded-lg" />
@@ -376,7 +395,7 @@ clicks: 3
 
 <!--
 [洛灵]
-截图依次标出组件源码、渲染结果和 Props 面板。修改右侧 Props 后，中间的最终 Prompt 会重新渲染。
+Playground 把源码、渲染结果和 Props 放在同一个界面里。修改右侧输入后，中间的 Context 会重新渲染，可以预览这组 Props 对应的排版和条件渲染结果。
 -->
 
 ---
@@ -384,11 +403,11 @@ layout: default
 class: flex flex-col
 ---
 <!-- slide:B8 -->
-# 生产项目真的这么用
+# 在实际项目中组织 Prompt
 
 <div class="mt-6 pb-2 text-white/70">
   Cahciua ·
-  <a href="https://github.com/Menci/Cahciua" class="text-white/70 underline decoration-dashed underline-offset-3">github.com/Menci/Cahciua</a>
+  <a href="https://github.com/Menci/Cahciua" class="text-white/70">github.com/Menci/Cahciua</a>
   · <code>prompts/</code>
 </div>
 
@@ -397,6 +416,7 @@ prompts/
 ├── system.velin.md
 ├── late-binding.velin.md
 ├── compaction-late-binding.velin.md
+├── …
 ├── image-to-text-system.velin.md
 ├── sticker-animation-to-text-system.velin.md
 └── custom-emoji-to-text-system.velin.md
@@ -405,29 +425,31 @@ prompts/
 <div class="mt-auto grid grid-cols-3 gap-4 pb-6 text-sm">
   <div v-click class="p-4 rounded-xl bg-green-500/10">
     <div class="text-green-300 font-mono">system</div>
-    <div class="opacity-70 pt-1">组织系统提示词</div>
+    <div class="opacity-70 pt-1">组织系统说明</div>
   </div>
   <div v-click class="p-4 rounded-xl bg-blue-500/10">
     <div class="text-blue-300 font-mono">late-binding</div>
-    <div class="opacity-70 pt-1">接收运行时输入</div>
+    <div class="opacity-70 pt-1">注入运行时内容</div>
   </div>
   <div v-click class="p-4 rounded-xl bg-purple-500/10">
     <div class="text-purple-300 font-mono">*-to-text</div>
-    <div class="opacity-70 pt-1">把不同输入转换成文本片段</div>
+    <div class="opacity-70 pt-1">将多模态输入转成文本</div>
   </div>
 </div>
 
 <!--
 [洛灵]
-目录中的文件按职责拆分：system 组织系统提示词，late-binding 接收运行时输入，*-to-text 负责把图片、贴纸动画和自定义表情转换成文本片段。
+这是 Cahciua 项目中 `prompts/` 目录的节选。系统说明、运行时内容和多模态输入转换分别保存在不同组件中；项目扩大以后，仍然可以按职责找到并修改对应的 Prompt。
+
 Source: https://github.com/Menci/Cahciua
 -->
 
 ---
 layout: default
+glowSeed: 2494583128848484862562
 ---
 <!-- slide:B9 -->
-# Prompt 已经准备好了
+# Prompt 准备完成，接入 Agent 循环
 
 ````md magic-move {at:1}
 ```ts
@@ -499,18 +521,19 @@ await generateText({
 
 <!--
 [Neko]
-Velin 把 Prompt 渲染成 system message。xsAI 的 generateText 处理 Agent Loop。加入工具和停止条件后，Agent 可以开始执行。
+Velin 的工作到这里结束：组件被渲染成 system message，再交给 Agent。加入模型、工具和停止条件以后，同一份消息会进入多轮执行；下一部分从这个循环继续往下看。
 -->
 
 ---
 layout: default
 class: flex flex-col
 clicks: 4
+glowOpacity: 0.4
 ---
 <!-- slide:C1 -->
-# Agent 开始行动
+# Agent 如何一步步完成任务
 
-<div class="mt-8 text-sm text-white/45">B9 的 messages、model 与 tools，开始形成一次循环</div>
+<div class="mt-8 text-sm text-white/45">渲染完成的 messages 会和 model、tools 一起进入运行循环</div>
 
 <div class="mt-24 flex items-center justify-center gap-3 font-mono text-lg">
   <div v-click="1" class="flex items-center gap-2 text-blue-300">
@@ -536,12 +559,14 @@ clicks: 4
 </div>
 
 <div v-click="4" class="mt-auto pb-6 text-center text-white/55">
-  工具结果回到 messages，模型再决定继续行动，还是给出答案。
+  工具结果会写回 messages；模型随后决定继续调用工具，或给出最终回答。
 </div>
 
 <!--
 [Neko]
-Prompt 进入 runtime 后，模型选择工具，Harness 执行工具并把结果放回 messages，模型再继续。同一个任务可能选择不同工具，也可能停在不同的位置。
+Velin 把 Context 渲染成 messages，接下来进入 Agent 的运行过程。模型根据当前消息选择工具，工具执行结果写回 messages，再由模型决定下一步。这个循环会持续到模型给出最终回答，或达到预先设置的停止条件。
+
+同一个任务再次运行时，这条路径不一定完全相同。模型可能选择不同的工具，也可能经过不同的调用次数。
 -->
 
 ---
@@ -549,13 +574,17 @@ layout: default
 clicks: 3
 ---
 <!-- slide:C2 -->
-# 同一个任务，重复运行以后
+# 重复运行同一个任务，会得到不同的结果
 
 <AgentSamplingLab :clicks="$clicks" />
 
 <!--
 [Neko]
-先看少量运行，再逐步增加到 10、50 和 200 次。结果增多以后，才会看到一个逐渐稳定的分布。
+只运行一两次时，我们看到的只是个别结果，很难判断 Agent 的整体表现。
+
+[click] 把运行次数增加到 10 次，结果开始分散。[click] 增加到 50 次，局部轮廓逐渐出现。[click] 到 200 次时，哪些区域比较稳定、哪些区域容易波动，才更容易观察。
+
+这里不需要记住某个统计指标。关键是：单次结果不足以代表这个 Agent。
 -->
 
 ---
@@ -567,8 +596,8 @@ clicks: 6
 
 <div flex>
   <div flex-1>
-    <h1 mb="0!">蒙特卡罗方法</h1>
-    <span text="sm white/50 nowrap">从重复抽样中观察整体结果</span>
+    <h1 mb="0!">用重复抽样观察整体表现</h1>
+    <span text="sm white/50 nowrap">蒙特卡罗方法提供了一种朴素思路</span>
   </div>
   <div flex items-center text-4xl>
     <div i-ph:dice-five mr-2 />
@@ -580,12 +609,12 @@ clicks: 6
 
 Wikipedia:
 
-> Monte Carlo methods “<span v-mark="{ at: 2, color: 'rgb(144, 200, 255)', type: 'underline' }">rely on repeated random sampling</span> to obtain numerical results.”<sup><a href="https://en.wikipedia.org/wiki/Monte_Carlo_method">[1]</a></sup>
+> Monte Carlo methods are “<span v-mark="{ at: 2, color: 'rgb(144, 200, 255)', type: 'underline' }">based on repeated random sampling for obtaining numerical results</span>.”<sup><a href="https://en.wikipedia.org/wiki/Monte_Carlo_method">[1]</a></sup>
 
 </div>
 
 <div v-click="3" class="mt-12 text-xl leading-10 text-white/75">
-  放到刚才的 Agent 上，就是<span v-mark="{ at: 4, color: 'rgb(144, 200, 255)', type: 'underline' }">重复运行</span>同一个任务，<span v-mark="{ at: 5, color: 'rgb(144, 200, 255)', type: 'underline' }">记录结果</span>，再用这些样本<span v-mark="{ at: 6, color: 'rgb(144, 200, 255)', type: 'underline' }">估计整体规律</span>。
+  对 Agent 进行评测时，可以<span v-mark="{ at: 4, color: 'rgb(144, 200, 255)', type: 'underline' }">重复运行</span>同一个任务，<span v-mark="{ at: 5, color: 'rgb(144, 200, 255)', type: 'underline' }">记录每次结果</span>，再从这些样本中<span v-mark="{ at: 6, color: 'rgb(144, 200, 255)', type: 'underline' }">观察</span>整体表现。
 </div>
 
 <div class="mt-auto pb-2 text-xs text-white/45">
@@ -594,7 +623,9 @@ Wikipedia:
 
 <!--
 [Neko]
-这里只借用蒙特卡罗方法最朴素的直觉：重复运行、记录结果、观察整体规律。不展开公式或指标。
+蒙特卡罗方法的定义很宽，这里只借用其中最朴素的直觉：通过重复随机抽样获得一组结果。
+
+对应到 Agent，就是固定任务和运行条件，重复执行并记录结果，再汇总这些样本。我们不展开公式，也不要求听众记住指标；这一页只说明为什么后面需要 Benchmark。
 -->
 
 ---
@@ -602,7 +633,7 @@ layout: default
 clicks: 7
 ---
 <!-- slide:D1 -->
-# 不同 Benchmark 测量不同能力
+# 不同的 Benchmark 关注不同能力
 
 <div class="grid grid-cols-[1.5fr_1fr] gap-10 pt-3 h-94">
   <div class="relative min-h-0">
@@ -650,7 +681,9 @@ clicks: 7
 
 <!--
 [Neko]
-这些正式材料用不同 Benchmark 观察不同能力。这里不解释各个 Benchmark 的名字，也不比较不同报告中的分数。
+模型报告通常会同时列出多组 Benchmark，因为每组任务关注的能力并不相同：有些检查知识与推理，有些检查代码、指令遵循，或者 Agent 的工具使用。
+
+这里不逐一解释 Benchmark 的名称，也不横向比较不同报告里的分数。我们只需要确认一件事：想观察什么能力，就要准备相应的任务和判定方式。
 -->
 
 ---
@@ -659,32 +692,34 @@ class: flex flex-col
 clicks: 4
 ---
 <!-- slide:D2 -->
-# 准备输入，运行目标，检查结果
+# 一个 Benchmark，只需要三步
 
-<div class="mt-28 flex items-center justify-center gap-8 text-2xl">
-  <div v-click="1" class="flex items-center gap-3">
+<div class="mt-28 flex items-center justify-center gap-4 text-xl">
+  <div v-click="1" class="flex flex-1 items-center justify-center gap-2 whitespace-nowrap">
     <span class="i-ph-file-arrow-up text-4xl text-blue-300" />
-    <span>准备输入</span>
+    <span>给 Agent 一个输入</span>
   </div>
-  <span v-click="2" class="i-ph-arrow-right text-white/30" />
-  <div v-click="2" class="flex items-center gap-3">
+  <span v-click="2" class="i-ph-arrow-right shrink-0 text-white/30" />
+  <div v-click="2" class="flex flex-1 items-center justify-center gap-2 whitespace-nowrap">
     <span class="i-ph-play-circle text-4xl text-green-300" />
-    <span>运行目标</span>
+    <span>运行待测 Agent</span>
   </div>
-  <span v-click="3" class="i-ph-arrow-right text-white/30" />
-  <div v-click="3" class="flex items-center gap-3">
+  <span v-click="3" class="i-ph-arrow-right shrink-0 text-white/30" />
+  <div v-click="3" class="flex flex-1 items-center justify-center gap-2 whitespace-nowrap">
     <span class="i-ph-check-circle text-4xl text-yellow-300" />
-    <span>检查结果</span>
+    <span>用函数检查结果</span>
   </div>
 </div>
 
 <div v-click="4" class="mt-auto pb-6 text-center text-4xl text-purple-200">
-  这已经是一个 Benchmark。
+  这三步已经构成一个最小的 Benchmark。
 </div>
 
 <!--
 [Neko]
-Benchmark 听起来复杂，但最小结构就是准备输入、运行目标、检查结果。接下来只需要让这三步可重复。
+先给 Agent 一个具体输入，再把它当作已有黑盒运行，最后用函数检查结果。检查可以返回布尔值、数字或更具体的评分结果。
+
+这三步已经构成一个最小的 Benchmark。重复运行和汇总结果，是在这个基础上继续增加的能力。
 -->
 
 ---
@@ -694,9 +729,9 @@ glow: right
 clicks: 6
 ---
 <!-- slide:D3 -->
-# MCPMark
+# MCPMark：在真实 MCP 环境中评测 Agent
 
-<span>真实 MCP 环境中的 Agent Benchmark</span>
+<span>任务在真实应用环境中执行，并检查完成后的环境状态</span>
 
 <div class="mt-10 grid grid-cols-[24rem_1fr] gap-12">
   <div v-click="1">
@@ -726,20 +761,22 @@ clicks: 6
     </div>
     <div v-click="5" class="flex items-center gap-3">
       <span class="i-carbon:chevron-up text-green-300" />
-      <span>程序化检查最终环境状态</span>
+      <span>用程序检查任务完成后的环境状态</span>
     </div>
   </div>
 </div>
 
 <div v-click="6" class="mt-auto pb-6 flex items-center gap-3 text-sm text-white/55">
   <span class="i-ph-users-three text-green-300" />
-  <span>共同第一作者 · 维护开发者 · ICLR 2026 Poster</span>
+  <span>共同第一作者 · 维护开发者 · <a href="https://openreview.net/forum?id=uobROwBsJm" class="text-white/55 no-underline">ICLR 2026 Poster</a></span>
   <a href="https://arxiv.org/abs/2509.24002" class="text-white/45 no-underline">arXiv:2509.24002</a>
 </div>
 
 <!--
 [Neko]
-MCPMark 把任务放进五类真实 MCP 环境，并用程序检查最终环境状态。这里列出的数字和身份来自项目与论文，只作为实际构建 Benchmark 的经验背景。
+MCPMark 是我们实际参与构建的 Agent Benchmark。它把 127 个任务放进五类真实 MCP 环境，并为任务准备 38 个初始状态。Agent 完成多步工具调用以后，评测程序会直接检查环境状态，而不只判断最终回答的文字。
+
+我是 MCPMark 的共同第一作者和维护开发者。这些项目与论文信息用于交代后续判断的实践来源，不需要在这里展开论文内容。
 -->
 
 ---
@@ -748,7 +785,7 @@ class: flex flex-col
 clicks: 4
 ---
 <!-- slide:D4 -->
-# MCPMark 出现在哪里
+# MCPMark 被哪些模型报告采用
 
 <div class="mt-16 flex-1 border-l border-white/15">
   <div v-click="1" class="relative pl-8 pb-14">
@@ -757,7 +794,7 @@ clicks: 4
       <div class="text-xl">Qwen</div>
       <div>
         <div class="text-lg">Qwen3.5-397B-A17B Model Card <sup><a href="https://huggingface.co/Qwen/Qwen3.5-397B-A17B#benchmark-results" class="text-white/45 no-underline">[1]</a></sup></div>
-        <div class="mt-2 text-white/55">官方 Benchmark results 列出 <span v-mark="{ at: 2, color: 'rgb(144, 200, 255)', type: 'underline' }">MCPMark</span>。</div>
+        <div class="mt-2 text-white/55">官方模型卡的 Benchmark 结果中列出了 <span v-mark="{ at: 2, color: 'rgb(144, 200, 255)', type: 'underline' }">MCPMark</span>。</div>
       </div>
     </div>
   </div>
@@ -767,19 +804,21 @@ clicks: 4
     <div class="grid grid-cols-[9rem_1fr] gap-5 items-baseline">
       <div class="text-xl">ByteDance Seed</div>
       <div>
-        <div class="text-lg">Seed2.0 Model Card <sup><a href="https://seed.bytedance.com/en/seed2" class="text-white/45 no-underline">[2]</a></sup></div>
-        <div class="mt-2 text-white/55">官方模型页面列出 <span v-mark="{ at: 4, color: 'rgb(144, 200, 255)', type: 'underline' }">MCPMark</span> 结果。</div>
+        <div class="text-lg">Seed2.0 Model Card <sup><a href="https://arxiv.org/abs/2607.00248" class="text-white/45 no-underline">[2]</a></sup></div>
+        <div class="mt-2 text-white/55">官方模型页面公布了 <span v-mark="{ at: 4, color: 'rgb(144, 200, 255)', type: 'underline' }">MCPMark</span> 的评测结果。</div>
       </div>
     </div>
   </div>
 </div>
 
 [^1]: [Qwen3.5-397B-A17B Model Card](https://huggingface.co/Qwen/Qwen3.5-397B-A17B#benchmark-results)
-[^2]: [Seed2.0 Model Card](https://seed.bytedance.com/en/seed2)
+[^2]: [Seed2.0 Model Card](https://arxiv.org/abs/2607.00248)
 
 <!--
 [Neko]
-这里展示的是 Benchmark 被正式材料采用的证据，不代表这些组织与 MCPMark 团队存在合作。不同报告的运行设置不同，分数也不能直接横向比较。
+Qwen3.5 和 Seed2.0 的公开材料都列出了 MCPMark 的评测结果。这只能说明它被这些模型报告采用，不代表相关组织与 MCPMark 团队存在合作；不同报告的运行设置也可能不同，分数不能直接横向比较。
+
+前面这些页面交代了我们为什么要重复评测，以及实际 Benchmark 会怎样设计。接下来不再讨论 Benchmark 有多复杂，而是直接把它写出来。
 -->
 
 ---
@@ -790,7 +829,7 @@ class: flex justify-center items-center gap-20 px40 text-xl
 
 <div text-4xl absolute :class="$clicks < 1 ? 'text-white' : 'translate-y--18 scale-40 text-white/30'"
 transition duration-500 ease-in-out>
-  <span>Benchmark 听起来很复杂</span>
+  <span>Benchmark 没有想象中复杂</span>
 </div>
 
 <div flex flex-col items-center>
@@ -800,14 +839,14 @@ transition duration-500 ease-in-out>
 <div mt-20>
 
 <h1 flex items-center text="6xl!">
-  <img :src="'/ecosystem/vieval-logo.png'" alt="Vieval logo" class="mr-4 h-18 w-18" />
+  <img :src="'/ecosystem/vieval-logo.svg'" alt="Vieval logo" class="mr-4 h-18 w-18" />
   <span>Vieval</span>
 </h1>
 
 </div>
 
 <div text-base mt-16 text-white:65>
-  <span>像写 TypeScript 测试一样实现 Benchmark</span>
+  <span>像写 TypeScript 测试一样编写 Benchmark</span>
 </div>
 
 </v-clicks>
@@ -816,7 +855,9 @@ transition duration-500 ease-in-out>
 
 <!--
 [Neko]
-Benchmark 的最小形态，就是准备输入、调用已有目标、检查结果。Vieval 把这件事放回 TypeScript 测试的写法里。
+前面看过真实的 Benchmark 以后，这一页先把实现门槛放低。把 Agent 当作一个已经存在的函数：准备输入，调用它，再检查返回结果。这三个动作就构成了一个最小的 Benchmark，后面的组织和统计都建立在这里。
+
+[click] VieVal 负责把这些检查组织起来。[click] 它沿用 TypeScript 测试的写法，让我们可以直接使用熟悉的函数、断言和编辑器工具。下一页先从一个只有几行代码的 Case 开始。
 -->
 
 ---
@@ -826,7 +867,7 @@ class: flex flex-col
 
 <!-- slide:E2 -->
 
-# 调一个函数，检查返回值
+# 从调用函数、检查结果开始
 
 <div class="mt-12" />
 
@@ -867,12 +908,16 @@ describeTask('emotion analysis', () => {
 ````
 
 <div v-click="3" class="mt-auto pb-6 text-center text-white/55">
-  调一个函数，检查返回值，再把它放进 Task 和 Case。
+  调用已有函数，检查返回结果，再把这次检查写成一个 Case。
 </div>
 
 <!--
 [Neko]
-这里把 Agent 当作已有黑盒。Provider 和初始化都不属于 Eval，所以不放在台上。
+这里继续把 Agent 当作已有黑盒。第一段代码只做一件事：给情绪分类函数一段输入，拿到它的返回结果。评测代码不需要知道模型怎样选择答案，也不需要接管 Agent 的初始化过程。
+
+[click] 接着加入一个最直接的断言，检查结果是否属于允许的类别。分类边界可以明确列出时，普通函数已经足够；需要语义判断时，也可以把检查逻辑换成 LLM Judge。
+
+[click] 最后用 `describeTask` 和 `caseOf` 为这次输入命名。它仍然是同一次函数调用，只是现在可以被 VieVal 发现和运行。[click] 最小循环到这里就完整了。下一页把返回值换成更常见的结构化数据。
 -->
 
 ---
@@ -881,7 +926,7 @@ layout: default
 
 <!-- slide:E3 -->
 
-# 从文章中提取标题、摘要和关键词
+# 检查结构化信息提取结果
 
 <div class="grid grid-cols-[1.55fr_1fr] gap-5 pt-1">
 
@@ -966,12 +1011,16 @@ expect(coverage.score).toScoreRubricGreaterThan(0.8)
 </div>
 
 <div v-click="4" class="mt-2 text-center text-sm text-white/58">
-  JSON 能解析，只说明格式合法；字段内容仍然需要检查。
+  先检查结构和必填字段，再判断摘要是否覆盖原文要点。
 </div>
 
 <!--
 [洛灵]
-结构、空值和关键词可以用确定性断言。只有摘要是否覆盖原文核心信息，才交给语义评分。
+第二个 Case 要从文章中提取标题、摘要和关键词。右侧是输入文章和期望的字段形状，左侧代码仍然先调用已有函数。这个例子重要在于：返回了 JSON，并不等于提取任务已经完成。
+
+[click] 第一层先检查类型，确认标题和摘要是字符串、关键词是数组。[click] 第二层继续检查空值和已知关键词，排除只有结构、没有内容的结果。
+
+[click] 摘要是否覆盖原文核心信息，不能只看字段形状，所以最后再加入语义评分。确定性断言处理明确规则，Judge 处理需要结合原文判断的部分。[click] 这两类检查可以放在同一个 Case 里。接下来把问题推进到更难验证的研究型回答。
 -->
 
 ---
@@ -981,7 +1030,7 @@ clicks: 4
 
 <!-- slide:E4 -->
 
-# 有引用，不代表引用支持这句话
+# 检查引用是否支持对应结论
 
 <div class="mt-6 grid grid-cols-[1.05fr_1fr] gap-8">
 
@@ -1003,22 +1052,22 @@ const result = await research(question)
   <div v-click="1" class="relative pl-8 pb-8">
     <span class="absolute -left-2 top-1 h-4 w-4 rounded-full bg-green-300" />
     <div class="text-xl">回答非空</div>
-    <div class="mt-1 text-sm text-white/45">先确认真的产生了结果</div>
+    <div class="mt-1 text-sm text-white/45">先确认 Agent 返回了结果</div>
   </div>
   <div v-click="2" class="relative pl-8 pb-8">
     <span class="absolute -left-2 top-1 h-4 w-4 rounded-full bg-blue-300" />
-    <div class="text-xl">关键结论包含引用</div>
-    <div class="mt-1 text-sm text-white/45">claim 与 URL 成对出现</div>
+    <div class="text-xl">每条关键结论都有引用</div>
+    <div class="mt-1 text-sm text-white/45">结论与 URL 成对出现</div>
   </div>
   <div v-click="3" class="relative pl-8 pb-8">
     <span class="absolute -left-2 top-1 h-4 w-4 rounded-full bg-yellow-300" />
-    <div class="text-xl">URL 可以定位到实际来源</div>
-    <div class="mt-1 text-sm text-white/45">引用不是无法访问的占位符</div>
+    <div class="text-xl">引用可以定位到实际来源</div>
+    <div class="mt-1 text-sm text-white/45">链接有效，来源可以核验</div>
   </div>
   <div v-click="4" class="relative pl-8">
     <span class="absolute -left-2 top-1 h-4 w-4 rounded-full bg-red-300" />
     <div class="text-xl">来源内容支持对应结论</div>
-    <div class="mt-1 text-sm text-white/45">逐对验证 statement–URL</div>
+    <div class="mt-1 text-sm text-white/45">逐对核验结论与来源</div>
   </div>
 </div>
 
@@ -1032,7 +1081,11 @@ const result = await research(question)
 
 <!--
 [Neko]
-DeepResearchBench 的 FACT 先抽取 statement–URL，再检查来源是否支持对应 statement。引用数量不能替代引用正确性。
+第三个 Case 接近 Deep Research。左侧的 Agent 返回最终回答，以及结论和 URL 的对应关系。这里不能只统计引用数量，因为一条链接存在，并不代表它支持回答中的那句话。
+
+[click] 第一层确认 Agent 确实给出了回答。[click] 第二层检查每条关键结论是否带有引用。[click] 第三层确认链接可以访问，并能定位到实际来源。[click] 最后一层才核验来源内容是否支持对应结论。
+
+DeepResearchBench 的 FACT 也采用类似过程：先抽取 statement–URL，再验证来源支持关系。三个 Case 到这里说明了同一件事：检查函数可以从简单布尔判断逐步扩展，但 Agent 始终可以保持黑盒。下一页看这些 Case 怎样组织起来。
 -->
 
 ---
@@ -1042,7 +1095,7 @@ clicks: 4
 
 <!-- slide:E5 -->
 
-# 从一个 Case，组织成一套 Benchmark
+# 从一个 Case 开始组织 Benchmark
 
 <div class="mt-8 grid grid-cols-[1.15fr_0.85fr] items-center gap-10">
 
@@ -1075,7 +1128,7 @@ clicks: 4
       <span class="i-ph-arrows-left-right text-2xl text-teal-300" />
       <div>
         <div class="text-xl text-teal-200">Comparison</div>
-        <div class="mt-1 text-xs text-white/42">跨 Project / Workspace</div>
+        <div class="mt-1 text-xs text-white/42">跨 Project 或 Workspace 比较</div>
       </div>
     </div>
     <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
@@ -1096,7 +1149,11 @@ clicks: 4
 
 <!--
 [洛灵]
-Case 属于 Task，Task 属于 Project，Workspace 用来批量管理相关项目。Comparison 不是更深的一层，它横跨 Project 或 Workspace 比较不同方法。
+最下面的 Case 是一次具体输入和它的检查。只有一个 Case 时，我们已经能运行评测；层级的作用，是在数量增加以后仍然知道这些任务属于哪里。
+
+[click] 同类 Case 归入一个 Task。[click] 多个 Task 组成 Project。[click] Workspace 再管理多个相关 Project。这里是管理关系，不需要为每一层重新编写 Agent。
+
+[click] Comparison 不属于这条纵向层级，它横跨 Project 或 Workspace，用来比较不同模型、Prompt 或其他方案。层级解决的是“怎样归类”，下一页的 Matrix 解决“同一批 Case 要在多少种条件下运行”。
 -->
 
 ---
@@ -1107,7 +1164,7 @@ glowSeed: 3949
 
 <!-- slide:E6 -->
 
-# 配置增加一个维度，Task 就多展开一组
+# 每增加一个配置维度，运行组合都会增加
 
 <div class="mt-8 flex h-88 items-stretch gap-8">
 
@@ -1148,7 +1205,7 @@ runMatrix: {
       <span class="h-3 w-3 rounded bg-amber-600" />
       <span class="h-3 w-3 rounded bg-yellow-600" />
       <span class="h-3 w-3 rounded bg-lime-600" />
-      <span class="ml-2 text-white/35">浅 / 深：两个 Task</span>
+      <span class="ml-2 text-white/35">浅色、深色：两个 Task</span>
     </div>
     <div class="mt-3 flex items-center gap-3">
       <span class="w-15 text-white/35">语言</span>
@@ -1175,7 +1232,11 @@ runMatrix: {
 
 <!--
 [洛灵]
-两个 Task，每个 Task 四个 Case，没有 Matrix 时是 8 次 Case 执行。加入两种语言后变成 16，再加入两个模型后变成 32。左边看配置，右边看 Task 如何被展开和调度。
+这里预设两个 Task，每个 Task 有四个 Case。左侧 `runMatrix` 还没有扩展维度，所以右侧先出现 8 个方块；每个方块代表一次实际调度的 Case run，颜色用来区分原来的 Case 和 Task。
+
+[click] 加入 English 与中文两种语言以后，同一个 Case 会在两种语言条件下分别运行，方块增加到 16 个，底部色条标记语言。[click] 再加入两个模型，每组语言组合继续展开，最终得到 32 次运行，圆点标记模型。
+
+这里增加的是运行组合，不是新的 Task，也不需要手工复制 Case。既然运行条件会不断增加，评分时使用的条件也需要单独表达，下一页把两者拆开。
 -->
 
 ---
@@ -1184,9 +1245,9 @@ layout: default
 
 <!-- slide:E7 -->
 
-# 运行条件和评分条件分别展开
+# 把运行条件和评测条件分开配置
 
-<div class="grid grid-cols-[1.45fr_0.7fr] gap-7 pt-1">
+<div class="grid h-88 grid-cols-[1.45fr_0.7fr] items-stretch gap-7 pt-1">
 
 <div>
 
@@ -1230,16 +1291,16 @@ export default defineConfig({
 
 </div>
 
-<div class="flex flex-col justify-center gap-6">
+<div class="flex h-full flex-col justify-center gap-6">
   <div class="border-l-2 border-green-300 pl-5">
     <div class="text-xl text-green-300">runMatrix</div>
-    <div class="mt-2 text-white/60">Agent 怎样运行</div>
-    <div class="mt-2 text-xs text-white/38">model · language · Prompt · parameters</div>
+    <div class="mt-2 text-white/60">设置 Agent 的运行条件</div>
+    <div class="mt-2 text-xs text-white/38">模型 · 语言 · Prompt · 参数</div>
   </div>
-  <div v-click class="border-l-2 border-blue-300 pl-5">
+  <div v-click class="border-l-2 border-blue-300 pl-5" style="translate: none !important;">
     <div class="text-xl text-blue-300">evalMatrix</div>
-    <div class="mt-2 text-white/60">结果怎样评分</div>
-    <div class="mt-2 text-xs text-white/38">rubric · judge model</div>
+    <div class="mt-2 text-white/60">设置结果的评测条件</div>
+    <div class="mt-2 text-xs text-white/38">评分标准 · 评测模型</div>
   </div>
 </div>
 
@@ -1247,7 +1308,11 @@ export default defineConfig({
 
 <!--
 [洛灵]
-Matrix 的轴是开放的键值集合。runMatrix 记录运行条件；evalMatrix 把 rubric 和 rubricModel 这类评分条件独立展开。
+左侧第一段只有 `runMatrix`。模型、语言、Prompt 和参数都属于 Agent 的运行条件，它们决定每次 Case run 实际使用什么输入和配置。
+
+[click] 第二段加入 `evalMatrix`。评分标准和评测模型属于结果的评测条件，它们决定同一批运行结果怎样被检查和评分。
+
+两组条件独立展开，运行条件不会和评分条件混在一起。这样我们可以只调整 Judge，重新评测已有方案；也可以只调整 Agent 的运行配置，再使用相同标准比较结果。条件明确以后，还要为不同证据选择合适的检查方式。
 -->
 
 ---
@@ -1258,39 +1323,43 @@ clicks: 4
 
 <!-- slide:E8 -->
 
-# 格式合法，只完成了第一步
+# 格式正确，只是第一步
 
 <div class="mt-8 divide-y divide-white/10 border-y border-white/12 font-mono text-sm">
   <div v-click="1" class="grid grid-cols-[1.15fr_1fr_1.1fr] items-center gap-5 px-4 py-5">
     <code>{}</code>
-    <span class="font-sans text-white/68">→ 格式合法，字段缺失</span>
+    <span class="font-sans text-white/68">→ 格式合法，但缺少字段</span>
     <code class="text-green-300">expect(...).toHaveProperty()</code>
   </div>
   <div v-click="2" class="grid grid-cols-[1.15fr_1fr_1.1fr] items-center gap-5 px-4 py-5">
     <code>{ "title": "" }</code>
-    <span class="font-sans text-white/68">→ 字段存在，内容为空</span>
+    <span class="font-sans text-white/68">→ 字段存在，但内容为空</span>
     <code class="text-blue-300">toSatisfyStructuredOutput()</code>
   </div>
   <div v-click="3" class="grid grid-cols-[1.15fr_1fr_1.1fr] items-center gap-5 px-4 py-5">
     <code>tool: search({ query: "" })</code>
-    <span class="font-sans text-white/68">→ 工具正确，参数无效</span>
+    <span class="font-sans text-white/68">→ 工具选择正确，但参数无效</span>
     <code class="text-yellow-300">toSatisfyToolCallArgs()</code>
   </div>
   <div v-click="4" class="grid grid-cols-[1.15fr_1fr_1.1fr] items-center gap-5 px-4 py-5">
-    <span class="font-sans">完整结构 + 正确内容</span>
+    <span class="font-sans">结构完整，内容正确</span>
     <span class="font-sans text-white/68">→ 任务完成</span>
     <code class="text-red-300">toScoreRubricGreaterThan()</code>
   </div>
 </div>
 
 <div class="mt-auto grid grid-cols-[2.15fr_1.1fr] gap-5 px-4 pb-6 text-xs text-white/35">
-  <div>输入 / 输出证据</div>
+  <div>输入与输出证据</div>
   <div>对应检查机制</div>
 </div>
 
 <!--
 [洛灵]
-Matcher 不是要背的目录。它们只是把不同证据写成同样熟悉的 expect：字段、结构、工具参数，以及需要语义判断的内容。
+这一页把前面三个 Case 使用过的检查方式放在一起。它不是 Matcher 目录，而是在说明：不同证据需要回答不同问题，不能用一个“格式正确”代替任务完成。
+
+[click] 空对象可以正常解析，但缺少必须字段。[click] 字段存在也可能没有内容，因此还要检查结构约束和空值。[click] Agent 可能调用了正确工具，却传入无效参数，工具调用本身也需要验证。[click] 只有结构和内容都满足任务要求，才进入最终的语义评分。
+
+这里不需要记住右侧的 Matcher 名称。重要的是先确定手里有什么证据，再选择确定性规则、引用核验或 Judge。运行完成后，这些检查结果还需要能被定位，最后一页看报告里保留了什么。
 -->
 
 ---
@@ -1300,7 +1369,7 @@ clicks: 3
 
 <!-- slide:E9 -->
 
-# 运行起来
+# 每个 Case 都有可追踪的运行结果
 
 <div class="relative mx-auto mt-1 h-[25rem] w-[44.44rem] max-w-[92%]">
   <img
@@ -1328,7 +1397,11 @@ clicks: 3
 
 <!--
 [Neko]
-写完 Eval 后，得到可定位的 Project、Case 结果、分数和报告目录。taskId 中的 run=default::eval=default 保留了这次 Case 所属的 Matrix lineage。
+运行 Project 后，VieVal 会把每个 Case 的结果写入报告。截图本身不是为了展示某个分数，而是说明一次运行之后，我们能够沿着结果找到具体任务、状态和条件。
+
+[click] 顶部先标出 Project 和这次使用的运行命令。[click] 左侧汇总通过数量和报告目录，方便找到本次运行生成的文件。[click] 右侧保留 Case 名称、状态和分数；下方的 `run=default::eval=default` 记录它所属的 Matrix 条件。
+
+如果某次结果异常，可以先定位具体 Case，再查看输入、输出和对应配置；比较不同方案时，也能确认结果来自哪组运行条件和评测条件。VieVal 部分到这里形成一条完整路径：编写 Case，组织并展开运行，选择检查方式，最后留下可以比较的结果。
 -->
 
 ---

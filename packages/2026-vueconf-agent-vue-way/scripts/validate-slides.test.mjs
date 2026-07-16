@@ -13,11 +13,11 @@ const ids = [
 ]
 
 const required = [
-  'Agent Context 从来不只有 Prompt',
+  'Agent 的 Context 不只有 Prompt',
   '把 Context 写成 Vue 组件',
-  '调一个函数，检查返回值',
-  '从文章中提取标题、摘要和关键词',
-  '有引用，不代表引用支持这句话',
+  '从调用函数、检查结果开始',
+  '检查结构化信息提取结果',
+  '检查引用是否支持对应结论',
 ].join('\n')
 
 function makeDeck(overrides = {}) {

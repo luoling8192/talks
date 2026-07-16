@@ -23,7 +23,7 @@ describe('Slidev-native click reveals', () => {
     expect(slides).toContain('>Case<')
     expect(slides).toContain('v-click="4"')
     expect(slides).not.toContain('<EvalHierarchy />')
-    expect(slides).toContain('# 从一个 Case，组织成一套 Benchmark')
+    expect(slides).toContain('# 从一个 Case 开始组织 Benchmark')
   })
 
   it('uses Slidev clicks and Anime.js to animate one flat run grid', () => {
@@ -82,6 +82,6 @@ describe('Slidev-native click reveals', () => {
     expect(slides).toContain('bg-[#fda4af]')
     expect(slides).not.toContain('bg-[#78aeb5]')
     expect(slides).not.toContain('bg-[#c69a6b]')
-    expect(slides).toContain('# 配置增加一个维度，Task 就多展开一组')
+    expect(slides).toContain('# 每增加一个配置维度，运行组合都会增加')
   })
 })

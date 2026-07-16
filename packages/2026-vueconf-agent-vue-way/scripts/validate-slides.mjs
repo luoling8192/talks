@@ -12,7 +12,7 @@ const expectedIds = [
 ]
 
 const forbidden = ['稳定性可以怎样看','我们可以测量这些','给能力一个可重复的测量过程','EvalScope','pass@1','pass@4','pass^4','Live Demo','Velin 可以做到！','这项工作后来出现在哪里']
-const required = ['Agent Context 从来不只有 Prompt','把 Context 写成 Vue 组件','调一个函数，检查返回值','从文章中提取标题、摘要和关键词','有引用，不代表引用支持这句话']
+const required = ['Agent 的 Context 不只有 Prompt','把 Context 写成 Vue 组件','从调用函数、检查结果开始','检查结构化信息提取结果','检查引用是否支持对应结论']
 
 function maskFencedCode(source) {
   let fence

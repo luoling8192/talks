@@ -8,10 +8,11 @@
     "dev": "slidev --open",
     "build": "slidev build",
     "export": "slidev export --with-clicks --wait-until networkidle",
+    "test:language": "vitest run components/slide-language-contract.test.ts",
     "test:sampling": "vitest run components/agent-sampling-noise.test.ts",
     "test:reveal": "vitest run components/slide-click-reveal.test.ts",
     "test:slides": "node --test scripts/validate-slides.test.mjs && node scripts/validate-slides.mjs",
-    "test": "pnpm run test:sampling && pnpm run test:reveal && pnpm run test:slides"
+    "test": "pnpm run test:sampling && pnpm run test:reveal && pnpm run test:language && pnpm run test:slides"
   },
   "dependencies": {
     "@slidev/cli": "^52.5.0",
