@@ -4,7 +4,7 @@ const sources = [
   { label: 'System Prompt', position: 'left-4 top-8' },
   { label: '用户输入', position: 'left-4 top-34' },
   { label: '历史消息', position: 'left-4 top-60' },
-  { label: '检索与记忆', position: 'right-4 top-8' },
+  { label: '检索结果与记忆', position: 'right-4 top-8' },
   { label: '工具定义', position: 'right-4 top-34' },
   { label: 'Skill', position: 'right-4 top-60' },
   { label: '运行状态', position: 'left-1/2 top-2 -translate-x-1/2' },
@@ -59,7 +59,7 @@ const sources = [
       v-if="props.clicks >= 8"
       class="absolute bottom-0 left-1/2 w-full -translate-x-1/2 text-center text-[1.05rem] text-white/72"
     >
-      内容越多，越需要决定放什么、按什么顺序放，以及什么时候重新生成。
+      Context 变长以后，需要持续筛选内容、调整顺序，并在必要时重新整理。
     </p>
   </section>
 </template>

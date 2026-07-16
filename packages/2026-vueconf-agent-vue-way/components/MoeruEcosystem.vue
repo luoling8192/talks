@@ -36,20 +36,20 @@ const coreProjects: readonly EcosystemProject[] = [
     logo: '/ecosystem/velin-logo.svg',
   },
   {
-    name: 'Vieval',
+    name: 'VieVal',
     capability: '评测框架',
     visual: 'logo',
     logo: '/ecosystem/vieval-logo.svg',
   },
   {
     name: 'AUV',
-    capability: 'Computer use',
+    capability: '计算机操作',
     visual: 'logo',
     logo: '/ecosystem/auv-logo.svg',
   },
   {
     name: 'alint',
-    capability: '意图 linter',
+    capability: '意图检查',
     visual: 'logo',
     logo: '/alint-logo.svg',
   },
@@ -100,7 +100,7 @@ const extendedProjects: readonly IconProject[] = [
   },
   {
     name: 'Apeira',
-    capability: '流式 Agent Runtime',
+    capability: '流式 Agent 运行时',
     visual: 'icon',
     icon: 'i-twemoji:robot',
   },

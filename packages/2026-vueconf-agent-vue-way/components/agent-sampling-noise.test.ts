@@ -10,10 +10,10 @@ import {
 describe('sampling stages', () => {
   it('defines the four requested sample counts and reveal stages', () => {
     expect(SAMPLE_STAGES).toEqual([
-      { count: 2, caption: '两次运行，只能看到两个结果', reveal: 0.08 },
-      { count: 10, caption: '结果开始分散', reveal: 0.22 },
-      { count: 50, caption: '局部轮廓开始出现', reveal: 0.52 },
-      { count: 200, caption: '稳定区域和临界带变得清晰', reveal: 1 },
+      { count: 2, caption: '两次运行，只能得到两个样本', reveal: 0.08 },
+      { count: 10, caption: '不同结果开始出现', reveal: 0.22 },
+      { count: 50, caption: '常见结果逐渐显现', reveal: 0.52 },
+      { count: 200, caption: '整体分布开始稳定', reveal: 1 },
     ])
   })
 
