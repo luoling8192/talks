@@ -3,14 +3,21 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "audit:heights": "node scripts/audit-slide-heights.mjs",
+    "audit:heights:check": "node scripts/audit-slide-heights.mjs --assert-balanced",
     "dev": "slidev --open",
     "build": "slidev build",
-    "export": "slidev export --with-clicks --per-slide --wait-until none"
+    "export": "slidev export --with-clicks --wait-until networkidle",
+    "test:sampling": "vitest run components/agent-sampling-noise.test.ts",
+    "test:reveal": "vitest run components/slide-click-reveal.test.ts",
+    "test:slides": "node --test scripts/validate-slides.test.mjs && node scripts/validate-slides.mjs",
+    "test": "pnpm run test:sampling && pnpm run test:reveal && pnpm run test:slides"
   },
   "dependencies": {
     "@slidev/cli": "^52.5.0",
     "@slidev/client": "^52.5.0",
-    "@slidev/theme-default": "latest"
+    "@slidev/theme-default": "latest",
+    "vue": "^3.5.39"
   },
   "devDependencies": {
     "@fontsource-variable/comfortaa": "^5.2.8",
@@ -19,14 +26,18 @@
     "@fontsource/kiwi-maru": "^5.2.8",
     "@iconify-json/mdi": "^1.2.3",
     "@iconify-json/mingcute": "^1.2.7",
+    "@iconify-json/ph": "^1.2.2",
     "@iconify-json/ri": "^1.2.6",
     "@iconify-json/simple-icons": "^1.2.55",
+    "@iconify-json/twemoji": "^1.2.5",
     "@iconify/utils": "^3.0.2",
     "@proj-airi/font-chillroundm": "^0.10.2",
     "@proj-airi/lobe-icons": "^1.0.13",
+    "@types/seedrandom": "^3.0.8",
     "animejs": "^4.2.2",
     "playwright-chromium": "^1.44.0",
     "seedrandom": "^3.0.5",
-    "unocss": "^66.5.4"
+    "unocss": "^66.5.4",
+    "vitest": "^3.2.4"
   }
 }

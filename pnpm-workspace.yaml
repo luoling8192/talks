@@ -4,3 +4,4 @@ allowBuilds:
   esbuild: true
   playwright-chromium: true
   vue-demi: true
+fetchTimeout: 600000
