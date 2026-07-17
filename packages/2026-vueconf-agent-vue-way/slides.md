@@ -69,7 +69,7 @@ clicks: 2
   <article v-click :class="['flex flex-col items-center text-center']">
     <img :src="'/avatar-luoling8192.png'" alt="RainbowBird 洛灵" :class="['w-50 h-50 mb-4 object-cover rounded-full']" />
     <h2 :class="['m-0 text-white text-3xl leading-tight tracking-0']">RainbowBird 洛灵</h2>
-    <div :class="['mt-2 text-white/68 text-sm']">Telegram Search 作者</div>
+    <div :class="['mt-2 text-white/68 text-sm']">AIRI 核心成员 ｜ 数字游民</div>
     <div
       :class="[
         'mt-3 flex items-center gap-2',
@@ -84,45 +84,129 @@ clicks: 2
 <!--
 [Neko] 我是 Neko，Project AIRI 的创始人。
 
-[洛灵] 我是洛灵，参与 Project AIRI 的开发，也是 Velin 的作者。接下来先用一页介绍我们的团队背景。
+[洛灵] 我是洛灵，Project AIRI 的核心成员，也是一名数字游民。接下来先介绍一下我们为什么会持续研究 Agent 的开发方式。
 -->
 
 ---
-layout: center
-class: px-28! text-left! place-content-stretch!
-glow: center
-glowSeed: 318
+title: 过往演讲
+class: px-22!
+glowSeed: 203
 ---
 <!-- slide:A3 -->
 
-<div :class="['grid w-full h-full grid-cols-[5fr_6fr] gap-16 items-center']">
-  <div :class="['grid place-items-center text-white/72 text-14rem']">
-    <img :src="'/airi-logo.svg'" alt="AIRI logo" :class="['w-60 h-60 object-cover rounded-15']" />
-  </div>
-
-  <div :class="['flex flex-col justify-center']">
-    <div :class="['text-white/38 text-base tracking-normal']">我们来自 Project AIRI 团队</div>
-    <h1 :class="['m-0 mt-1 text-white text-7xl leading-none tracking-tight']">AIRI</h1>
-    <div :class="['mt-3 text-white/78 text-xl']">开源的 AI 虚拟伙伴</div>
-    <div :class="['mt-4 text-white/42 text-sm']">实时对话 · Minecraft 互动 · 角色一致性</div>
+<div class="grid grid-cols-2 gap-4">
+  <div
+    v-for="index in 4"
+    :key="index"
+    class="group relative h-51 overflow-hidden rounded-xl bg-black"
+  >
+    <img
+      :src="`/previous-talks/session-${index}.png`"
+      :alt="`Neko 的过往演讲 ${index}`"
+      class="h-full w-full object-cover transition duration-250 group-hover:opacity-45 group-hover:grayscale"
+    />
+    <img
+      :src="`/previous-talks/session-${index}-qr.png`"
+      :alt="`过往演讲 ${index} 的二维码`"
+      class="absolute left-1/2 top-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 opacity-0 transition duration-250 group-hover:opacity-100"
+    />
   </div>
 </div>
 
 <!--
-[Neko] AIRI 是我们团队长期开发的开源 Agent，包含对话、工具调用和虚拟世界交互。它在这里用于交代我们的工作背景；后面的例子会直接讨论 Agent 开发中普遍存在的问题。
+[Neko] 在 AIRI 之前，我也持续分享 LLM、Kubernetes 和 Agent 相关的工程实践。这些探索最终汇聚到了 Project AIRI：我们希望把 AI 角色带进真实世界，也把 Agent 的开发过程做得更像正常的软件工程。
 -->
 
 ---
-layout: section
+class: py-10 text-center
+glow: center
+glowSeed: 318
 ---
 <!-- slide:A4 -->
 
-# 编排 · Velin
+<h1 class="font-rounded">Project AIRI</h1>
 
-<div class="opacity-50 text-base">洛灵</div>
+<div class="mb-5 text-white/62">尝试重现 Neuro-sama：装载 AI 角色灵魂的开源容器</div>
+
+<img :src="'/airi/airi-screenshot-2.png'" alt="Project AIRI 项目主页" class="mx-auto w-[48rem] rounded-xl" />
 
 <!--
-[洛灵] 我先从 Context 的编排开始。这个部分会介绍 Velin，以及我们怎样把 Vue 熟悉的组件模型用于 Prompt 和 Context。
+[Neko] Project AIRI 是一个开源的 AI 虚拟伙伴项目。它不只回答问题，还承载角色、实时语音、工具调用，以及进入游戏和虚拟世界的能力。
+-->
+
+---
+class: py-10 relative text-center
+glow: center
+---
+<!-- slide:A5 -->
+
+<h1 class="font-rounded">Project AIRI</h1>
+
+<img :src="'/airi/airi-github-qr.png'" alt="Project AIRI GitHub 二维码" class="absolute bottom-7 left-9 z-1 w-38 rounded-lg" />
+<img :src="'/airi/airi-screenshot-1.png'" alt="Project AIRI 开发界面" class="mx-auto mt-5 w-[48rem] rounded-xl" />
+
+<!--
+[Neko] AIRI 的代码、桌面端和角色运行环境都在 GitHub 上开放。它已经可以实时对话，也能进入 Minecraft 和 Factorio；今天后面看到的 Context 与 Benchmark 问题，都来自这类真实 Agent 项目。
+-->
+
+---
+layout: center
+class: text-center
+glow: full
+glowSeed: 42792
+---
+<!-- slide:A6 -->
+
+<div class="i-mdi-github mx-auto mb-8 text-7xl text-white/72" />
+<div class="text-8xl font-bold tracking-tight text-white">42,792</div>
+<div class="mt-4 text-3xl text-white/78">GitHub Stars</div>
+<div class="mt-8 font-mono text-sm text-white/42">github.com/moeru-ai/airi · 2026-07-18</div>
+
+<!--
+[Neko] 截至 2026 年 7 月 18 日，Project AIRI 在 GitHub 上已经获得 42,792 颗星。这个数字会继续变化，但它说明我们讨论的并不是一个只存在于幻灯片里的概念项目。接下来洛灵从大家最熟悉的写 Agent 开始，看看为什么 Prompt 最后会变成 Context。
+-->
+
+---
+layout: default
+class: flex flex-col
+clicks: 2
+glow: right
+glowOpacity: 0.28
+---
+<!-- slide:B0 -->
+
+# 写 Agent，通常从一段 Prompt 开始
+
+<div class="mt-2 text-lg text-white/55">告诉模型角色、目标和约束，再给它可以调用的工具。</div>
+
+<div class="mt-9 grid grid-cols-[1.45fr_1fr] items-center gap-8">
+
+```ts
+await generateText({
+  model,
+  system: 'You are a helpful assistant.',
+  prompt: userMessage,
+  tools: { search, shell },
+})
+```
+
+<div class="flex flex-col gap-4">
+  <div v-click="1" class="rounded-xl border border-blue-300/18 bg-blue-400/8 p-5">
+    <div class="font-mono text-sm text-blue-300">Prompt</div>
+    <div class="mt-2 text-white/72">把角色和任务写得更清楚</div>
+  </div>
+  <div v-click="2" class="rounded-xl border border-amber-300/18 bg-amber-400/8 p-5">
+    <div class="text-sm text-amber-300">效果不稳定？</div>
+    <div class="mt-2 text-white/72">第一反应：再改好一点 Prompt</div>
+  </div>
+</div>
+
+</div>
+
+<!--
+[洛灵] 无论是 AIRI，还是大家平时第一次写的 Agent，最初的样子通常都很简单：选一个模型，写 system prompt，把用户输入交给它，再配上几个工具。
+
+[click] 我们会先努力把角色、目标和限制写得更清楚。[click] 如果结果不稳定，最自然的反应就是继续修改 Prompt。但当 Agent 真正开始行动以后，问题很快会超出这一段文字。
 -->
 
 ---
@@ -133,7 +217,7 @@ glow: bottom
 
 <div>
 
-# Prompt 逐渐成为 Context 的一部分
+# Agent 开始工作后，Prompt 逐渐变成 Context
 
 </div>
 
@@ -163,7 +247,15 @@ glow: bottom
 
 <!--
 [洛灵]
-最初讨论 Prompt Engineering 时，关注点集中在提示词本身。RAG 把外部资料带进模型输入，随后还要组织历史消息、记忆、工具和运行反馈。关注范围因此逐渐扩展到了完整的 Context。
+刚才的代码看起来只有几行，但 Agent 一旦开始工作，模型每次收到的输入就会继续扩大。
+
+[click] 最初是 Prompt Engineering：把角色、目标和约束写清楚。
+
+[click] 接着加入 RAG，把文档和检索结果带进模型输入。
+
+[click] 再往后，还要组织历史消息、记忆和工具结果。关注点从一段 Prompt 扩展成了完整的 Context。
+
+[click] 最外层还有 Agent Harness，负责运行循环、工具调用和反馈。到这里，效果已经不只取决于某一句提示词。
 
 参考：
 - Tobi Lütke：https://x.com/tobi/status/1935533422589399127
@@ -176,18 +268,34 @@ class: flex flex-col
 clicks: 8
 ---
 <!-- slide:B2 -->
-# Agent 的 Context 不只有 Prompt
+# Context 里装着 Agent 此刻需要的一切
 <ContextSources :clicks="$clicks" />
 
 <!--
-[洛灵] 一个 Agent 每次调用模型时，除了系统说明和对话，还可能加入工具结果、运行状态、Skill 和外部资料。这些内容来自不同位置，也会随着当前任务不断变化。
+[洛灵] 具体来看，模型每次调用都要把当前需要的信息放进同一个 Context Window。
+
+[click] 首先是 System Prompt，定义 Agent 的身份和基本规则。
+
+[click] 然后是用户这一次的输入。
+
+[click] 为了延续对话，还要带上相关的历史消息。
+
+[click] 如果任务需要外部知识，就会加入检索结果和长期记忆。
+
+[click] Agent 想要行动，还必须知道有哪些工具、参数是什么。
+
+[click] Skill 会补充某一类任务的做法和约束。
+
+[click] 当前步骤、计划和工具返回值，又构成了不断变化的运行状态。
+
+[click] Context 变长以后，真正困难的是持续选择内容、调整顺序，并在必要时重新整理。
 -->
 
 ---
 layout: default
 ---
 <!-- slide:B3 -->
-# 这些内容最终都要组成发给模型的消息
+# 这些 Context 最终都要组装成发给模型的消息
 
 ```ts {*|3-5|8-14|8,11,14|15-19}{maxHeight:'340px'}
 return {
@@ -218,7 +326,55 @@ return {
 
 <!--
 [洛灵]
-这段真实代码同时处理文本排版、变量注入和默认值。相邻字符串少一个空格，最终消息就会粘在一起；换行、默认值和拼接错误也很容易到运行时才暴露。即使把内容拆成多个文件，组合它们的工作仍然落在字符串上。
+这是一段真实的 Agent 代码。所有 Context 最终都要变成发给模型的 messages，而这里选择了直接拼字符串。
+
+[click] 开头先用自然语言定义 Agent 此刻要做什么。
+
+[click] 中间开始加入历史消息、未读消息和相关记忆。
+
+[click] 动态变量、默认值和换行符交错在一起，文本结构已经很难一眼确认。
+
+[click] 最后还要继续追加输出格式和行动约束。少一个空格、换行或默认值，都可能到运行时才被发现。
+
+[click] 即使把内容拆进不同文件，最终仍然要把它们重新拼成一条消息。问题已经不是 Prompt 写得够不够好，而是怎样可靠地组织 Context。
+-->
+
+---
+clicks: 2
+class: flex justify-center items-center gap-20 px40 text-xl
+---
+<!-- slide:B3a -->
+
+<h1 text-4xl absolute :class="$clicks < 1 ? 'text-white' : 'translate-y--18 scale-40 text-white/30'"
+transition duration-500 ease-in-out>
+  我们需要的，只是更好的 Prompt 吗？
+</h1>
+
+<div flex flex-col items-center>
+
+<v-clicks>
+
+<div mt-20>
+
+<h1 flex items-center text="6xl!">
+  <img :src="'/ecosystem/velin-logo.svg'" alt="Velin logo" class="mr-4 h-18 w-18" />
+  <span>Velin</span>
+</h1>
+
+</div>
+
+<div text-base mt-16 text-white:65>
+  <span>用 Vue 组件组织持续变化的 Context</span>
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+[洛灵] 走到这里，问题已经不只是某一句 Prompt 写得好不好，而是这些持续变化的内容应该怎样组织。
+
+[click] Velin 把 Vue 熟悉的组件模型带进 Context。[click] 我们可以继续使用组件、Props、条件渲染和响应式更新，把模型最终收到的消息变成一次明确、可检查的渲染结果。
 -->
 
 ---
@@ -261,7 +417,19 @@ glowOpacity: 0.28
 
 <!--
 [洛灵]
-这几项能力对 Vue 开发者都很熟悉：模板负责文本结构，Props 约束输入，组件负责复用，条件渲染和响应式系统处理变化。把 Context 当作输入，最终消息就可以成为一次明确的渲染结果。
+Velin 没有要求我们学习一套完全陌生的组织方式，而是直接复用 Vue 已经提供的能力。
+
+[click] 模板负责表达文本结构。
+
+[click] Props 声明每个 Context 片段需要什么输入。
+
+[click] 组件和 import 负责拆分、组合与复用。
+
+[click] v-if 决定某段内容在什么条件下进入 Context。
+
+[click] 输入发生变化时，响应式系统重新生成结果。
+
+[click] 把 Context 看作输入，最终 Prompt 就成为一次明确的渲染：prompt 等于 context 的函数。
 -->
 
 ---
@@ -273,7 +441,7 @@ class: flex flex-col
 
 <div class="text-xl opacity-60 pb-3">字符串 → 独立组件 → 有类型的调用</div>
 
-<div class="mt-auto pb-4">
+<div class="mt-6">
 
 ````md magic-move {at:1}
 ```ts
@@ -337,7 +505,7 @@ class: flex flex-col
 <!-- slide:B6 -->
 # Skill 也可以写成组件
 
-<div class="flex-1" />
+<div class="mt-10">
 
 ````md magic-move {at:1}
 ```velin
@@ -370,6 +538,8 @@ import ReplyFormat from './reply-format.velin.md'
 <ReplyFormat />
 ```
 ````
+
+</div>
 
 <!--
 [洛灵]
