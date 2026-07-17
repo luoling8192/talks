@@ -403,6 +403,78 @@ Playground 把源码、渲染结果和 Props 放在同一个界面里。修改�
 -->
 
 ---
+clicks: 4
+class: flex flex-col justify-center items-center px-24
+---
+<!-- slide:B7a -->
+
+<h1 class="text-4xl text-center">
+  原生支持主流生态
+</h1>
+
+<div class="mt-18 flex w-full items-center justify-center gap-16">
+  <div v-click="1" class="flex h-26 w-26 items-center justify-center transition duration-500 ease-in-out">
+    <div class="i-simple-icons:vuedotjs text-7xl text-[#42b883]" />
+  </div>
+  <div v-click="2" class="flex h-26 w-26 items-center justify-center transition duration-500 ease-in-out">
+    <div class="i-simple-icons:react text-7xl text-[#61dafb]" />
+  </div>
+  <div v-click="3" class="flex h-26 w-26 items-center justify-center transition duration-500 ease-in-out">
+    <div class="i-simple-icons:markdown text-7xl text-white/85" />
+  </div>
+  <div v-click="4" class="flex h-26 w-26 items-center justify-center transition duration-500 ease-in-out">
+    <div class="i-simple-icons:mdx translate-y-1 text-8xl text-[#f9ac00]" />
+  </div>
+</div>
+
+<!--
+[洛灵]
+Velin 不要求大家离开已经熟悉的组件生态。Vue 和 React 可以直接作为原生组件模型使用；如果团队更习惯把内容写在 Markdown 里，也可以选择 Vue Markdown 或 MDX。
+-->
+
+---
+clicks: 4
+class: flex justify-center items-center gap-20 px-40 text-xl
+glowSeed: 5830
+---
+<!-- slide:B7b -->
+
+<h1 text-4xl absolute :class="$clicks < 1 ? 'text-white' : 'translate-y--18 scale-40 text-white/30'"
+transition duration-500 ease-in-out>
+  只能在浏览器和前端用吗？
+</h1>
+
+<div flex flex-col items-center>
+
+<div mt-20 flex items-center gap-18>
+  <div v-click="2" flex flex-col items-center gap-5 transition duration-500 ease-in-out>
+    <div class="i-logos:chrome text-7xl" />
+  </div>
+  <div v-click="3" flex flex-col items-center gap-5 transition duration-500 ease-in-out>
+    <div class="i-logos:nodejs-icon-alt text-7xl" />
+  </div>
+  <div v-click="4" flex flex-col items-center gap-5 transition duration-500 ease-in-out>
+    <div class="i-unjs:nitro text-7xl text-white/90" />
+  </div>
+</div>
+
+<div
+  text-base mt-16 text-white:65 transition duration-500 ease-in-out
+  :class="$clicks < 2 ? 'opacity-0 translate-y-4' : 'opacity-100 translate-y-0'"
+>
+  <span>浏览器环境直接使用 Web Runtime；Node.js 与 Edge 环境则通过 SSR（server-rendering）完成渲染。</span>
+</div>
+
+</div>
+
+<!--
+[洛灵]
+它不是只能在浏览器里跑。
+
+[click] 浏览器里可以直接使用 Web Runtime。[click] 到 Node.js 里则通过 SSR，也就是 server-rendering 的方式驱动渲染。[click] Edge 环境同样可以由 Nitro 这样的运行时承接 SSR，让同一套组件表达可以跑在不同执行环境里。[click] 所以这里的重点不是前端页面，而是组件化描述和渲染 runtime 可以被放到哪里执行。
+-->
+
+---
 layout: default
 class: flex flex-col
 ---
@@ -453,7 +525,7 @@ layout: default
 glowSeed: 2494583128848484862562
 ---
 <!-- slide:B9 -->
-# Prompt 准备好以后，接入 Agent 循环
+# 那我们一起开发一个 Agent 吧！
 
 ````md magic-move {at:1}
 ```ts
