@@ -173,6 +173,7 @@ clicks: 2
 glow: right
 glowOpacity: 0.28
 ---
+
 <!-- slide:B0 -->
 
 # 写 Agent，通常从一段 Prompt 开始
@@ -206,7 +207,7 @@ await generateText({
 <!--
 [洛灵] 无论是 AIRI，还是大家平时第一次写的 Agent，最初的样子通常都很简单：选一个模型，写 system prompt，把用户输入交给它，再配上几个工具。
 
-[click] 我们会先努力把角色、目标和限制写得更清楚。[click] 如果结果不稳定，最自然的反应就是继续修改 Prompt。但当 Agent 真正开始行动以后，问题很快会超出这一段文字。
+[click] 我们会先努力把角色、目标和限制写得更清楚。[click] 如果结果不稳定，最自然的反应就是继续修改 Prompt。但是事情真的有这么简单吗？
 -->
 
 ---
@@ -441,9 +442,9 @@ class: flex flex-col
 
 <div class="text-xl opacity-60 pb-3">字符串 → 独立组件 → 有类型的调用</div>
 
-<div class="mt-6">
+<div class="mt-6 context-component-evolution">
 
-````md magic-move {at:1}
+````md magic-move {at:1, duration:850}
 ```ts
 // read-message.ts（旧版）:prompt 埋在业务代码里
 result: ''
@@ -603,7 +604,7 @@ Velin 不要求大家离开已经熟悉的组件生态。Vue 和 React 可以直
 -->
 
 ---
-clicks: 4
+clicks: 3
 class: flex justify-center items-center gap-20 px-40 text-xl
 glowSeed: 5830
 ---
@@ -617,20 +618,20 @@ transition duration-500 ease-in-out>
 <div flex flex-col items-center>
 
 <div mt-20 flex items-center gap-18>
-  <div v-click="2" flex flex-col items-center gap-5 transition duration-500 ease-in-out>
+  <div v-click="1" flex flex-col items-center gap-5 transition duration-500 ease-in-out>
     <div class="i-logos:chrome text-7xl" />
   </div>
-  <div v-click="3" flex flex-col items-center gap-5 transition duration-500 ease-in-out>
+  <div v-click="2" flex flex-col items-center gap-5 transition duration-500 ease-in-out>
     <div class="i-logos:nodejs-icon-alt text-7xl" />
   </div>
-  <div v-click="4" flex flex-col items-center gap-5 transition duration-500 ease-in-out>
+  <div v-click="3" flex flex-col items-center gap-5 transition duration-500 ease-in-out>
     <div class="i-unjs:nitro text-7xl text-white/90" />
   </div>
 </div>
 
 <div
   text-base mt-16 text-white:65 transition duration-500 ease-in-out
-  :class="$clicks < 2 ? 'opacity-0 translate-y-4' : 'opacity-100 translate-y-0'"
+  :class="$clicks < 1 ? 'opacity-0 translate-y-4' : 'opacity-100 translate-y-0'"
 >
   <span>浏览器环境直接使用 Web Runtime；Node.js 与 Edge 环境则通过 SSR（server-rendering）完成渲染。</span>
 </div>
@@ -641,7 +642,7 @@ transition duration-500 ease-in-out>
 [洛灵]
 它不是只能在浏览器里跑。
 
-[click] 浏览器里可以直接使用 Web Runtime。[click] 到 Node.js 里则通过 SSR，也就是 server-rendering 的方式驱动渲染。[click] Edge 环境同样可以由 Nitro 这样的运行时承接 SSR，让同一套组件表达可以跑在不同执行环境里。[click] 所以这里的重点不是前端页面，而是组件化描述和渲染 runtime 可以被放到哪里执行。
+[click] 浏览器里可以直接使用 Web Runtime。[click] 到 Node.js 里则通过 SSR，也就是 server-rendering 的方式驱动渲染。[click] Edge 环境同样可以由 Nitro 这样的运行时承接 SSR，让同一套组件表达可以跑在不同执行环境里。所以这里的重点不是前端页面，而是组件化描述和渲染 runtime 可以被放到哪里执行。
 -->
 
 ---
@@ -1115,8 +1116,8 @@ transition duration-500 ease-in-out>
 <div mt-20>
 
 <h1 flex items-center text="6xl!">
-  <img :src="'/ecosystem/vieval-logo.svg'" alt="VieVal logo" class="mr-4 h-18 w-18" />
-  <span>VieVal</span>
+  <img :src="'/ecosystem/vieval-logo.svg'" alt="Vieval logo" class="mr-4 h-18 w-18" />
+  <span>Vieval</span>
 </h1>
 
 </div>
@@ -1133,7 +1134,7 @@ transition duration-500 ease-in-out>
 [Neko]
 前面看过真实的 Benchmark 以后，这一页先把实现门槛放低。把 Agent 当作一个已经存在的函数：准备输入，调用它，再检查返回结果。这三个动作就构成了一个最小的 Benchmark，后面的组织和统计都建立在这里。
 
-[click] VieVal 负责把这些检查组织起来。[click] 它沿用 TypeScript 测试的写法，让我们可以直接使用熟悉的函数、断言和编辑器工具。下一页先从一个只有几行代码的 Case 开始。
+[click] Vieval 负责把这些检查组织起来。[click] 它沿用 TypeScript 测试的写法，让我们可以直接使用熟悉的函数、断言和编辑器工具。下一页先从一个只有几行代码的 Case 开始。
 -->
 
 ---
@@ -1193,7 +1194,7 @@ describeTask('emotion analysis', () => {
 
 [click] 接着加入一个最直接的断言。这段输入表达的是开心，因此正确标签应该是 `happy`；只检查结果属于某个枚举范围，并不能判断分类是否正确。需要语义判断时，也可以把检查逻辑换成 LLM Judge。
 
-[click] 最后用 `describeTask` 和 `caseOf` 为这次输入命名。它仍然是同一次函数调用，只是现在可以被 VieVal 发现和运行。[click] 最小循环到这里就完整了。下一页把返回值换成更常见的结构化数据。
+[click] 最后用 `describeTask` 和 `caseOf` 为这次输入命名。它仍然是同一次函数调用，只是现在可以被 Vieval 发现和运行。[click] 最小循环到这里就完整了。下一页把返回值换成更常见的结构化数据。
 -->
 
 ---
@@ -1651,7 +1652,7 @@ clicks: 3
 <div class="relative mx-auto mt-1 h-[25rem] w-[44.44rem] max-w-[92%]">
   <img
     :src="'/vieval/research-result.png'"
-    alt="VieVal 运行结果与 JSON artifacts"
+    alt="Vieval 运行结果与 JSON artifacts"
     class="h-full w-full object-contain"
   />
 
@@ -1674,11 +1675,11 @@ clicks: 3
 
 <!--
 [Neko]
-运行 Project 后，VieVal 会把每个 Case 的结果写入报告。截图本身不是为了展示某个分数，而是说明一次运行之后，我们能够沿着结果找到具体任务、状态和条件。
+运行 Project 后，Vieval 会把每个 Case 的结果写入报告。截图本身不是为了展示某个分数，而是说明一次运行之后，我们能够沿着结果找到具体任务、状态和条件。
 
 [click] 顶部先标出 Project 和这次使用的运行命令。[click] 左侧汇总通过数量和报告目录，方便找到本次运行生成的文件。[click] 右侧保留 Case 名称、状态和分数；下方的 `run=default::eval=default` 记录它所属的 Matrix 条件。
 
-如果某次结果异常，可以先定位具体 Case，再查看输入、输出和对应配置；比较不同方案时，也能确认结果来自哪组运行条件和评测条件。VieVal 部分到这里形成一条完整路径：编写 Case，组织并展开运行，选择检查方式，最后留下可以比较的结果。
+如果某次结果异常，可以先定位具体 Case，再查看输入、输出和对应配置；比较不同方案时，也能确认结果来自哪组运行条件和评测条件。Vieval 部分到这里形成一条完整路径：编写 Case，组织并展开运行，选择检查方式，最后留下可以比较的结果。
 -->
 
 ---
@@ -1700,7 +1701,7 @@ clicks: 1
   <div class="i-material-symbols:arrow-forward-rounded text-4xl text-white/30" />
 
   <div class="border-l-2 border-blue-300 pl-6">
-    <div class="text-3xl text-blue-300">VieVal</div>
+    <div class="text-3xl text-blue-300">Vieval</div>
     <div class="mt-3 text-lg text-white/65">用普通函数编写 Benchmark，并保留每次运行结果</div>
   </div>
 </div>
@@ -1711,7 +1712,7 @@ clicks: 1
 
 <!--
 [两人]
-Velin 让 Prompt 和 Context 像 Vue 组件一样编写、组合和复用。VieVal 从几个普通函数开始组织 Benchmark，并保留可以比较的运行结果。这就是今天介绍的两条主线。
+Velin 让 Prompt 和 Context 像 Vue 组件一样编写、组合和复用。Vieval 从几个普通函数开始组织 Benchmark，并保留可以比较的运行结果。这就是今天介绍的两条主线。
 -->
 
 ---
@@ -1745,8 +1746,8 @@ class: text-center
     <div class="mt-1 text-xs text-white/45">moeru-ai/velin</div>
   </div>
   <div class="rounded-xl border border-white/10 bg-white/4 px-5 py-5">
-    <img :src="'/qr-vieval.png'" alt="VieVal 二维码" class="w-32 h-32 bg-white p-1 mx-auto">
-    <div class="mt-3">VieVal</div>
+    <img :src="'/qr-vieval.png'" alt="Vieval 二维码" class="w-32 h-32 bg-white p-1 mx-auto">
+    <div class="mt-3">Vieval</div>
     <div class="mt-1 text-xs text-white/45">vieval-dev/vieval</div>
   </div>
   <div class="rounded-xl border border-white/10 bg-white/4 px-5 py-5">

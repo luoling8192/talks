@@ -1,3 +1,8 @@
+@import '@fontsource-variable/comfortaa';
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/nunito';
+@import '@fontsource/kiwi-maru';
+
 :root {
   --slidev-code-padding: 8px 10px;
   --slidev-code-background: #16161680 !important;
@@ -83,6 +88,18 @@ body,
 
 .slidev-code {
   backdrop-filter: blur(10px);
+}
+
+.context-component-evolution .shiki-magic-move-enter-from {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(0.75rem);
+}
+
+.context-component-evolution .shiki-magic-move-leave-to {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(-0.75rem);
 }
 
 .rough-annotation > path[stroke-width='2'] {
