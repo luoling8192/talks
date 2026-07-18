@@ -225,7 +225,7 @@ glow: bottom
 
 <div class="grid grid-cols-2 gap-4 h-[calc(100%-5.25rem)]">
   <div ma flex="~ col gap-2 items-center">
-    <img :src="'/ce-anthropic-2.png'" alt="Anthropic 的 Agent Context 构成示意图" w-80 />
+    <img :src="'/ce-anthropic-2.png'" alt="Anthropic 的 Agent Context 构成示意图" w-80 rounded-xl />
   </div>
   <div border="l main" h-full py5 flex="~ col gap-6 justify-center">
     <div flex="~ gap-2" relative v-click>
@@ -904,21 +904,21 @@ clicks: 7
       v-click="1"
       :src="'/benchmarks/qwen3.5-397b-a17b-benchmarks.png'"
       alt="Qwen3.5 模型卡中的 Benchmark 表格"
-      class="absolute inset-0 m-auto max-h-82 max-w-full shadow-xl transition-all duration-400"
+      class="absolute inset-0 m-auto max-h-82 max-w-full shadow-xl transition-all duration-400 rounded-xl"
       :class="$clicks > 1 ? 'scale-95 -translate-x-4 opacity-25' : 'opacity-100'"
     >
     <img
       v-click="2"
       :src="'/benchmarks/seed2.0-model-card-benchmarks.png'"
       alt="Seed2.0 模型卡中的 Benchmark 表格"
-      class="absolute inset-0 m-auto max-h-82 max-w-full shadow-xl transition-all duration-400"
+      class="absolute inset-0 m-auto max-h-82 max-w-full shadow-xl transition-all duration-400 rounded-xl"
       :class="$clicks > 2 ? 'scale-97 translate-x-3 opacity-30' : 'opacity-100'"
     >
     <img
       v-click="3"
       :src="'/benchmarks/deepseek-v3.2-report-benchmarks.png'"
       alt="DeepSeek-V3.2 技术报告中的 Benchmark 表格"
-      class="absolute inset-0 m-auto max-h-82 max-w-full shadow-xl"
+      class="absolute inset-0 m-auto max-h-82 max-w-full shadow-xl rounded-xl"
     >
   </div>
 
@@ -1001,7 +1001,7 @@ clicks: 6
     <img
       :src="'/mcpmark/mcpmark-overview.png'"
       alt="MCPMark 项目概览"
-      class="w-full shadow-xl"
+      class="w-full rounded-xl"
     >
     <a href="https://github.com/eval-sys/mcpmark" class="mt-3 flex items-center justify-center gap-2 text-sm text-white/60 no-underline">
       <span class="i-ri:github-fill" />
