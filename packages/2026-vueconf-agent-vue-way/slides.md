@@ -69,7 +69,7 @@ clicks: 2
   <article v-click :class="['flex flex-col items-center text-center']">
     <img :src="'/avatar-luoling8192.png'" alt="RainbowBird 洛灵" :class="['w-50 h-50 mb-4 object-cover rounded-full']" />
     <h2 :class="['m-0 text-white text-3xl leading-tight tracking-0']">RainbowBird 洛灵</h2>
-    <div :class="['mt-2 text-white/68 text-sm']">AIRI 核心成员 ｜ 数字游民</div>
+    <div :class="['mt-2 text-white/68 text-sm']">AIRI 核心成员</div>
     <div
       :class="[
         'mt-3 flex items-center gap-2',
@@ -82,9 +82,9 @@ clicks: 2
 </div>
 
 <!--
-[Neko] 大家好，我是 Neko，Project AIRI 的创始人。
+[click] [Neko] 大家好，我是 Neko，Project AIRI 的创始人。
 
-[洛灵] 我是洛灵，Project AIRI 的核心成员，平时是个数字游民。先简单说说，我们为什么一直花时间在 Agent 的开发方式上。
+[click] [洛灵] 我是洛灵，Project AIRI 的核心成员，平时是个数字游民。正式开始之前，先请 Neko 带大家看看我们一直在做的项目，聊聊我们为什么持续研究 Agent 的开发方式。
 -->
 
 ---
@@ -207,13 +207,14 @@ await generateText({
 <!--
 [洛灵] 不管是 AIRI，还是大家第一次写 Agent，一开始都差不多：选一个模型，写一段 system prompt，把用户输入丢给它，再加几个工具。
 
-[click] 一开始我们肯定会努力把角色、目标、限制写清楚。[click] 结果不稳定怎么办？最直觉的做法就是继续改 Prompt。但问题是，事情真有那么简单吗？
+[click] 一开始我们肯定会努力把角色、目标、限制写清楚。[click] 效果不好怎么办呢？那就继续改 Prompt 吧。但问题是，事情真有那么简单吗？
 -->
 
 ---
 class: p0
 glow: bottom
 ---
+
 <!-- slide:B1 -->
 
 <div>
@@ -252,28 +253,26 @@ glow: bottom
 
 <!--
 [洛灵]
-刚才那段代码看着就几行，但 Agent 一旦跑起来，模型每次收到的输入会越来越大。
+随着 Agent 开始运行，模型获得的输入会变得越来越多。
 
-这个增长过程其实可以分成几个层次来看。
+这个增长过程其实可以拆分成几个阶段。
 
-[click] 最开始是 Prompt Engineering，就是把角色、目标、约束写清楚。
+[click] 最开始是 Prompt Engineering，就是把角色、目标和约束写清楚。
 
 [click] 然后加上 RAG，把文档和检索结果也塞进去。
 
-[click] 再往后，历史消息、记忆、工具返回结果都要组织起来。关注点就从一句 Prompt 变成了整个 Context。
+[click] 再往后，历史消息、记忆和工具返回的结果都要组织起来。关注点就从一句 Prompt 变成了整个 Context。
 
-[click] 最外层还有 Agent Harness，管运行循环、工具调用和反馈。到这儿，效果好不好已经不是某一句提示词能决定的了。
+[click] 外面是 Harness Engineering，负责协调运行循环、工具调用和反馈。
 
-参考：
-- Tobi Lütke：https://x.com/tobi/status/1935533422589399127
-- Karpathy：https://x.com/karpathy/status/1937902205765607626
-- Anthropic：https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+[click] 到现在又有了 Loop Engineering：不只是跑一个循环，而是把反馈也接回来，让 Agent 自己迭代。到这儿，效果好不好已经不是某一句提示词能决定的了。
 -->
 
 ---
 class: flex flex-col
 clicks: 8
 ---
+
 <!-- slide:B2 -->
 
 # 看起来 Harness 中 Context Engineering 依然重要
@@ -283,9 +282,9 @@ clicks: 8
 <!--
 [洛灵] 那 Context 里到底装了什么呢？模型每次调用的时候，这一刻需要的所有信息，都得塞进同一个 Context Window 里。
 
-[click] 首先是 System Prompt，定一下 Agent 是谁、基本规则是什么。
+[click] 首先是 System Prompt，定义一下 Agent 是谁、基本规则是什么。
 
-[click] 然后是用户这次输入了什么。
+[click] 然后是用户这次的输入。
 
 [click] 为了上下文连贯，还得带上历史消息。
 
@@ -295,9 +294,9 @@ clicks: 8
 
 [click] Skill 会补充某类任务的做法和约束。
 
-[click] 当前步骤、计划、工具返回值，这些又一直在变。
+[click] 当前步骤、计划和工具的返回值，这些又一直在变。
 
-[click] Context 一长，真正的难点就变成了：选什么内容放进去、按什么顺序排、什么时候重新整理。
+[click] Context 一长，真正的难点就变成了：选什么内容放进去、按什么顺序编排、什么时候重新整理。
 -->
 
 ---
