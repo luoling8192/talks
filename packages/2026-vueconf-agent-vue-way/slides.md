@@ -1133,7 +1133,7 @@ transition duration-500 ease-in-out>
 
 <h1 flex items-center text="6xl!">
   <img :src="'/ecosystem/vieval-logo.svg'" alt="Vieval logo" class="mr-4 h-18 w-18" />
-  <span>Vieval</span>
+  <span font-vieval>Vieval</span>
 </h1>
 
 </div>
@@ -1151,6 +1151,91 @@ transition duration-500 ease-in-out>
 前面看过真实的 Benchmark 以后，这一页先把实现门槛放低。把 Agent 当成一个已经存在的函数：准备输入，调用它，再检查返回结果。这三个动作就构成一个最小的 Benchmark，后面的组织和统计都建立在这上面。
 
 [click] Vieval 负责把这些检查组织起来。[click] 它沿用 TypeScript 测试的写法，让我们能直接用熟悉的函数、断言和编辑器工具。下一页先从一个只有几行代码的 Case 开始。
+-->
+
+---
+class: py-10
+glowSeed: 100
+---
+
+# 现在 Benchmark 的现状
+
+<div mt-6 />
+
+<div flex flex-col gap-4>
+
+<v-clicks>
+
+<div border="2 solid lime-800/50" rounded-lg>
+  <div flex items-center bg="lime-800/30" px-3 py-2 text-lime-300>
+    <div i-devicon:python text-sm mr-1 />
+    <div text-xs>
+      <em>Python-first benchmark stack</em>
+    </div>
+  </div>
+  <div bg="lime-800/10" px-4 py-3>
+    <div>
+      大多数 Benchmark 都围绕 <span text="[#ffd43b]"><div inline-block mr-1 translate-y-0.8 i-devicon:python />Python</span> 环境组织：数据集、依赖、脚本、容器和评测入口都要跟着它走。
+    </div>
+    <div text-xs flex gap-2 mt-1 text-zinc-400>
+      <div>依赖安装慢</div>
+      <div>版本漂移</div>
+      <div>CUDA / 浏览器 / 服务环境难复现</div>
+    </div>
+  </div>
+</div>
+
+<div border="2 solid amber-800/50" rounded-lg>
+  <div flex items-center bg="amber-800/30" px-3 py-2 text-amber-300>
+    <div i-mingcute:brain-fill text-sm mr-1 />
+    <div text-xs>
+      <em>Environment and harness overhead</em>
+    </div>
+  </div>
+  <div bg="amber-800/10" px-4 py-3>
+    <div>
+      越来越多用例需要真实环境和工具集成：会不会调用某个 CLI、能不能跑通 harness。
+    </div>
+    <div text-xs flex gap-2 mt-1 text-zinc-400>
+      <div>工具链配置重</div>
+      <div>Harness 维护复杂</div>
+      <div>环境状态难复现</div>
+    </div>
+  </div>
+</div>
+
+<div border="2 solid orange-800/50" rounded-lg>
+  <div flex items-center bg="orange-800/30" px-3 py-2 text-orange-300>
+    <div i-mingcute:layout-grid-fill text-sm mr-1 />
+    <div text-xs>
+      <em>Academic benchmark and engineering are disconnected</em>
+    </div>
+  </div>
+  <div bg="orange-800/10" px-4 py-3>
+    <div>
+      大多数 Benchmark 仍然偏学界，和工程里的业务流程和工作流脱节。
+    </div>
+    <div text-xs flex gap-2 mt-1 text-zinc-400>
+      <div>学界任务偏多</div>
+      <div>工程约束偏少</div>
+      <div>很难放进日常 CI</div>
+    </div>
+  </div>
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+[Neko]
+这里补一页背景。市面上当然有很多 Benchmark，而且很多都很严肃、覆盖能力也很完整。
+
+[click] 但实际接入的时候，第一个门槛通常不是指标，而是环境。很多 Benchmark 默认就是 Python 栈，数据、脚本、依赖、容器都绑在一起。我们自己的业务如果主要写在 TypeScript 或者别的系统里，就要先把一整套 Python 环境跑起来。
+
+[click] 另一个变化是，越来越多用例不是只看最终文本，而是要进入真实环境：会不会调用某个 CLI，能不能跑通 harness，工具集成之后外部状态有没有被正确改变。这些都让配置和复现成本变高。
+
+[click] 最后是现有 Benchmark 和工程实践脱节的问题。很多 Benchmark 还是偏学界任务，和真实业务流程、工具封装、发布节奏接不上，也容易只观察某一类能力。所以 Vieval 想解决的是：让 Benchmark 可以贴着业务代码写，更容易进入日常开发流程。
 -->
 
 ---
@@ -1657,6 +1742,89 @@ clicks: 4
 -->
 
 ---
+class: py-10
+clicks: 5
+---
+
+# 只能测聊天模型 / LLM 吗？
+
+<span>不约束模型接口，也不要求业务逻辑必须写进 TypeScript</span>
+
+<div mt-8 />
+
+<div grid grid-cols="[9rem_5rem_18rem_5rem_11rem]" items-center justify-center gap-4 text-amber-100>
+  <div
+    v-click flex items-center justify-center gap-4 transition duration-500 ease-in-out
+    :class="$clicks < 1 ? 'translate-x--20' : 'translate-x-0'"
+  >
+    <div i-mingcute:flask-fill size-18 />
+    <span text-xl>Case</span>
+  </div>
+  <div
+    v-after flex items-center justify-center transition duration-500 ease-in-out
+    :class="$clicks < 1 ? 'translate-x--20' : 'translate-x-0'" delay-300
+  >
+    <div i-mingcute:large-arrow-right-line size-14 text-orange-300 />
+  </div>
+  <div
+    v-after flex items-center justify-center gap-4 transition duration-500 ease-in-out
+    :class="$clicks < 1 ? 'translate-x--20' : 'translate-x-0'" delay-600
+  >
+    <div i-mingcute:process-fill size-18 />
+    <span text-xl whitespace-nowrap>Inference Executor</span>
+  </div>
+  <div
+    v-after flex items-center justify-center transition duration-500 ease-in-out
+    :class="$clicks < 1 ? 'translate-x--20' : 'translate-x-0'" delay-900
+  >
+    <div i-mingcute:large-arrow-right-line size-14 text-orange-300 />
+  </div>
+  <div
+    v-after flex items-center justify-center gap-4 transition duration-500 ease-in-out
+    :class="$clicks < 1 ? 'translate-x--20' : 'translate-x-0'" delay-1200
+  >
+    <div i-mingcute:server-fill size-18 />
+    <span text-xl>Runtime</span>
+  </div>
+</div>
+
+<div flex flex-col gap-3 mt-6>
+
+<v-clicks>
+
+<div bg="amber-900/30" rounded-lg flex-1 px-4 py-3>
+  <div><span>Chat Completions / Responses 只是其中一种 executor</span></div>
+  <div text-stone-400 text-sm><span>只要给输入和输出就好了，就和 Vitest 一样</span></div>
+</div>
+
+<div bg="orange-900/30" rounded-lg flex-1 px-4 py-3>
+  <div><span>业务解耦，环境无关</span></div>
+  <div text-stone-400 text-sm><span>如果 Agent 已经在后端、桌面端或仿真环境中运行，executor 只需要把 case 转成一次可观测的调用。</span></div>
+</div>
+
+<div bg="amber-900/30" rounded-lg flex-1 px-4 py-3>
+  <div><span>HTTP、tRPC、gRPC 都可以是调用协议</span></div>
+  <div text-stone-400 text-sm><span>不必重写业务逻辑</span></div>
+</div>
+
+</v-clicks>
+
+</div>
+
+<!--
+[洛灵]
+这里再补一个设计点。前面例子看起来像是在 TypeScript 里直接调用一个函数，但这不是唯一形态。
+
+[click] 在 Vieval 里，Inference Executor 是一个执行边界。Chat Completions、Responses 当然可以作为 executor，但它不是被写死的唯一模型接口。
+
+[click] 真正重要的是 case 给出输入，executor 负责把它送到真实运行时，再把输出、工具调用、日志或者状态变化收集回来。
+
+[click] 所以业务逻辑不一定要搬进 TypeScript。如果你的 Agent 已经跑在后端服务、桌面端、游戏环境或者其他系统里，Vieval 可以通过 HTTP、tRPC、gRPC 这类协议去调用它。
+
+[click] 这样 Benchmark 就不需要复制一份业务实现。我们保留原来的产品代码，只在外面加一层可复现、可观测、可断言的执行边界。下一页接着看怎么把这些执行过程接进 OpenTelemetry。
+-->
+
+---
 layout: default
 clicks: 4
 ---
@@ -1807,33 +1975,71 @@ layout: default
 -->
 
 ---
-layout: center
-class: text-center
+class: py-10
+glowSeed: 1298
 ---
 
 <!-- slide:F3 -->
 
-# 谢谢
+# 感兴趣吗？
 
-<div class="grid grid-cols-3 gap-10 mt-9">
-  <div class="rounded-xl bg-white/4 px-5 py-5">
-    <img :src="'/qr-velin.png'" alt="Velin 二维码" class="w-32 h-32 bg-white p-1 mx-auto">
-    <div class="mt-3">Velin</div>
-    <div class="mt-1 text-xs text-white/45">moeru-ai/velin</div>
-  </div>
-  <div class="rounded-xl bg-white/4 px-5 py-5">
-    <img :src="'/qr-vieval.png'" alt="Vieval 二维码" class="w-32 h-32 bg-white p-1 mx-auto">
-    <div class="mt-3">Vieval</div>
-    <div class="mt-1 text-xs text-white/45">vieval-dev/vieval</div>
-  </div>
-  <div class="rounded-xl bg-white/4 px-5 py-5">
-    <img :src="'/qr-airi.png'" alt="AIRI 二维码" class="w-32 h-32 bg-white p-1 mx-auto">
-    <div class="mt-3">AIRI</div>
-    <div class="mt-1 text-xs text-white/45">moeru-ai/airi</div>
+我们大多数都是开源的！欢迎大家使用。
+
+<div flex>
+  <div text-sm text="zinc-300" text-right flex flex-row gap-2 mt-6 translate-x-2>
+    <div flex items-center flex-col font-bold text-xl>
+      <img :src="'/qr-moeru-ai-velin.svg'" w-70 />
+      <div translate-y--4>Velin</div>
+    </div>
+    <div flex items-center flex-col font-bold text-xl>
+      <img :src="'/qr-vieval-dev-vieval.svg'" w-70 />
+      <div translate-y--4>Vieval</div>
+    </div>
+    <div flex items-center flex-col font-bold text-xl>
+      <img :src="'/qr-moeru-ai.svg'" w-70 />
+      <div translate-y--4>AIRI</div>
+    </div>
   </div>
 </div>
 
-<div class="mt-8 text-white/60">洛灵 @luoling8192 · Neko @nekomeowww</div>
+<!--
+[两人]
+这一页列出我们正在维护和参与的其他项目。它们关注的方向和成熟度各不相同，这里只保留项目名称和仓库入口，方便大家会后去查看。
+-->
+
+---
+title: Thank you
+class: py-10
+glowSeed: 230
+---
+
+<div flex>
+  <div flex-1>
+    <div mt-50 />
+    <div flex flex-col gap-4 translate="y--52" h-full>
+      <div flex flex-col translate="y-4" flex-1>
+        <div text="[48px]">
+          谢谢
+        </div>
+        <div text="white/50">
+          Thank you
+        </div>
+      </div>
+      <img :src="'/relu-art-6.gif'" size-50 rounded-2xl overflow-hidden translate-y--20>
+    </div>
+  </div>
+  <div text-lg text="zinc-300" text-right flex flex-col gap-3 mt-3>
+    <div>
+      演示文稿开源在 <a href="https://github.com/luoling8192/talks"><div inline-block mr-1 translate-y-0.8 i-ri:github-fill />github.com/luoling8192/talks</a>
+    </div>
+    <div>
+      演示文稿使用 <a href="https://sli.dev"><div inline-block mr-1 translate-y-0.8 i-logos:slidev />sli.dev</a> 构建
+    </div>
+    <div self-end mt-16 translate-x-14 translate-y--9>
+      <img :src="'/slide_qr.png'" w-100 />
+    </div>
+  </div>
+</div>
 
 <!--
 [两人]
