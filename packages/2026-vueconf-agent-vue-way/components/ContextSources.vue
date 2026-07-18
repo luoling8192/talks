@@ -50,7 +50,7 @@ const sources = [
     </div>
 
     <div
-      class="absolute left-1/2 top-27 z-20 flex h-28 w-40 -translate-x-1/2 items-center justify-center rounded-xl bg-teal-400/12 text-center text-lg text-teal-100 ring-1 ring-teal-300/25"
+      class="absolute left-1/2 top-27 z-20 flex h-28 w-40 -translate-x-1/2 items-center justify-center rounded-xl bg-teal-400/12 text-center text-lg text-teal-100"
     >
       Context Window
     </div>

@@ -9,19 +9,24 @@ interface LogoProject extends EcosystemProjectBase {
   logo: string
 }
 
+interface TextProject extends EcosystemProjectBase {
+  visual: 'text'
+  content: string
+}
+
 interface IconProject extends EcosystemProjectBase {
   visual: 'icon'
   icon: string
 }
 
-type EcosystemProject = LogoProject | IconProject
+type EcosystemProject = LogoProject | IconProject | TextProject
 
 const coreProjects: readonly EcosystemProject[] = [
   {
     name: 'xsAI',
     capability: 'Vercel AI SDK',
-    visual: 'icon',
-    icon: 'i-twemoji:feather',
+    visual: 'text',
+    content: 'xsAI',
   },
   {
     name: 'AIRI',
@@ -121,20 +126,31 @@ function projectId(project: EcosystemProject) {
         class="project-tile project-tile--core"
         :aria-describedby="`${projectId(project)}-description`"
       >
-        <div class="project-wash project-wash--core" aria-hidden="true">
-          <img v-if="project.visual === 'logo'" :src="project.logo" alt="" class="project-logo project-wash-image">
-          <span v-else class="project-wash-icon" :class="project.icon" />
-        </div>
+        <template v-if="true">
+          <div class="project-wash project-wash--core" aria-hidden="true">
+            <img v-if="project.visual === 'logo'" :src="project.logo" alt="" class="project-logo project-wash-image">
+            <span v-else-if="project.visual === 'icon'" class="project-wash-icon" :class="project.icon" />
+            <span v-else-if="project.visual === 'text'" class="bg-white/25 size-100" />
+          </div>
+        </template>
 
-        <div class="core-mark" aria-hidden="true">
-          <img
-            v-if="project.visual === 'logo'"
-            :src="project.logo"
-            alt=""
-            class="project-logo"
-          >
-          <span v-else class="project-icon project-icon--core" :class="project.icon" />
-        </div>
+        <template v-if="project.visual === 'text'">
+          <div class="core-mark" aria-hidden="true">
+            <span>{{ project.content }}</span>
+          </div>
+        </template>
+
+        <template v-if="project.visual === 'logo' || project.visual === 'icon'">
+          <div class="core-mark" aria-hidden="true">
+            <img
+              v-if="project.visual === 'logo'"
+              :src="project.logo"
+              alt=""
+              class="project-logo"
+            >
+            <span v-else class="project-icon project-icon--core" :class="project.icon" />
+          </div>
+        </template>
 
         <div class="project-copy">
           <strong class="repo-name repo-name--core">{{ project.name }}</strong>

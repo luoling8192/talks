@@ -35,6 +35,9 @@ importers:
       '@fontsource/kiwi-maru':
         specifier: ^5.2.8
         version: 5.2.8
+      '@fontsource/momo-trust-display':
+        specifier: ^5.2.1
+        version: 5.2.1
       '@iconify-json/logos':
         specifier: ^1.2.11
         version: 1.2.11
@@ -458,6 +461,9 @@ packages:
 
   '@fontsource/kiwi-maru@5.2.8':
     resolution: {integrity: sha512-2ENkh90aXGQDmhClqkrIjDpFJ1BQIuVeVKcYQC7ZYKbUcybBdth8mTAIkEPJsfMKc1RX7S63QMr9B+Bk/FtXjA==}
+
+  '@fontsource/momo-trust-display@5.2.1':
+    resolution: {integrity: sha512-s2iPIYBntsjiqlFGmof3pEx8qOXAj70QXib82HfSu+l0pKwJvIEtObSrje1Qcgs+MBtaGDIUFofgfX6dIUKwkw==}
 
   '@iconify-json/carbon@1.2.24':
     resolution: {integrity: sha512-b7u/eTWE3xFa7UXlRJBSEm6At1y6+F0P3imBEip5/8QeRzouxVjBf80Y2xnu1GYsFo9MYlHA0bZfxxMd5givfw==}
@@ -4123,6 +4129,8 @@ snapshots:
   '@fontsource-variable/nunito@5.2.7': {}
 
   '@fontsource/kiwi-maru@5.2.8': {}
+
+  '@fontsource/momo-trust-display@5.2.1': {}
 
   '@iconify-json/carbon@1.2.24':
     dependencies:

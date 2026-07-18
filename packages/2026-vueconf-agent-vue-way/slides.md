@@ -176,7 +176,7 @@ glowOpacity: 0.28
 
 <!-- slide:B0 -->
 
-# 写 Agent，通常从一段 Prompt 开始
+# 让我们从 Prompt 开始吧
 
 <div class="mt-2 text-lg text-white/55">告诉模型角色、目标和约束，再给它可以调用的工具。</div>
 
@@ -192,11 +192,11 @@ await generateText({
 ```
 
 <div class="flex flex-col gap-4">
-  <div v-click="1" class="rounded-xl border border-blue-300/18 bg-blue-400/8 p-5">
+  <div v-click="1" class="rounded-xl bg-blue-400/8 p-5">
     <div class="font-mono text-sm text-blue-300">Prompt</div>
     <div class="mt-2 text-white/72">把角色和任务写得更清楚</div>
   </div>
-  <div v-click="2" class="rounded-xl border border-amber-300/18 bg-amber-400/8 p-5">
+  <div v-click="2" class="rounded-xl bg-amber-400/8 p-5">
     <div class="text-sm text-amber-300">效果不稳定？</div>
     <div class="mt-2 text-white/72">第一反应：再改好一点 Prompt</div>
   </div>
@@ -218,7 +218,7 @@ glow: bottom
 
 <div>
 
-# Agent 开始工作后，Prompt 逐渐变成 Context
+# 过往一段时间里有什么火呢？
 
 </div>
 
@@ -226,22 +226,26 @@ glow: bottom
   <div ma flex="~ col gap-2 items-center">
     <img :src="'/ce-anthropic-2.png'" alt="Anthropic 的 Agent Context 构成示意图" w-80 />
   </div>
-  <div border="l main" h-full py10 flex="~ col gap-8 justify-center">
+  <div border="l main" h-full py5 flex="~ col gap-6 justify-center">
     <div flex="~ gap-2" relative v-click>
-      <div i-mdi-message-processing-outline text-blue-300 text-4xl ml--4.5 />
+      <div i-mingcute:message-4-fill text-cyan-300 text-4xl ml--4.5 />
       <div flex="~ col gap-1"><div text-xl>Prompt Engineering</div><div op50>设计提示词的内容与结构</div></div>
     </div>
     <div flex="~ gap-2" relative v-click>
-      <div i-mdi-database-search-outline text-lime-300 text-4xl ml--4.5 />
+      <div i-mingcute:search-fill text-blue-300 text-4xl ml--4.5 />
       <div flex="~ col gap-1"><div text-xl>RAG</div><div op50>把检索结果加入模型输入</div></div>
     </div>
     <div flex="~ gap-2" relative v-click>
-      <div i-mdi-layers-triple-outline text-amber-300 text-4xl ml--4.5 />
+      <div i-mingcute:align-center-fill text-lime-300 text-4xl ml--4.5 />
       <div flex="~ col gap-1"><div text-xl>Context Engineering</div><div op50>组织历史消息、记忆和工具结果</div></div>
     </div>
     <div flex="~ gap-2" relative v-click>
-      <div i-mdi-filter-cog-outline text-purple-300 text-4xl ml--4.5 />
-      <div flex="~ col gap-1"><div text-xl>Agent Harness</div><div op50>协调运行循环、工具调用和反馈</div></div>
+      <div i-mingcute:toy-horse-fill text-amber-300 text-4xl ml--4.5 />
+      <div flex="~ col gap-1"><div text-xl>Harness Engineering</div><div op50>协调运行循环、工具调用和反馈</div></div>
+    </div>
+    <div flex="~ gap-2" relative v-click>
+      <div i-mingcute:refresh-2-line text-purple-300 text-4xl ml--4.5 />
+      <div flex="~ col gap-1"><div text-xl>Loop Engineering</div><div op50>循环反馈，自迭代</div></div>
     </div>
   </div>
 </div>
@@ -269,7 +273,9 @@ class: flex flex-col
 clicks: 8
 ---
 <!-- slide:B2 -->
-# Context 里装着 Agent 此刻需要的一切
+
+# 看起来 Harness 中 Context Engineering 依然重要
+
 <ContextSources :clicks="$clicks" />
 
 <!--
@@ -389,27 +395,27 @@ glowOpacity: 0.28
 <div class="grid gap-2 mt-5">
   <div v-click class="grid grid-cols-[12rem_2rem_1fr] items-center gap-3 min-h-12 px-3 py-2">
     <div class="flex items-center gap-2 text-base"><span class="i-mdi-format-text-variant-outline text-xl" />组织文本结构</div>
-    <span class="i-mdi-arrow-right-thin text-white/26 text-2xl" />
+    <span class="i-mingcute:arrow-right-line text-white/26 text-2xl" />
     <code>template</code>
   </div>
   <div v-click class="grid grid-cols-[12rem_2rem_1fr] items-center gap-3 min-h-12 px-3 py-2">
     <div class="flex items-center gap-2 text-base"><span class="i-mdi-shield-check-outline text-xl" />声明动态输入</div>
-    <span class="i-mdi-arrow-right-thin text-white/26 text-2xl" />
+    <span class="i-mingcute:arrow-right-line text-white/26 text-2xl" />
     <code>defineProps</code>
   </div>
   <div v-click class="grid grid-cols-[12rem_2rem_1fr] items-center gap-3 min-h-12 px-3 py-2">
     <div class="flex items-center gap-2 text-base"><span class="i-mdi-content-copy text-xl" />复用 Context 片段</div>
-    <span class="i-mdi-arrow-right-thin text-white/26 text-2xl" />
+    <span class="i-mingcute:arrow-right-line text-white/26 text-2xl" />
     <code>component / import</code>
   </div>
   <div v-click class="grid grid-cols-[12rem_2rem_1fr] items-center gap-3 min-h-12 px-3 py-2">
     <div class="flex items-center gap-2 text-base"><span class="i-mdi-source-branch text-xl" />按条件插入内容</div>
-    <span class="i-mdi-arrow-right-thin text-white/26 text-2xl" />
+    <span class="i-mingcute:arrow-right-line text-white/26 text-2xl" />
     <code>v-if</code>
   </div>
   <div v-click class="grid grid-cols-[12rem_2rem_1fr] items-center gap-3 min-h-12 px-3 py-2">
     <div class="flex items-center gap-2 text-base"><span class="i-mdi-refresh-auto text-xl" />输入变化后重新渲染</div>
-    <span class="i-mdi-arrow-right-thin text-white/26 text-2xl" />
+    <span class="i-mingcute:arrow-right-line text-white/26 text-2xl" />
     <code>reactivity</code>
   </div>
 </div>
@@ -557,14 +563,14 @@ clicks: 3
 
 <div class="relative">
   <img :src="'/velin-playground-crop.png'" alt="Velin Playground 的源码、Prompt 与 Props 三栏界面" class="rounded-lg" />
-  <div v-mark="{ at: 1, type: 'box', color: '#60a5fa' }" class="absolute left-[4.8%] top-[1.5%] h-[96%] w-[36.5%]">
-    <span v-click="1" class="absolute left-2 top-2 rounded-xl bg-blue-500/85 px-3 py-1 text-xs">source</span>
+  <div v-mark="{ at: 1, type: 'box', color: '#60a5fa' }" class="absolute left-[4.8%] top-[2.5%] h-[96%] w-[36.5%]">
+    <span v-click="1" class="absolute left-2 top-2 rounded-xl bg-blue-500/50 px-3 py-1 text-xs">source</span>
   </div>
-  <div v-mark="{ at: 2, type: 'box', color: '#34d399' }" class="absolute left-[43.4%] top-[1.5%] h-[38%] w-[31%]">
-    <span v-click="2" class="absolute left-2 top-2 rounded-xl bg-emerald-500/85 px-3 py-1 text-xs">result</span>
+  <div v-mark="{ at: 2, type: 'box', color: '#34d399' }" class="absolute left-[43.4%] top-[2.5%] h-[38%] w-[31%]">
+    <span v-click="2" class="absolute left-2 top-2 rounded-xl bg-emerald-500/50 px-3 py-1 text-xs">result</span>
   </div>
-  <div v-mark="{ at: 3, type: 'box', color: '#c084fc' }" class="absolute left-[75.2%] top-[1.5%] h-[35%] w-[23.5%]">
-    <span v-click="3" class="absolute left-2 top-2 rounded-xl bg-purple-500/85 px-3 py-1 text-xs">props</span>
+  <div v-mark="{ at: 3, type: 'box', color: '#c084fc' }" class="absolute left-[75.2%] top-[2.5%] h-[35%] w-[23.5%]">
+    <span v-click="3" class="absolute left-2 top-2 rounded-xl bg-purple-500/50 px-3 py-1 text-xs">props</span>
   </div>
 </div>
 
@@ -976,7 +982,7 @@ glow: right
 clicks: 6
 ---
 <!-- slide:D3 -->
-# MCPMark：在真实 MCP 环境中评测 Agent
+# MCPMark：健壮的 MCP 强化学习环境
 
 <span>让 Agent 在真实应用环境中完成任务，再用程序检查环境状态</span>
 
@@ -1441,7 +1447,7 @@ glowSeed: 3949
 
 <!-- slide:E6 -->
 
-# 每增加一个配置维度，运行组合都会增加
+# 无需重复配置，矩阵超好用
 
 <div class="mt-8 flex h-88 items-stretch gap-8">
 
@@ -1522,7 +1528,7 @@ layout: default
 
 <!-- slide:E7 -->
 
-# 把运行条件和评测条件分开配置
+# 运行矩阵和评测矩阵分开配置，互不干扰
 
 <div class="grid h-88 grid-cols-[1.45fr_0.7fr] items-stretch gap-7 pt-1">
 
@@ -1642,44 +1648,98 @@ clicks: 4
 
 ---
 layout: default
-clicks: 3
+clicks: 4
 ---
 
 <!-- slide:E9 -->
 
-# 每个 Case 都有可追踪的运行结果
+<h1 class="flex items-center justify-center gap-4">
+  <div class="i-logos:opentelemetry-icon" />
+  <span>OpenTelemetry 接入全链路可观测</span>
+</h1>
 
-<div class="relative mx-auto mt-1 h-[25rem] w-[44.44rem] max-w-[92%]">
-  <img
-    :src="'/vieval/research-result.png'"
-    alt="Vieval 运行结果与 JSON artifacts"
-    class="h-full w-full object-contain"
-  />
-
-  <div v-click="1" class="absolute left-[6%] top-[11%] h-[8%] w-[71%] rounded-xl border-2 border-green-300/85">
-    <div class="absolute -top-7 left-0 rounded-xl bg-green-300 px-3 py-1 text-xs text-black">Project 与运行命令</div>
+<div class="mt-5 overflow-hidden rounded-lg bg-stone-950/95 shadow-2xl shadow-neutral-950/35">
+  <div class="flex items-center justify-between border-b border-stone-700/20 bg-stone-900/65 px-5 py-3">
+    <div class="flex items-center gap-3">
+      <div class="i-carbon:tree-view-alt text-xl text-sky-300" />
+      <div>
+        <div class="font-mono text-sm text-white/82">vieval.run / happy-path</div>
+        <div class="font-mono text-[0.65rem] text-white/35">trace_id=run-1784062872971-e70b0ae1</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 text-xs">
+      <span class="rounded bg-green-400/12 px-2 py-1 text-green-300">passed</span>
+      <span class="rounded bg-stone-800/80 px-2 py-1 text-white/45">1.74s</span>
+      <span class="rounded bg-stone-800/80 px-2 py-1 text-white/45">run=default</span>
+      <span class="rounded bg-stone-800/80 px-2 py-1 text-white/45">eval=default</span>
+    </div>
   </div>
-
-  <div v-click="2" class="absolute left-[8%] top-[30%] h-[20%] w-[36%] rounded-xl border-2 border-blue-300/85">
-    <div class="absolute left-2 top-2 rounded-xl bg-blue-300 px-3 py-1 text-xs text-black">passed 1 · reportDirectory</div>
-  </div>
-
-  <div v-click="3" class="absolute left-[49%] top-[30%] h-[30%] w-[43%] rounded-xl border-2 border-yellow-300/85">
-    <div class="absolute right-2 top-2 rounded-xl bg-yellow-300 px-3 py-1 text-xs text-black">caseName · state · score</div>
-  </div>
-
-  <div v-click="3" class="absolute left-[49%] top-[68%] h-[8%] w-[43%] rounded-xl border-2 border-red-300/90">
-    <div class="absolute -bottom-7 right-0 rounded-xl bg-red-300 px-3 py-1 text-xs text-black">Matrix · run=default · eval=default</div>
+  <div class="grid grid-cols-[1.05fr_1.35fr_0.75fr]">
+    <div class="border-r border-stone-700/20 p-4">
+      <div class="space-y-2 font-mono text-xs">
+        <div v-click="1" class="flex items-center gap-2 text-white/80">
+          <span class="h-2 w-2 rounded-full bg-sky-300" />
+          <span>case.returns_happy</span>
+        </div>
+        <div v-click="2" class="ml-5 flex items-center gap-2 text-white/65">
+          <span class="h-2 w-2 rounded-full bg-blue-300" />
+          <span>agent.generateText</span>
+        </div>
+        <div v-click="2" class="ml-10 flex items-center gap-2 text-white/50">
+          <span class="h-2 w-2 rounded-full bg-cyan-300" />
+          <span>tool.search</span>
+        </div>
+        <div v-click="3" class="ml-5 flex items-center gap-2 text-white/65">
+          <span class="h-2 w-2 rounded-full bg-yellow-300" />
+          <span>eval.structured_output</span>
+        </div>
+        <div v-click="3" class="ml-5 flex items-center gap-2 text-white/65">
+          <span class="h-2 w-2 rounded-full bg-amber-300" />
+          <span>eval.rubric_judge</span>
+        </div>
+        <div v-click="4" class="ml-5 flex items-center gap-2 text-white/65">
+          <span class="h-2 w-2 rounded-full bg-red-300" />
+          <span>artifact.write_report</span>
+        </div>
+      </div>
+    </div>
+    <div class="border-r border-stone-700/20 p-4">
+      <div class="relative h-[15.6rem] overflow-hidden rounded bg-stone-950/70">
+        <div class="absolute inset-y-0 left-[22%] border-l border-stone-700/20" />
+        <div class="absolute inset-y-0 left-[46%] border-l border-stone-700/20" />
+        <div class="absolute inset-y-0 left-[72%] border-l border-stone-700/20" />
+        <div v-click="1" class="absolute left-[5%] top-[10%] h-6 w-[86%] rounded bg-sky-300/20">
+          <span class="absolute left-2 top-1 font-mono text-[0.62rem] text-sky-100">case</span>
+        </div>
+        <div v-click="2" class="absolute left-[18%] top-[27%] h-6 w-[48%] rounded bg-blue-300/25">
+          <span class="absolute left-2 top-1 font-mono text-[0.62rem] text-blue-100">agent</span>
+        </div>
+        <div v-click="2" class="absolute left-[34%] top-[42%] h-5 w-[20%] rounded bg-cyan-300/25">
+          <span class="absolute left-2 top-0.5 font-mono text-[0.58rem] text-cyan-100">tool</span>
+        </div>
+        <div v-click="3" class="absolute left-[66%] top-[58%] h-5 w-[13%] rounded bg-yellow-300/25">
+          <span class="absolute left-2 top-0.5 font-mono text-[0.58rem] text-yellow-100">check</span>
+        </div>
+        <div v-click="3" class="absolute left-[76%] top-[72%] h-5 w-[12%] rounded bg-amber-300/25">
+          <span class="absolute left-2 top-0.5 font-mono text-[0.58rem] text-amber-100">judge</span>
+        </div>
+        <div v-click="4" class="absolute left-[89%] top-[86%] h-5 w-[8%] rounded bg-red-300/25">
+          <span class="absolute left-2 top-0.5 font-mono text-[0.58rem] text-red-100">json</span>
+        </div>
+      </div>
+    </div>
+    <div class="p-4">
+    </div>
   </div>
 </div>
 
 <!--
 [Neko]
-运行 Project 后，Vieval 会把每个 Case 的结果写入报告。截图本身不是为了展示某个分数，而是说明一次运行之后，我们能够沿着结果找到具体任务、状态和条件。
+运行 Project 后，Vieval 不只是写出一个结果 JSON，而是把每个 Case 当成一条可以观察的 Trace。这样前面定义的 Case、运行条件、评测条件和检查结果，最后都不会丢失。
 
-[click] 顶部先标出 Project 和这次使用的运行命令。[click] 左侧汇总通过数量和报告目录，方便找到本次运行生成的文件。[click] 右侧保留 Case 名称、状态和分数；下方的 `run=default::eval=default` 记录它所属的 Matrix 条件。
+[click] 第一段是 Case 本身：输入是什么，期望是什么，从哪里开始检查。[click] 第二段进入运行链路，OpenTelemetry span 会把 Agent 调用、工具参数、耗时和错误串起来，同时记录它属于哪组 `runMatrix`。[click] 第三段是评测链路：结构检查、引用核验和 Judge 分数都会带着 `evalMatrix` 条件进入结果。[click] 最后落到 artifacts：报告目录、JSON 和日志能重新定位这一次运行。
 
-如果某次结果异常，可以先定位具体 Case，再查看输入、输出和对应配置；比较不同方案时，也能确认结果来自哪组运行条件和评测条件。Vieval 部分到这里形成一条完整路径：编写 Case，组织并展开运行，选择检查方式，最后留下可以比较的结果。
+所以这里的重点不是某个字段，而是可观测性闭环。如果某次结果异常，可以从 Case 追到输入、模型调用、工具调用和评测过程；比较不同方案时，也能确认结果来自哪组运行条件和评测条件。Vieval 部分到这里形成一条完整路径：编写 Case，组织并展开运行，选择检查方式，最后留下可以比较的结果。
 -->
 
 ---
@@ -1690,24 +1750,30 @@ clicks: 1
 
 <!-- slide:F1 -->
 
-# 从可维护的 Context 到可比较的结果
+# 组 · 合 · 在 · 一 · 起
 
-<div class="mt-22 grid grid-cols-[1fr_auto_1fr] items-center gap-10">
-  <div class="border-l-2 border-green-300 pl-6">
-    <div class="text-3xl text-green-300">Velin</div>
-    <div class="mt-3 text-lg text-white/65">像 Vue 组件一样编写、组合和复用 Context</div>
+<div class="mt-22 w-full flex items-center gap-4">
+  <div class="flex flex-col items-center justify-center gap-3 flex-1">
+    <h1 flex items-center gap-3>
+      <img :src="'/ecosystem/velin-logo.svg'" alt="Velin logo" class="size-20" />
+      <span class="text-4xl font-bold">Velin</span>
+    </h1>
+    <div class="text-lg text-white/65 w-60 text-center">像 Vue 组件一样编写、组合和复用 Context</div>
   </div>
 
-  <div class="i-material-symbols:arrow-forward-rounded text-4xl text-white/30" />
+  <div class="i-mingcute:large-arrow-right-fill size-20 text-white/30" />
 
-  <div class="border-l-2 border-blue-300 pl-6">
-    <div class="text-3xl text-blue-300">Vieval</div>
-    <div class="mt-3 text-lg text-white/65">用普通函数编写 Benchmark，并保留每次运行结果</div>
+  <div class="flex flex-col items-center justify-center gap-3 flex-1">
+    <h1 flex items-center gap-3>
+      <img :src="'/ecosystem/vieval-logo.svg'" alt="Vieval logo" class="size-20" />
+      <span class="text-4xl font-vieval font-light">Vieval</span>
+    </h1>
+    <div class="text-lg text-white/65 w-60 text-center">像 Vitest 测试一样编写、组合和复用 Benchmark</div>
   </div>
 </div>
 
 <div v-click class="mt-auto pb-6 text-center text-xl text-white/75">
-  让 Context 可维护，让运行结果可比较。
+  组合式 Context，持续集成的 Benchmark
 </div>
 
 <!--
@@ -1740,17 +1806,17 @@ class: text-center
 # 谢谢
 
 <div class="grid grid-cols-3 gap-10 mt-9">
-  <div class="rounded-xl border border-white/10 bg-white/4 px-5 py-5">
+  <div class="rounded-xl bg-white/4 px-5 py-5">
     <img :src="'/qr-velin.png'" alt="Velin 二维码" class="w-32 h-32 bg-white p-1 mx-auto">
     <div class="mt-3">Velin</div>
     <div class="mt-1 text-xs text-white/45">moeru-ai/velin</div>
   </div>
-  <div class="rounded-xl border border-white/10 bg-white/4 px-5 py-5">
+  <div class="rounded-xl bg-white/4 px-5 py-5">
     <img :src="'/qr-vieval.png'" alt="Vieval 二维码" class="w-32 h-32 bg-white p-1 mx-auto">
     <div class="mt-3">Vieval</div>
     <div class="mt-1 text-xs text-white/45">vieval-dev/vieval</div>
   </div>
-  <div class="rounded-xl border border-white/10 bg-white/4 px-5 py-5">
+  <div class="rounded-xl bg-white/4 px-5 py-5">
     <img :src="'/qr-airi.png'" alt="AIRI 二维码" class="w-32 h-32 bg-white p-1 mx-auto">
     <div class="mt-3">AIRI</div>
     <div class="mt-1 text-xs text-white/45">moeru-ai/airi</div>
