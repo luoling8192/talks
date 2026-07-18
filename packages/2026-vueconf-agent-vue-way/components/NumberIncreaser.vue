@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useIsSlideActive } from '@slidev/client'
+import { useIsSlideActive, useSlideContext } from '@slidev/client'
 import { animate, utils } from 'animejs'
 import { computed, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
 
@@ -28,12 +28,23 @@ const props = withDefaults(defineProps<{
 
 const root = useTemplateRef<HTMLElement>('root')
 const isSlideActive = useIsSlideActive()
+const { $page, $nav } = useSlideContext()
 const hasStarted = shallowRef(false)
 const isElementVisible = shallowRef(false)
 const displayedValue = shallowRef(props.from)
 const counter = { value: props.from }
 let animation: ReturnType<typeof animate> | undefined
 let observer: IntersectionObserver | undefined
+
+interface InactiveSlideResetState {
+  currentPage: number
+  slidePage: number
+}
+
+function shouldResetInactiveSlide({ currentPage, slidePage }: InactiveSlideResetState): boolean {
+  return currentPage <= slidePage
+}
+
 
 const formattedValue = computed(() =>
   new Intl.NumberFormat(props.locale).format(displayedValue.value),
@@ -128,7 +139,10 @@ watch(isSlideActive, (isActive) => {
 
   if (isActive)
     startAnimation({ restart: true })
-  else
+  else if (shouldResetInactiveSlide({
+    currentPage: $nav.value.currentSlideNo,
+    slidePage: $page.value,
+  }))
     resetToInitial()
 }, {
   immediate: true,
