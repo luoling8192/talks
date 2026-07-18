@@ -158,7 +158,7 @@ glowSeed: 42792
 <!-- slide:A6 -->
 
 <div class="i-mdi-github mx-auto mb-8 text-7xl text-white/72" />
-<div class="text-8xl font-bold tracking-tight text-white">42,792</div>
+<NumberIncreaser :value="42792" class-name="text-8xl font-bold tracking-tight text-white" />
 <div class="mt-4 text-3xl text-white/78">GitHub Stars</div>
 <div class="mt-8 font-mono text-sm text-white/42">github.com/moeru-ai/airi · 2026-07-18</div>
 
